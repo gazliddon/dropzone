@@ -12,7 +12,7 @@ cd dropzone
 python3 setup.py "/path/to/Drop Zone.d64" "/path/to/Dropzone.atr"
 ```
 
-This fetches [Gazm Reverse](https://github.com/gazliddon/gazm-reverse), which manages [Gazm v0.13.0](https://github.com/gazliddon/gazm/releases/tag/v0.13.0) and the matching emulator crates. The assembler is built from the release tag because the workbench also needs the Rust library. No separate binary download, PATH edits or emulator launch are required. The first build needs network access for Cargo dependencies. If 0.13.0 is still publishing, retry when the release is available.
+This fetches [Gazm Reverse](https://github.com/gazliddon/gazm-reverse), which manages [Gazm v0.13.0](https://github.com/gazliddon/gazm/tree/v0.13.0) and the matching emulator crates. The assembler is built from the release tag because the workbench also needs the Rust library. No separate binary download, PATH edits or emulator launch are required. The first build needs network access for Cargo dependencies. The source tag is sufficient even while release binaries are being packaged.
 
 ```text
 workspace/
