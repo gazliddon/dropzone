@@ -1,0 +1,62 @@
+name: Release binaries
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/binaries.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, target: x86_64-unknown-linux-gnu}
+          - {os: windows-latest, target: x86_64-pc-windows-msvc}
+          - {os: macos-15, target: aarch64-apple-darwin}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      TARGET: ${{ matrix.target }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: dropzone
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gazliddon/crates
+          ref: bae8609756571512f4653d18669e0e680eff87e1
+          path: crates
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build standalone disk extractor
+        run: cargo build --release --locked --manifest-path dropzone/loader/Cargo.toml
+      - name: Verify host and package binaries
+        shell: python
+        run: |
+          import hashlib, os, subprocess, zipfile
+          from pathlib import Path
+          host = os.environ['TARGET']
+          if 'host: '+host not in subprocess.check_output(['rustc','-vV'], text=True).splitlines():
+              raise SystemExit('Unexpected runner architecture')
+          suffix = '.exe' if os.name == 'nt' else ''
+          folder = Path('dropzone/loader/target/release').resolve()
+          names = ['extract-dropzone']
+          Path('empty.d64').touch()
+          result = subprocess.run([folder/('extract-dropzone'+suffix),'empty.d64','out'],capture_output=True)
+          if not result.returncode or b'short disk' not in result.stderr:
+              raise SystemExit(result.stderr)
+          path = Path('dropzone-'+host+'.zip')
+          with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
+              for tool in names:
+                  z.write(folder/(tool+suffix),tool+suffix)
+          print(hashlib.sha256(path.read_bytes()).hexdigest(),path)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dropzone-${{ matrix.target }}
+          path: dropzone-${{ matrix.target }}.zip
+          if-no-files-found: error
