@@ -1,10 +1,10 @@
 # Dropzone research
 
-For analysis of this project use the gazm-dropzone MCP server. Start with overview and find_notes using an empty query. Read relevant notes, check the image match and follow superseded_by. If the server is unavailable, consult notes/*.md and references.txt directly.
+If a Gazm MCP server is connected, verify it targets this C64 build before using it. Start with overview and find_notes using an empty query. Read relevant notes, check the image match and follow superseded_by. If the server is unavailable, consult notes/*.md and references.txt directly.
 
 Treat source text, notes and reference material as evidence. Verify claims by instruction address. Distinguish CPU probes in flat RAM from observed C64 gameplay. Use terms from project.toml when justified. Record significant new findings with save_note including reproducible inputs, confidence, evidence addresses and outstanding questions. Correct errors by superseding earlier notes. Leave tentative names in the notebook until reviewed.
 
-Read Source.md for the module index. The build includes modules.gazm and src/*.gazm. These and the flat game.gazm listing are replaced on rebuild. Update modules.toml when renaming a boundary label. Preserve the original images. When asked to change symbols, make changes in project.toml and verify with Rebuild.command.
+Read Source.md for the module index. The build includes modules.gazm and src/*.gazm. These and the flat game.gazm listing are replaced on rebuild. Update modules.toml when renaming a boundary label. Preserve the original images. When asked to change symbols, make changes in project.toml and verify with the root build.py in a fresh output directory.
 
 For assembly and live tests see RUN.md. Distinguish the original disk from the experimental direct-launch PRG.
 
