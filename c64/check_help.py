@@ -3,14 +3,15 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
+import sys
 import subprocess
 import tomllib
 
 root = Path(__file__).resolve().parent
-local = Path.home()/'development/gazm-next/target/debug/gazm'
-gazm = os.getenv('GAZM') or (str(local) if local.is_file() else shutil.which('gazm'))
-meta = tomllib.loads((root/'project.toml').read_text())
+sys.path.insert(0, str(root.parent/'common'))
+from tool_paths import executable
+gazm = executable('GAZM','gazm-next/target/release/gazm')
+meta = tomllib.loads((root/'project.toml').read_text(encoding="utf-8"))
 names = {addr:k for k,addr in meta['names'].items()}
 required = {r['name']:r['description'] for r in meta['ram'] if 'name' in r}
 for r in meta['routines']:
@@ -22,7 +23,7 @@ for table in ('object_type_first_index','object_type_capacity','object_type_end_
     address=next(t['start'] for t in meta['tables'] if t['name']==table)
     required[table]=next(c['text'] for c in meta['comments'] if c['address']==address)
 for folder in (root,root/'Archer-Maclean'):
-    modules=re.findall(r'include "(src/\w+\.gazm)"',(folder/'modules.gazm').read_text())
+    modules=re.findall(r'include "(src/\w+\.gazm)"',(folder/'modules.gazm').read_text(encoding="utf-8"))
     flat=(folder/'game.gazm').read_bytes()
     if not modules or b''.join((folder/m).read_bytes() for m in modules)!=flat:
         raise ValueError(f'{folder.name}: flat listing differs from modules')

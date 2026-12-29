@@ -2,9 +2,25 @@
 
 This repository contains the project metadata, loader and build recipes, research and tests. Supply the two local disk images. Their SHA-256 digests are checked before extraction in [build.py](build.py). The C64 recipe targets the TDB release. The Atari recipe uses the 720-sector UK ATR. Unzip the ATR first.
 
-## Quick start on macOS
+## Quick start on Windows, Linux and macOS
 
-Start in an empty directory. Install the Xcode command line tools, stable Rust including Cargo, Python 3.11+ and GitHub CLI. Sign in with `gh auth login` using an account with access to both private repositories. Supply both original disks as files outside the checkout.
+Use Python 3.11 or newer, Git, GitHub CLI and stable Rust with Cargo. Sign in with `gh auth login` and start in an empty workspace. Use a short path such as `C:\dev` on Windows.
+
+| Host | Native build tools | Python command |
+| --- | --- | --- |
+| Windows x64 | Visual Studio Build Tools with Desktop development with C++, Windows SDK and the Rust MSVC toolchain | `py -3` in PowerShell |
+| Linux x86-64 | GCC and a linker, e.g. `build-essential` on Ubuntu | `python3` |
+| macOS Apple Silicon | Xcode command line tools | `python3` |
+
+### Windows PowerShell
+
+```powershell
+gh repo clone gazliddon/dropzone
+cd dropzone
+py -3 setup.py "C:\games\Drop Zone.d64" "C:\games\Dropzone.atr"
+```
+
+### Linux and macOS
 
 ```sh
 gh repo clone gazliddon/dropzone
@@ -12,7 +28,9 @@ cd dropzone
 python3 setup.py "/path/to/Drop Zone.d64" "/path/to/Dropzone.atr"
 ```
 
-This fetches [Gazm Reverse](https://github.com/gazliddon/gazm-reverse), which manages [Gazm v0.13.0](https://github.com/gazliddon/gazm/tree/v0.13.0) and the matching emulator crates. The assembler is built from the release tag because the workbench also needs the Rust library. No separate binary download, PATH edits or emulator launch are required. The first build needs network access for Cargo dependencies. The source tag is sufficient even while release binaries are being packaged.
+On Windows use `py -3` in place of `python3` in later examples. No WSL, Bash or zsh is needed. The [portable tests](https://github.com/gazliddon/dropzone/actions/workflows/portable.yml) use synthetic disk sectors and graphics. The full reconstruction runs locally with your disks.
+
+This fetches [Gazm Reverse](https://github.com/gazliddon/gazm-reverse), which manages [Gazm v0.13.0](https://github.com/gazliddon/gazm/tree/v0.13.0) and the matching emulator crates. The assembler is built from the release tag because the workbench also needs the Rust library. No separate binary download, PATH edits or emulator launch are required. The first build needs network access for Cargo dependencies. See [standalone downloads](https://github.com/gazliddon/gazm-reverse#standalone-assembler) if you already have generated sources and all their assets.
 
 ```text
 workspace/
@@ -22,7 +40,7 @@ workspace/
   crates/         Rust emulator and support libraries
 ```
 
-Run `python3 setup.py` without disks to install only the tools. Add `--mcp` for the optional agent server. Use `--local` to reuse existing sibling checkouts without checking GitHub. Setup never changes branches in existing repositories. The C64 build uses zsh, included with macOS.
+Run `python3 setup.py` without disks to install only the tools. Add `--mcp` for the optional agent server. Use `--local` to reuse existing sibling checkouts without checking GitHub. Setup never changes branches in existing repositories.
 
 For later builds, run `python3 build.py "/path/to/Drop Zone.d64" "/path/to/Dropzone.atr" --out build/next`. Install ImageMagick 7 before building if you want editable PNGs. Without it, the original graphics are extracted directly as binary chunks. Use `--raw-assets` with build.py to force this mode. VICE and an Atari emulator are only needed for live gameplay checks.
 
@@ -44,4 +62,15 @@ done
 python3 "$live/match6502.py" build/atari/source-index.json build/atari/game.bin 3000 build/c64/source-index.json build/c64/game.bin 0820 >build/matches.json
 ```
 
-For the renderer checks, build gazm-mcp in release mode and run `GAZM_MCP="$PWD/../gazm-reverse/target/release/gazm-mcp" python3 build/atari/evidence/check_tiles.py`. These are isolated CPU probes. A live Atari trace is still outstanding.
+In Windows PowerShell the comparison commands are
+
+```powershell
+$env:GAZM_REPO = (Resolve-Path ../gazm-next).Path
+$live = "../gazm-reverse/reverse-gazm/live"
+foreach ($port in "atari", "c64") {
+    py -3 "$live/export.py" "build/$port/gazm.toml"
+}
+py -3 "$live/match6502.py" build/atari/source-index.json build/atari/game.bin 3000 build/c64/source-index.json build/c64/game.bin 0820 | Set-Content -Encoding ascii build/matches.json
+```
+
+Use `python3 build/c64/rebuild.py` to regenerate the C64 listing. The Mac Rebuild.command is a shortcut to that same script. For renderer checks run setup with `--mcp` and then `python3 build/atari/evidence/check_tiles.py`. Set GAZM_MCP to an absolute path for another server build. These are isolated CPU probes. A live Atari trace is still outstanding.

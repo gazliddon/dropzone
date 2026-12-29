@@ -1,12 +1,14 @@
 """Prove one shared source block against both independent game images."""
 from pathlib import Path
-import os, subprocess, tempfile, shutil
+import sys, subprocess, tempfile, shutil
 if not __debug__:
     raise SystemExit("Keep comparison assertions enabled")
 root=Path(__file__).resolve().parent
 c64=root.parent/'c64'
-gazm=os.environ['GAZM']
-analysis=Path(os.getenv('ANALYSIS',Path.home()/'development/gazm-reverse/target/debug/gazm-analysis'))
+sys.path.insert(0, str(root.parent/'common'))
+from tool_paths import executable
+gazm=executable('GAZM','gazm-next/target/release/gazm')
+analysis=executable('ANALYSIS','gazm-reverse/target/debug/gazm-analysis')
 def run(*cmd,**kw):
     return subprocess.check_output(cmd,**kw)
 disk=root/'original.atr'

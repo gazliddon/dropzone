@@ -4,9 +4,12 @@ from pathlib import Path
 import subprocess
 
 import os
-server = Path(os.getenv("GAZM_MCP",Path.home() / "development/gazm-reverse/target/release/gazm-mcp"))
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'common'))
+from tool_paths import executable
+server = executable('GAZM_MCP', 'gazm-reverse/target/release/gazm-mcp')
 project = Path(__file__).resolve().parents[1]
-proc = subprocess.Popen([server,project,"3000"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+proc = subprocess.Popen([server,project,"3000"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding="utf-8")
 seq = 0
 def rpc(method,params,notify=False):
     global seq

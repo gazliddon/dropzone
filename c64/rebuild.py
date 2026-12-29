@@ -12,20 +12,8 @@ ASSEMBLY = ("main.gazm", "gazm.toml", "launch.gazm", "launch.toml")
 PACKER = ("pack.py", "runs.txt", "tail.bin", "loader.gazm", "loader.toml")
 
 
-def tool(variable, name):
-    override = os.environ.get(variable)
-    if override:
-        return str(Path(override).resolve(strict=True))
-    binary = name + (".exe" if os.name == "nt" else "")
-    project, profile = ("gazm-next", "release") if name == "gazm" else ("gazm-reverse", "debug")
-    for parent in ROOT.parents:
-        path = parent / project / "target" / profile / binary
-        if path.is_file():
-            return str(path)
-    found = shutil.which(binary)
-    if not found:
-        raise SystemExit(f"Cannot find {name}. Set {variable} to its executable path.")
-    return found
+sys.path.insert(0, str(ROOT.parent/'common'))
+from tool_paths import executable
 
 
 def run(*cmd, cwd=ROOT, **options):
@@ -63,8 +51,8 @@ def require_bytes(name, actual, reference):
 def rebuild(tmp, edited):
     if edited and (ROOT/"gfx/.raw-assets").exists():
         raise SystemExit("Regenerate with ImageMagick 7 before building edited graphics.")
-    gazm = tool("GAZM", "gazm")
-    analysis = tool("ANALYSIS", "gazm-analysis")
+    gazm = executable("GAZM", "gazm-next/target/release/gazm")
+    analysis = executable("ANALYSIS", "gazm-reverse/target/debug/gazm-analysis")
     rows = []
     if os.environ.get("GAZM_ARITHMETIC") != "1":
         help_result = subprocess.run([gazm, "explain", "functions", "--cpu", "6502", "--json"],

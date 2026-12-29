@@ -5,14 +5,17 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'common'))
+from tool_paths import sibling
 here = Path(__file__).resolve().parent
 with TemporaryDirectory() as folder:
     path = Path(folder)
     cargo = '[package]\nname="time-blit"\nversion="0.1.0"\nedition="2021"\n[dependencies]\n'
     for name in ['emu6502', 'emucore']:
-        crate = Path.home() / 'development/crates' / name
-        cargo += name + ' = { path = ' + json.dumps(str(crate)) + ' }\n'
-    (path / 'Cargo.toml').write_text(cargo)
+        crate = sibling('crates/'+name)
+        cargo += name + ' = { path = ' + json.dumps(str(crate),ensure_ascii=False) + ' }\n'
+    (path / 'Cargo.toml').write_text(cargo,encoding="utf-8")
     (path / 'src').mkdir()
     (path / 'src/main.rs').write_bytes((here / 'column_cycles.rs').read_bytes())
     subprocess.run(['cargo','run','--offline','--quiet','--manifest-path',str(path/'Cargo.toml')],

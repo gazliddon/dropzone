@@ -3,14 +3,17 @@ from pathlib import Path
 import json,subprocess
 root=Path(__file__).resolve().parents[1]
 records=json.loads((root/'evidence/sound-records.json').read_text())
-server=Path.home()/'development/gazm-reverse/target/release/gazm-mcp'
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'common'))
+from tool_paths import executable
+server = executable('GAZM_MCP', 'gazm-reverse/target/release/gazm-mcp')
 def send(method,params,i):
     req=dict(jsonrpc="2.0",method=method,params=params)
     if i:req['id']=i
     print(json.dumps(req),file=p.stdin,flush=True)
     if i:return json.loads(p.stdout.readline())['result']
 
-with subprocess.Popen([server,root,'0820'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as p:
+with subprocess.Popen([server,root,'0820'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding="utf-8") as p:
     try:
         send("initialize",dict(protocolVersion="2025-11-25",capabilities={},clientInfo=dict(name="effect-chart",version="1")),1)
         send("notifications/initialized",{},0)
