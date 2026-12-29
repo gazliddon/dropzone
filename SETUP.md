@@ -6,14 +6,14 @@ This repository contains the project metadata, loader and build recipes, researc
 
 Use Python 3.11 or newer. If you have the checkout, skip straight to the setup command. It downloads both public releases without signing in.
 
-To clone this private repo, sign in with `gh auth login` first. Git and GitHub CLI are only needed for the clone command below.
+You can [download the ZIP](https://github.com/gazliddon/dropzone/archive/refs/heads/main.zip), extract it and run the setup command from the extracted folder. If you prefer Git, use the full commands below.
 
 Supported builds cover Windows x64, Linux x64 (glibc, tested on Ubuntu) and Apple Silicon macOS.
 
 ### Windows PowerShell
 
 ```powershell
-gh repo clone gazliddon/dropzone
+git clone https://github.com/gazliddon/dropzone.git
 cd dropzone
 py -3 setup.py "C:\games\Drop Zone.d64" "C:\games\Dropzone.atr"
 ```
@@ -21,7 +21,7 @@ py -3 setup.py "C:\games\Drop Zone.d64" "C:\games\Dropzone.atr"
 ### Linux and macOS
 
 ```sh
-gh repo clone gazliddon/dropzone
+git clone https://github.com/gazliddon/dropzone.git
 cd dropzone
 python3 setup.py "/path/to/Drop Zone.d64" "/path/to/Dropzone.atr"
 ```
