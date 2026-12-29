@@ -17,9 +17,9 @@ check(args.disk8,'7dd67e51ca92bb0d82c34d0613c6c3417de7bf563ed5e89686fc391dc0ba03
 if out.exists(): raise SystemExit('Choose an unused --out directory. Existing work is preserved.')
 env=os.environ.copy()
 env['PYTHONUTF8']='1'
-exe='.exe' if os.name=='nt' else ''
-for name,path in [('GAZM','gazm-next/target/release/gazm'),('ANALYSIS','gazm-reverse/target/debug/gazm-analysis')]:
-    env[name]=str(Path(env.get(name,root.parent/(path+exe))).resolve(strict=True))
+from common.tool_paths import executable
+for name,path in [('GAZM','gazm-next/target/release/gazm'),('ANALYSIS','gazm-reverse/target/debug/gazm-6502')]:
+    env[name]=str(executable(name,path))
 def run(*cmd,cwd=root):
     subprocess.run(cmd,cwd=cwd,env=env,check=True)
 out.parent.mkdir(parents=True,exist_ok=True)
@@ -28,11 +28,23 @@ with tempfile.TemporaryDirectory(dir=out.parent) as stage:
     c=d/'c64'
     a=d/'atari'
     for sub in ('atari','c64','common'):
-        shutil.copytree(root/sub,d/sub)
-    raw=Path(stage)/'extracted'
-    run('cargo','run','--quiet','--locked','--manifest-path','loader/Cargo.toml','--',args.disk64.resolve(),raw)
+        shutil.copytree(root/sub,d/sub,ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    if (root/'.tools').is_dir():
+        try:
+            cache=os.path.relpath(root/'.tools',out/'common')
+        except ValueError:  # Different Windows drives.
+            cache=str(root/'.tools')
+        (d/'common'/'.tool-cache').write_text(cache,encoding='utf-8')
+    prg=subprocess.check_output([env['ANALYSIS'],'--d64',args.disk64,'DROP ZONE  [TDB]'])
+    if len(prg)!=44916 or not prg.startswith(bytes.fromhex('01 08 0f 08 cf 07 9e 32 30 36 35')):
+        raise SystemExit('Unexpected TDB loader')
+    (c/'disk.prg').write_bytes(prg)
+    ram=subprocess.check_output([env['ANALYSIS'],'--unpack-prg',c/'disk.prg',root/'loader/unpack.toml'])
+    if len(ram)!=65536:
+        raise SystemExit('Expected 64 KiB after the TDB loader')
+    (c/'game.bin').write_bytes(ram[0x820:0xbf00])
+    (c/'unpacked-0801-cfff.bin').write_bytes(ram[0x801:0xd000])
     shutil.copy(args.disk64,c/'original.d64')
-    for f in raw.iterdir(): shutil.copy(f,c)
     # Recover the unpacked tail from the original RLE stream, before loader edits.
     stream=(c/'disk.prg').read_bytes()[33:0xb6b0-0x7ff]
     runs={int(addr,16):int(size) for addr,size in (line.split() for line in (c/'runs.txt').read_text().splitlines())}

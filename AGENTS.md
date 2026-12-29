@@ -5,7 +5,7 @@ Check Git status and read [the setup guide](SETUP.md) first. For C64 work also r
 ## Establish a baseline
 
 - Look for verified projects under `build/` or a user-specified output folder. Each output contains `c64/game.gazm` and `atari/game.gazm`. Check which images the results describe before reusing them.
-- From the repository root run `python3 setup.py --mcp "path/to/game.d64" "path/to/game.atr"` for a first build. Use `py -3` on Windows. Only need tools? Run `python3 setup.py --mcp`. This builds the server. The probe scripts launch it themselves.
+- From the repository root run `python3 setup.py "path/to/game.d64" "path/to/game.atr"` for a first build. Use `py -3` on Windows. Only need tools? Run `python3 setup.py`. This downloads the server. The probe scripts launch it themselves.
 - For later builds use `python3 build.py "path/to/game.d64" "path/to/game.atr" --out build/next`. Pick a fresh output directory each time. Both scripts accept `--out`. Preserve prior work and keep disks, binaries and generated listings out of Git.
 - Respect the disk hash checks. If inputs are missing, ask for their paths and continue with the tracked research. Clearly identify any checks you could not run.
 

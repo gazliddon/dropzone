@@ -8,7 +8,7 @@ c64=root.parent/'c64'
 sys.path.insert(0, str(root.parent/'common'))
 from tool_paths import executable
 gazm=executable('GAZM','gazm-next/target/release/gazm')
-analysis=executable('ANALYSIS','gazm-reverse/target/debug/gazm-analysis')
+analysis=executable('ANALYSIS','gazm-reverse/target/debug/gazm-6502')
 def run(*cmd,**kw):
     return subprocess.check_output(cmd,**kw)
 disk=root/'original.atr'

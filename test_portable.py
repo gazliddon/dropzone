@@ -54,8 +54,8 @@ class PortableBuild(unittest.TestCase):
                 self.assertEqual((self.work/"chunks"/(t["name"]+".bin")).read_bytes(),
                                  image[start:start+t["length"]])
         (self.work/"modules.gazm").write_bytes(b'    org $0820\n    incbin "game.bin"\n')
-        gazm = os.environ.get("GAZM",str(ROOT.parent/"gazm-next/target/release"/
-                                         ("gazm.exe" if os.name=="nt" else "gazm")))
+        from common.tool_paths import executable
+        gazm = executable("GAZM", "gazm-next/target/release/gazm")
         for config in ("gazm.toml","launch.toml","loader.toml"):
             if config=="loader.toml":
                 self.python("c64/pack.py")

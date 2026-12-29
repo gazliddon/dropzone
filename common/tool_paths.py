@@ -16,6 +16,13 @@ def executable(variable, relative):
     if os.environ.get(variable):
         return Path(os.environ[variable]).resolve(strict=True)
     name = relative + (".exe" if os.name == "nt" else "")
+    if __package__:
+        from .release import installed
+    else:
+        from release import installed
+    cached = installed(Path(name).name)
+    if cached:
+        return cached
     for parent in Path(__file__).resolve().parents:
         candidate = parent/name
         if candidate.is_file():

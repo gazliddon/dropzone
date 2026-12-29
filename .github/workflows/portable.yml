@@ -17,42 +17,21 @@ jobs:
         with:
           path: dropzone
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: gazliddon/crates
-          ref: bae8609756571512f4653d18669e0e680eff87e1
-          path: crates
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Build the C64 extractor
-        run: cargo build --locked --manifest-path dropzone/loader/Cargo.toml
-      - name: Verify the published Gazm 0.13.0 assembler
+      - name: Test installer and cached tool verification
+        working-directory: dropzone
+        run: python test_release.py
+      - name: Verify the published assembler using the installer
+        working-directory: dropzone
         shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          from pathlib import Path
-          import hashlib, os, tarfile, urllib.request, zipfile
-          if os.name == 'nt':
-              archive = 'gazm-x86_64-pc-windows-msvc.zip'
-              digest = 'cfd8f7629c0ba3891267e057c37ccb0d71ac047b2cc6db2b0d70d0ef8dd49f53'
-              name = 'gazm.exe'
-          else:
-              archive = 'gazm-x86_64-unknown-linux-gnu.tar.gz'
-              digest = '8f04629c38e27dcd5b7fedc8588c72eb2f2569b24fa90485fb6b01097b5cb039'
-              name = 'gazm'
-          urllib.request.urlretrieve('https://github.com/gazliddon/gazm/releases/download/v0.13.0/'+archive, archive)
-          if hashlib.sha256(Path(archive).read_bytes()).hexdigest() != digest:
-              raise SystemExit('Wrong archive checksum')
-          dest = Path('gazm-next/target/release') / name
-          dest.parent.mkdir(parents=True)
-          if os.name == 'nt':
-              with zipfile.ZipFile(archive) as z:
-                  dest.write_bytes(z.read(name))
-          else:
-              with tarfile.open(archive) as t:
-                  dest.write_bytes(t.extractfile(name).read())
-              dest.chmod(0o755)
+          from common.release import install_package, packages, ROOT
+          pkg = next(p for p in packages() if p["repo"] == "gazliddon/gazm")
+          install_package(pkg, ROOT/".tools")
       - name: Test synthetic disks, graphics, PRGs and packing
         working-directory: dropzone
         run: python test_portable.py

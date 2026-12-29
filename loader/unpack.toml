@@ -1,0 +1,15 @@
+# TDB disk. Run the first SYS until the BASIC restart.
+[[stage]]
+start = 0x0811
+stop = 0xa8bc
+limit = 1000000
+check = [{address = 0x080d, bytes = [0x4c, 0x00, 0xc0]}]
+
+# SYS 2061. Stub SETMSG and CHROUT. Follow the monitor's BRK vector.
+[[stage]]
+start = 0x080d
+stop = 0x0820
+limit = 10000
+return_from = [0xff90, 0xffd2]
+brk = {at = 0xc05d, vector = 0x0316, target = 0xc05e}
+check = [{address = 1, bytes = [0x36]}]

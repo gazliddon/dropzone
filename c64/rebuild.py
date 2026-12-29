@@ -52,7 +52,7 @@ def rebuild(tmp, edited):
     if edited and (ROOT/"gfx/.raw-assets").exists():
         raise SystemExit("Regenerate with ImageMagick 7 before building edited graphics.")
     gazm = executable("GAZM", "gazm-next/target/release/gazm")
-    analysis = executable("ANALYSIS", "gazm-reverse/target/debug/gazm-analysis")
+    analysis = executable("ANALYSIS", "gazm-reverse/target/debug/gazm-6502")
     rows = []
     if os.environ.get("GAZM_ARITHMETIC") != "1":
         help_result = subprocess.run([gazm, "explain", "functions", "--cpu", "6502", "--json"],
