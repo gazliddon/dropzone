@@ -23,15 +23,9 @@ jobs:
       - name: Test installer and cached tool verification
         working-directory: dropzone
         run: python test_release.py
-      - name: Verify the published assembler using the installer
+      - name: Fetch and verify both public releases
         working-directory: dropzone
-        shell: python
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          from common.release import install_package, packages, ROOT
-          pkg = next(p for p in packages() if p["repo"] == "gazliddon/gazm")
-          install_package(pkg, ROOT/".tools")
+        run: python setup.py
       - name: Test synthetic disks, graphics, PRGs and packing
         working-directory: dropzone
         run: python test_portable.py

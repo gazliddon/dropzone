@@ -10,7 +10,7 @@ Open this repository in your coding agent and paste this.
 Follow AGENTS.md, ask for my disk paths if needed, rebuild both versions and show me the verified assembly files.
 ```
 
-You need Python 3.11+ and GitHub CLI signed in with access to both private repositories. [Setup](SETUP.md) downloads verified tools for Windows x64, Linux x64 or Apple Silicon. No Rust installation required.
+Once you have this checkout and your disks, all you need is Python 3.11+. [Setup](SETUP.md) downloads verified tools for Windows x64, Linux x64 or Apple Silicon. No Rust installation required.
 
 ## Explore the game
 

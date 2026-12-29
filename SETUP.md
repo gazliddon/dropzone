@@ -4,7 +4,9 @@ This repository contains the project metadata, loader and build recipes, researc
 
 ## Quick start on Windows, Linux and macOS
 
-Install Python 3.11+ and [GitHub CLI](https://cli.github.com/). Run `gh auth login` once with an account that can read both private repositories. Git is needed for the clone command. If you already have the checkout, start at the setup command.
+Use Python 3.11 or newer. If you have the checkout, skip straight to the setup command. It downloads both public releases without signing in.
+
+To clone this private repo, sign in with `gh auth login` first. Git and GitHub CLI are only needed for the clone command below.
 
 Supported builds cover Windows x64, Linux x64 (glibc, tested on Ubuntu) and Apple Silicon macOS.
 
