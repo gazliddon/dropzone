@@ -46,6 +46,12 @@ for table in tomllib.loads(Path("project.toml").read_text())["tables"]:
     if not name.isidentifier() or name in {"game","rebuilt","tail","packed"}:
         raise SystemExit(f"Reserved binary name {name}")
     args.dest.mkdir(exist_ok=True,parents=True)
+    if args.action=="build" and Path("gfx/.raw-assets").exists():
+        start=base-0x820
+        if start<0 or length<1 or start+length>len(image):
+            raise ValueError(f"Invalid image range for {name}")
+        (args.dest/(name+".bin")).write_bytes(image[start:start+length])
+        continue
     key = (base,length)
     if key in tiles.SHEETS or key==tiles.TERRAIN:
         chunk=tiles.convert_table(key,image[base-0x820:base-0x820+length],args.dest,args.action,export,encode)

@@ -3,6 +3,10 @@ set -eu
 export PATH="/opt/homebrew/bin:$PATH"
 cd "${0:A:h}"
 gazm="${GAZM:-$HOME/development/gazm-next/target/debug/gazm}"
+if [[ ${1:-} == --edited && -f gfx/.raw-assets ]]; then
+    echo 'Regenerate with ImageMagick 7 before building edited graphics.' >&2
+    exit 1
+fi
 row_args=()
 if [[ ${GAZM_ARITHMETIC:-0} != 1 ]] && "$gazm" explain functions --cpu 6502 --json | grep -q 'Expression functions'; then
     row_args=(--row-function SPRITE_ROW_BYTES spr_row)

@@ -7,6 +7,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('disk64',type=Path)
 parser.add_argument('disk8',type=Path)
 parser.add_argument('--out',type=Path,default=root/'build')
+parser.add_argument('--raw-assets',action='store_true',help='Extract binary chunks directly without generating PNGs')
 args=parser.parse_args()
 out=args.out.resolve()
 def check(p,expected):
@@ -46,7 +47,11 @@ with tempfile.TemporaryDirectory(dir=out.parent) as stage:
             i+=1
     if len(data)!=0xd001-0x820: raise ValueError('Unexpected C64 unpacked size')
     (c/'tail.bin').write_bytes(data[0xbf00-0x820:])
-    run(sys.executable,'-B','gfx/sprites.py','export','gfx',cwd=c)
+    if not args.raw_assets and shutil.which('magick'):
+        run(sys.executable,'-B','gfx/sprites.py','export','gfx',cwd=c)
+    else:
+        print('Using original binary graphics. Install ImageMagick 7 for editable PNGs.',flush=True)
+        (c/'gfx/.raw-assets').touch()
     run('zsh','Rebuild.command',cwd=c)
     shutil.copy(args.disk8,a/'original.atr')
     run(sys.executable,'extract.py',cwd=a)
