@@ -1,0 +1,42 @@
+name: Portable reconstruction
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: dropzone
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gazliddon/gazm
+          ref: v0.13.0
+          path: gazm-next
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gazliddon/crates
+          ref: bae8609756571512f4653d18669e0e680eff87e1
+          path: crates
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build the C64 extractor
+        run: cargo build --locked --manifest-path dropzone/loader/Cargo.toml
+      - name: Build the assembler
+        working-directory: gazm-next
+        run: cargo build --release -p gazm --bin gazm
+      - name: Test synthetic disks, graphics, PRGs and packing
+        working-directory: dropzone
+        run: python test_portable.py

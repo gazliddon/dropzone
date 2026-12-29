@@ -7,7 +7,7 @@ import subprocess
 import tomllib
 
 palette = [bytes.fromhex(c) for c in ("101828", "40bfff", "fff2ba", "ff6848")]
-magick = shutil.which("magick") or "/opt/homebrew/bin/magick"
+magick = shutil.which("magick") or "magick"
 
 def convert(*args, data=None):
     return subprocess.run([magick, *args], input=data, stdout=subprocess.PIPE, check=True).stdout

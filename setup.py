@@ -15,8 +15,8 @@ parser.add_argument("--out", type=Path, help="Fresh output folder for the two po
 args = parser.parse_args()
 if len(args.disks) not in (0, 2) or (args.out and not args.disks):
     parser.error("Supply both the C64 D64 and Atari ATR, or neither for tools only.")
-if sys.version_info < (3,11) or not shutil.which("zsh"):
-    sys.exit("Dropzone requires Python 3.11+ and zsh.")
+if sys.version_info < (3,11):
+    sys.exit("Dropzone requires Python 3.11+.")
 for path in args.disks:
     if not path.is_file():
         sys.exit(f"Missing disk image: {path}")
@@ -39,4 +39,4 @@ run(sys.executable, workbench/"setup.py", *(["--local"] if args.local else []),
 if args.disks:
     run(sys.executable, root/"build.py", *args.disks, *(["--out",args.out] if args.out else []))
 else:
-    print("Tools ready. Run python3 build.py path/to/c64.d64 path/to/atari.atr")
+    print("Tools ready. Run python build.py path/to/c64.d64 path/to/atari.atr")

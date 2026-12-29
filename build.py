@@ -16,8 +16,10 @@ check(args.disk64,'f5ae0951f00baf1e54fad9a61648c8a0c0172cc8939afd17e2d447b36688e
 check(args.disk8,'7dd67e51ca92bb0d82c34d0613c6c3417de7bf563ed5e89686fc391dc0ba0362')
 if out.exists(): raise SystemExit('Choose an unused --out directory. Existing work is preserved.')
 env=os.environ.copy()
+env['PYTHONUTF8']='1'
+exe='.exe' if os.name=='nt' else ''
 for name,path in [('GAZM','gazm-next/target/release/gazm'),('ANALYSIS','gazm-reverse/target/debug/gazm-analysis')]:
-    env[name]=str(Path(env.get(name,root.parent/path)).resolve(strict=True))
+    env[name]=str(Path(env.get(name,root.parent/(path+exe))).resolve(strict=True))
 def run(*cmd,cwd=root):
     subprocess.run(cmd,cwd=cwd,env=env,check=True)
 out.parent.mkdir(parents=True,exist_ok=True)
@@ -52,7 +54,7 @@ with tempfile.TemporaryDirectory(dir=out.parent) as stage:
     else:
         print('Using original binary graphics. Install ImageMagick 7 for editable PNGs.',flush=True)
         (c/'gfx/.raw-assets').touch()
-    run('zsh','Rebuild.command',cwd=c)
+    run(sys.executable,'rebuild.py',cwd=c)
     shutil.copy(args.disk8,a/'original.atr')
     run(sys.executable,'extract.py',cwd=a)
     run(sys.executable,'compare.py',cwd=a)

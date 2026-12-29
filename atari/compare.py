@@ -17,11 +17,11 @@ with tempfile.TemporaryDirectory() as tmp:
     d=Path(tmp)
     for f in ('main.gazm','gazm.toml'):
         shutil.copy(root/f,d)
-    (d/'game.gazm').write_text(listing)
+    (d/'game.gazm').write_text(listing,encoding="utf-8",newline="\n")
     run(gazm,'build',cwd=d)
     image=(root/'game.bin').read_bytes()
     assert (d/'rebuilt.bin').read_bytes()==image
-    (root/'game.gazm').write_text(listing)
+    (root/'game.gazm').write_text(listing,encoding="utf-8",newline="\n")
     shutil.copy(d/'rebuilt.bin',root)
     # Preserve the boot loader, skipped sectors and disk tail verbatim.
     original=disk.read_bytes()
@@ -33,10 +33,10 @@ with tempfile.TemporaryDirectory() as tmp:
     assert rebuilt==original
     (root/'rebuilt.atr').write_bytes(rebuilt)
     shutil.copy(root.parent/'common/dispatch.gazm',d)
-    states=[l for l in (c64/'game.gazm').read_text().splitlines() if l.startswith('STATE_') and ' equ ' in l]
+    states=[l for l in (c64/'game.gazm').read_text(encoding="utf-8").splitlines() if l.startswith('STATE_') and ' equ ' in l]
     assert len(states)==7
     for project,pc,origin in [(root,0x3045,0x3000),(c64,0x0874,0x820)]:
-        source=(project/'game.gazm').read_text()
+        source=(project/'game.gazm').read_text(encoding="utf-8")
         start=source.index('\ndispatch_state:\n')
         end=source.index('    jmp wait_while_paused',start)+len('    jmp wait_while_paused')
         if project==c64:
@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as tmp:
             source='\n'.join(states)+'\n'+source
             start=source.index('\ndispatch_state:\n')
             end=source.index('    jmp wait_while_paused',start)+len('    jmp wait_while_paused')
-        (d/'game.gazm').write_text(source[:start]+'\n    include "dispatch.gazm"\n'+source[end:])
+        (d/'game.gazm').write_text(source[:start]+'\n    include "dispatch.gazm"\n'+source[end:],encoding='utf-8',newline='\n')
         reference=(project/'game.bin').read_bytes()
         (d/'main.gazm').write_text(f'    include "game.gazm"\n    writebin "shared.bin",${origin:04x},${len(reference):04x}\n')
         (d/'shared.bin').unlink(missing_ok=True)

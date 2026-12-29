@@ -4,7 +4,7 @@ import re
 import sys
 
 root = Path(sys.argv[1])
-paths = re.findall(r'^    include "(src/\w+\.gazm)"$', (root / "modules.gazm").read_text(), re.M)
+paths = re.findall(r'^    include "(src/\w+\.gazm)"$', (root / "modules.gazm").read_text(encoding="utf-8"), re.M)
 chunks = [(root / name).read_bytes() for name in paths]
 if not paths or b"".join(chunks) != (root / "game.gazm").read_bytes():
     raise SystemExit("Module order or contents differ from game.gazm")
@@ -28,4 +28,4 @@ for name, chunk in zip(paths, chunks):
     end = start + len(text.splitlines()) - 1
     lines.append(f"| [{Path(name).stem}]({name}) | `{label[1] if label else 'equates'}` | [{start}–{end}](game.gazm#L{start}) |")
     start = end + 1
-(root / "Source.md").write_text("\n".join(lines) + "\n")
+(root / "Source.md").write_text("\n".join(lines) + "\n",encoding="utf-8",newline="\n")

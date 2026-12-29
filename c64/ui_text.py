@@ -6,8 +6,8 @@ import tomllib
 
 source = Path(sys.argv[1])
 image = Path("game.bin").read_bytes()
-strings = tomllib.loads(Path("ui-text.toml").read_text())["strings"]
-project = tomllib.loads(Path("project.toml").read_text())
+strings = tomllib.loads(Path("ui-text.toml").read_text(encoding="utf-8"))["strings"]
+project = tomllib.loads(Path("project.toml").read_text(encoding="utf-8"))
 if "--original-credit" in sys.argv:
     strings["3AD0"] = image[0x3ad0-0x820:0x3ae9-0x820].decode("ascii").replace("@"," ")
 labels = {t["name"]+":": t["start"] for t in project["tables"]}
@@ -43,7 +43,7 @@ def flush():
     pc += len(pending)
     pending.clear()
 
-for line in source.read_text().splitlines():
+for line in source.read_text(encoding="utf-8").splitlines():
     if pc is not None and line.startswith("    db "):
         pending.extend(int(tok[1:],16) for tok in line[7:].split(","))
         continue
@@ -56,4 +56,4 @@ for line in source.read_text().splitlines():
 flush()
 if substitutions:
     raise SystemExit(f"Missing assembly for UI text at ${min(substitutions):04X}")
-source.write_text("\n".join(out)+"\n")
+source.write_text("\n".join(out)+"\n", encoding="utf-8", newline="\n")
