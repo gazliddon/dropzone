@@ -1,0 +1,81 @@
+# Text runs by C64 address. Use upper-case letters, digits and spaces. Keep lengths exact.
+[strings]
+
+# msg_empty
+
+# msg_wave_complete
+"39CF" = "ATTACK WAVE "
+"39DD" = " COMPLETED"
+
+# msg_bonus
+"39F6" = "BONUS   X  "
+"3A02" = "00"
+
+# msg_no_bonus
+"3A0D" = "NO BONUS AWARDED"
+
+# msg_trailer_invasion
+"3A26" = "TRAILER INVASION"
+
+# msg_adversaries
+"3A3E" = "MAN        NEMESITE      SPORE"
+"3A65" = "PLANTER   BLUNDER STORM   TRAILER"
+"3A8F" = "ANDROID       NMEYE     ANTI MATTER"
+
+# msg_game_over
+"3AB5" = "G A M E  O V E R"
+
+# msg_author_credit
+"3AD0" = "   BY  ARCHER MACLEAN    "
+
+# msg_qualification
+"3AF6" = "YOU HAVE QUALIFIED"
+"3B0B" = "FOR ENTRY INTO THE"
+"3B20" = "DROPZONE"
+"3B2B" = "HALL OF FAME"
+
+# msg_rank_intro
+"3B45" = "YOUR RANK IS"
+
+# msg_unlisted
+"3B58" = "NOT LISTED  PRACTICE RECOMMENDED"
+
+# msg_dextral_dodger
+"3B7D" = "DEXTRAL DODGER"
+
+# msg_trekie
+"3B90" = "TREKIE"
+
+# msg_moon_cadet
+"3B9B" = "MOON CADET"
+
+# msg_planetsman
+"3BAA" = "PLANETSMAN"
+
+# msg_ace
+"3BB9" = "ACE"
+
+# msg_planet_marshal
+"3BC1" = "PLANET MARSHAL"
+
+# msg_planet_lord
+"3BD4" = "PLANET  LORD"
+
+# msg_star_warrior
+"3BE5" = "STAR WARRIOR"
+
+# msg_solar_prodigy
+"3BF6" = "SOLAR  PRODIGY"
+
+# msg_mission_complete
+"3C08" = "MISSION  COMPLETED"
+"3C1C" = "YOU ARE A MEGASTAR"
+
+# heading_dropzone
+"84A7" = "  DROPZONE  "
+
+# heading_hall_of_fame
+"84B4" = "HALL OF FAME"
+
+# heading_adversaries
+"84C1" = "DROPZONE ADVERSARIES"

@@ -1,0 +1,2 @@
+    include "modules.gazm"
+    writebin "rebuilt.bin", $0820, $b6e0

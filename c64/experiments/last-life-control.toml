@@ -1,0 +1,27 @@
+name = "Last life at 9980 points"
+[[step]]
+id = "title"
+run_ms = 4000
+joystick = [2,16,12]
+[[step]]
+id = "play"
+until = "$09AD"
+set = { life_loss_pending=1, spare_lives=0, bomb_stock=3, score_byte_0=0, score_byte_1=0, score_byte_2=153, score_byte_3=128 }
+expect = { game_state=1 }
+[[step]]
+id = "death"
+until = "handle_life_loss"
+expect = { game_state=3, spare_lives=0 }
+[[step]]
+id = "award"
+until = "$0B40"
+expect = { score_byte_1=0, score_byte_2=153, score_byte_3=144, spare_lives=0, bomb_stock=3 }
+[[step]]
+id = "decision"
+until = "$0BE7"
+capture = ["spare_lives","life_loss_pending","bomb_stock"]
+[[step]]
+id = "outcome"
+until = "$0C0A"
+expect = { spare_lives=0, game_state=4 }
+capture = ["bomb_stock","object_y_speed[127]","wave_number","cloak_active"]

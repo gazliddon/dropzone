@@ -1,0 +1,126 @@
+; File includes the two-byte C64 load address.
+    org $07ff
+    dw $0801
+    dw $080f,1999
+    db $9e,$32,$30,$36,$35,$20,$54,$44,$20,0
+    dw 0
+disk_start:
+    nop
+    nop
+    nop
+    nop
+    nop
+    lda #$36
+    sta $01
+    jmp install_unpacker
+    db $7b,$7b,$7b
+    incbin "packed.bin"
+install_unpacker:
+    sei
+    ldx #0
+    ldy #0
+    stx $14
+    sty $15
+    ldx #$af
+    ldy #$b6
+    stx $fc
+    sty $fd
+    ldy #0
+    ldx #$a2
+copy_unpacker:
+    lda $b6d0,x
+    sta $0333,x
+    dex
+    bne copy_unpacker
+    jmp literal_ready
+
+; Copied from $B6D1 to $0334, then copied again to $0801.
+    org $0801
+    put $b6d1
+    dw $080b,0
+    db $9e,$32,$30,$36,$31,0
+    dw 0
+    jmp $c000
+    sta $a5
+    sta $ae
+    lda #9
+    sta $a6
+    lda #$e0
+    sta $af
+    lda ($a5),y
+    sta ($ae),y
+
+; Execute in the cassette buffer while expanding backwards.
+    org $0353
+    put $b6f0
+read_count:
+    dey
+    cpy #$ff
+    bne count_ready
+    dec $fd
+count_ready:
+    lda ($fc),y
+    sta $ff
+    dey
+    cpy #$ff
+    bne value_ready
+    dec $fd
+value_ready:
+    lda ($fc),y
+    cmp #$7b
+    beq finish_unpack
+repeat_byte:
+    sta $d000,x
+    dex
+    cpx #$ff
+    bne count_down
+    dec repeat_byte+2
+    dec literal_byte+2
+count_down:
+    dec $ff
+    bne repeat_byte
+unpack_next:
+    dey
+    cpy #$ff
+    bne literal_ready
+    dec $fd
+literal_ready:
+    lda ($fc),y
+    cmp #$7b
+    beq read_count
+literal_byte:
+    sta $d000,x
+    dex
+    cpx #$ff
+    bne unpack_next
+    dec repeat_byte+2
+    dec literal_byte+2
+    bne unpack_next
+finish_unpack:
+    ldx #$1f
+copy_basic:
+    lda $0333,x
+    sta $0800,x
+    dex
+    bne copy_basic
+    lda #$7b
+    sta $09e4
+    sta $0c00
+    sta $1ec0
+    sta $1ec4
+    sta $1ee3
+    sta $1ee7
+    sta $2890
+    sta $438f
+    sta $5564
+    sta $92e5
+    sta $92ec
+    sta $92fe
+    sta $93c7
+    lda #$37
+    sta $01
+    cli
+    jmp $a8bc
+    org $b773
+    put $b773
+    writebin "rebuilt-disk.prg",$07ff,$af74

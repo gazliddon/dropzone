@@ -1,0 +1,5 @@
+[[targets]]
+name = "main"
+cpu = "Cpu6502"
+project-file = "main.gazm"
+mem-size = 65536

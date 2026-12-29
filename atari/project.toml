@@ -1,0 +1,500 @@
+entries = [0x3000]
+io_visible = false
+[names]
+game_entry = 0x3000
+dispatch_state = 0x3045
+game_state = 0x05ae
+pause_flag = 0x0600
+wait_while_paused = 0x3090
+reset_game_state = 0x3029
+start_game_session = 0x3098
+update_play = 0x30f8
+complete_wave = 0x3173
+handle_life_loss = 0x3287
+handle_game_over = 0x337f
+hall_entry_stub = 0x865e
+adjust_vertical_speed = 0x51de
+erase_object_pose = 0x508a
+erase_pose_tiles = 0x509f
+check_visible_column = 0x5117
+draw_object_tiles = 0x5051
+calculate_tile_position = 0x5179
+integrate_object_y = 0x512d
+integrate_object_x = 0x50d5
+finish_vertical_step = 0x5178
+select_tile_pose = 0x51ac
+finish_tile_position = 0x51dd
+finish_speed_adjustment = 0x522a
+adjust_horizontal_speed = 0x522b
+begin_object_hit = 0x42d4
+world_wrap_offset = 0xc6
+visible_column_start = 0x0527
+visible_column_last = 0x0528
+horizontal_speed_limit = 0x05dd
+vertical_speed_limit = 0x05de
+next_tile_row_page = 0x4762
+
+[[ram]]
+name = "object_x"
+description = "World column by object index"
+start = 8192
+length = 128
+
+[[ram]]
+name = "object_x_fraction"
+description = "Horizontal fraction in 1/256 columns by object index"
+start = 8320
+length = 128
+
+[[ram]]
+name = "object_x_speed"
+description = "Horizontal speed magnitude by object index"
+start = 8448
+length = 128
+
+[[ram]]
+name = "object_x_direction"
+description = "Horizontal direction, zero moves right by object index"
+start = 8576
+length = 128
+
+[[ram]]
+name = "object_y"
+description = "World row by object index"
+start = 8704
+length = 128
+
+[[ram]]
+name = "object_y_fraction"
+description = "Vertical fraction in 1/256 rows by object index"
+start = 8832
+length = 128
+
+[[ram]]
+name = "object_y_speed"
+description = "Vertical speed magnitude by object index"
+start = 8960
+length = 128
+
+[[ram]]
+name = "object_y_direction"
+description = "Vertical direction, zero moves down by object index"
+start = 9088
+length = 128
+
+[[ram]]
+name = "object_draw_column"
+description = "Previous drawing column by object index"
+start = 9216
+length = 128
+
+[[ram]]
+name = "object_draw_row_page"
+description = "Previous drawing row page by object index"
+start = 9344
+length = 128
+
+[[ram]]
+name = "object_tile_offset"
+description = "Four-byte pose offset by object index"
+start = 9472
+length = 128
+
+[[ram]]
+name = "object_flags"
+description = "State bits, including active bit 6 and drawn bit 7 by object index"
+start = 9600
+length = 128
+
+[[ram]]
+name = "object_time"
+description = "Timer cleared by hit handling by object index"
+start = 9728
+length = 128
+
+[[ram]]
+name = "object_y_adjust"
+description = "Vertical speed adjustment by object index"
+start = 10624
+length = 128
+
+[[ram]]
+name = "object_y_goal"
+description = "Target row by object index"
+start = 10752
+length = 128
+
+[[ram]]
+name = "object_x_adjust"
+description = "Horizontal speed adjustment by object index"
+start = 10880
+length = 128
+
+[[ram]]
+name = "object_x_goal"
+description = "Target column by object index"
+start = 11008
+length = 128
+
+[[aliases]]
+name = "pose_ptr"
+address = 185
+length = 2
+ranges = [[20561, 20690]]
+
+[[aliases]]
+name = "old_tile_ptr"
+address = 187
+length = 2
+ranges = [[20618, 20690], [20857, 20908]]
+
+[[aliases]]
+name = "new_tile_ptr"
+address = 189
+length = 2
+ranges = [[20561, 20615], [20857, 20908]]
+
+[[aliases]]
+name = "tile_object_index"
+address = 194
+length = 1
+ranges = [[20561, 20690]]
+
+[[aliases]]
+name = "visible_test_column"
+address = 176
+length = 1
+ranges = [[20759, 20780]]
+
+[[aliases]]
+name = "tile_x_phase_bits"
+address = 176
+length = 1
+ranges = [[20908, 20957]]
+
+[[aliases]]
+name = "tile_y_phase_bits"
+address = 177
+length = 1
+ranges = [[20908, 20957]]
+
+[[aliases]]
+name = "shifted_x_phase"
+address = 178
+length = 1
+ranges = [[20908, 20957]]
+
+[[aliases]]
+name = "old_pose_offset"
+address = 195
+length = 1
+ranges = [[20908, 20957]]
+
+[[aliases]]
+name = "tile_erase_index"
+address = 192
+length = 1
+ranges = [[20857, 20957]]
+
+[[routines]]
+address = 21035
+summary = "Adjust horizontal speed toward the target column."
+inputs = "Y = object index"
+outputs = "X and Y preserved. An adjustment of zero leaves speed unchanged"
+alters = "A and arithmetic flags"
+reads = "object_x, object_x_goal, object_x_adjust, horizontal_speed_limit"
+writes = "object_x_speed and object_x_direction"
+requires = "Binary arithmetic"
+
+[[routines]]
+address = 20693
+summary = "Move horizontally in the wrapping world and test visibility."
+inputs = "Y = object index"
+outputs = "C set inside the viewport. X and Y preserved"
+alters = "A, arithmetic flags"
+reads = "object_x_speed, object_x_direction, viewport bounds"
+writes = "object_x, object_x_fraction, visible_test_column"
+requires = "Binary arithmetic (D clear)"
+
+[[routines]]
+address = 20759
+summary = "Test the wrapped column against both viewport edges."
+inputs = "Y = object index"
+outputs = "C set if visible. visible_test_column holds the adjusted column"
+alters = "A, arithmetic flags"
+reads = "object_x, world_wrap_offset, visible_column_start, visible_column_last"
+writes = "visible_test_column"
+requires = "Binary arithmetic (D clear)"
+
+[[routines]]
+address = 20781
+summary = "Integrate vertical motion through the 16-row playfield."
+inputs = "Y = object index"
+outputs = "Y preserved. C set on a row wrap for valid input rows"
+alters = "A, arithmetic flags"
+reads = "object_y_speed, object_y_direction"
+writes = "object_y, object_y_fraction"
+requires = "Binary arithmetic (D clear)"
+
+[[routines]]
+address = 20958
+summary = "Accelerate toward the goal or brake against the current direction."
+inputs = "Y = object index"
+outputs = "C set on reversal. X and Y preserved"
+alters = "A, arithmetic flags"
+reads = "object_y, object_y_goal, object_y_adjust, vertical_speed_limit"
+writes = "object_y_speed, object_y_direction"
+requires = "Binary arithmetic (D clear)"
+
+[[routines]]
+address = 20857
+summary = "Prepare old and new character addresses and select a preshifted pose."
+inputs = "Y = object index"
+outputs = "old_tile_ptr = old address, new_tile_ptr = new address, old_pose_offset = previous pose"
+alters = "A, arithmetic flags, tile_x_phase_bits, tile_y_phase_bits, shifted_x_phase, tile_erase_index"
+reads = "object_x, object_y, both fractions and world_wrap_offset"
+writes = "object_draw_column, object_draw_row_page, object_tile_offset"
+requires = "Binary arithmetic (D clear)"
+
+[[routines]]
+address = 20561
+summary = "Draw up to four nonzero chars clockwise from the top left."
+inputs = "Y = object index, pose_ptr = pose table, new_tile_ptr = top left"
+outputs = "Y restored from tile_object_index. Bit 7 of object_flags set"
+alters = "A, X, Y, N, Z, new_tile_ptr"
+reads = "object_tile_offset, four pose bytes and next_tile_row_page"
+writes = "World cells and bit 7 of object_flags"
+requires = "tile_object_index holds the index to resume"
+
+[[routines]]
+address = 20639
+summary = "Clear just the cells covered by the old pose."
+inputs = "A = old pose offset, pose_ptr = pose table, old_tile_ptr = old top left"
+outputs = "Y restored from tile_object_index"
+alters = "A, X, Y, N, Z, old_tile_ptr"
+reads = "Four pose bytes and row lookup"
+writes = "Nonzero pose positions in the world buffer"
+
+[[routines]]
+address = 20618
+summary = "Remove the stored pose and clear its drawn flag."
+inputs = "Y = object index, pose_ptr = pose table"
+outputs = "Y restored from tile_object_index"
+alters = "A, X, Y, N, Z, old_tile_ptr"
+reads = "object_draw_column, object_draw_row_page, object_tile_offset"
+writes = "object_flags and occupied world cells"
+
+[[locals]]
+scope = 20561
+address = 20581
+name = "top_right"
+
+[[locals]]
+scope = 20561
+address = 20590
+name = "bottom_right"
+
+[[locals]]
+scope = 20561
+address = 20606
+name = "bottom_left"
+
+[[locals]]
+scope = 20561
+address = 20615
+name = "restore_index"
+
+[[locals]]
+scope = 20639
+address = 20650
+name = "top_right"
+
+[[locals]]
+scope = 20639
+address = 20661
+name = "bottom_right"
+
+[[locals]]
+scope = 20639
+address = 20679
+name = "bottom_left"
+
+[[locals]]
+scope = 20639
+address = 20690
+name = "restore_index"
+
+[[locals]]
+scope = 20693
+address = 20726
+name = "store_column"
+
+[[locals]]
+scope = 20693
+address = 20732
+name = "move_left"
+
+[[locals]]
+scope = 20693
+address = 20756
+name = "store_left_column"
+
+[[locals]]
+scope = 20759
+address = 20768
+name = "test_bounds"
+
+[[locals]]
+scope = 20759
+address = 20780
+name = "done"
+
+[[locals]]
+scope = 20781
+address = 20823
+name = "move_up"
+
+[[locals]]
+scope = 20781
+address = 20839
+name = "decrement_row"
+
+[[locals]]
+scope = 20857
+address = 20880
+name = "compare_column"
+
+[[locals]]
+scope = 20857
+address = 20891
+name = "compare_row"
+
+[[locals]]
+scope = 20908
+address = 20951
+name = "check_vertical_alignment"
+
+[[locals]]
+scope = 20958
+address = 20978
+name = "above_goal"
+
+[[locals]]
+scope = 20958
+address = 20983
+name = "brake"
+
+[[locals]]
+scope = 20958
+address = 21015
+name = "accelerate"
+
+[[locals]]
+scope = 20958
+address = 21022
+name = "limit_speed"
+
+[[locals]]
+scope = 20958
+address = 21030
+name = "store_speed"
+
+[[locals]]
+scope = 20958
+address = 21033
+name = "no_reversal"
+
+[[routines]]
+address = 17108
+summary = "Start hit processing once for an active object."
+alters = "A and flags on the early exit. Active hits also call type handlers."
+inputs = "Y = object index"
+reads = "object_flags and two pointer tables"
+writes = "object_flags, object_time and two bytes through the saved pointer"
+outputs = "Bit 6 clear skips the hit. Otherwise keep the low two bits and set bit 5."
+
+[[comments]]
+address = 20891
+text = "Each tile row occupies one page. Atari starts at $0800, where the C64 uses $E000."
+
+[[comments]]
+address = 20908
+text = "The top two bits of each fraction select one of 16 poses. Each pose occupies four char codes."
+
+[[comments]]
+address = 20615
+text = "Restore the object index directly. The C64 version stamps both columns before returning."
+
+[[ram]]
+name = "temp_0"
+start = 176
+length = 1
+description = "Scratch storage with routine-specific aliases"
+
+[[ram]]
+name = "temp_1"
+start = 177
+length = 1
+description = "Scratch storage with routine-specific aliases"
+
+[[ram]]
+name = "temp_2"
+start = 178
+length = 1
+description = "Scratch storage with routine-specific aliases"
+
+[[ram]]
+name = "temp_3"
+start = 192
+length = 1
+description = "Scratch storage with routine-specific aliases"
+
+[[ram]]
+name = "temp_4"
+start = 194
+length = 1
+description = "Scratch storage with routine-specific aliases"
+
+[[ram]]
+name = "temp_5"
+start = 195
+length = 1
+description = "Scratch storage with routine-specific aliases"
+
+[[ram]]
+name = "temp_ptr_0"
+start = 185
+length = 2
+description = "Scratch storage with routine-specific aliases"
+
+[[ram]]
+name = "temp_ptr_1"
+start = 187
+length = 2
+description = "Scratch storage with routine-specific aliases"
+
+[[ram]]
+name = "temp_ptr_2"
+start = 189
+length = 2
+description = "Scratch storage with routine-specific aliases"
+
+[[constants]]
+name = "WORLD_COLUMNS"
+value = 208
+sites = [20720, 20724, 20754]
+
+[[constants]]
+name = "SCREEN_WIDTH"
+value = 40
+sites = [20762, 20874]
+
+[[constants]]
+name = "TILE_BASE_PAGE"
+value = 8
+sites = [20895]
+
+[[constants]]
+name = "POSE_PHASE_MASK"
+value = 192
+sites = [20916, 20927]

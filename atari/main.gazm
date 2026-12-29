@@ -1,0 +1,2 @@
+    include "game.gazm"
+    writebin "rebuilt.bin", $3000, $8b00

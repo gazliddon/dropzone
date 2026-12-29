@@ -1,0 +1,35 @@
+name = "Last life at 9990 points"
+[[step]]
+id = "title"
+run_ms = 4000
+joystick = [2,16,12]
+[[step]]
+id = "play"
+until = "$09AD"
+set = { life_loss_pending=1, spare_lives=0, bomb_stock=3, score_byte_0=0, score_byte_1=0, score_byte_2=153, score_byte_3=144 }
+expect = { game_state=1 }
+[[step]]
+id = "death"
+until = "handle_life_loss"
+expect = { game_state=3, spare_lives=0 }
+[[step]]
+id = "award"
+until = "$0B40"
+expect = { score_byte_1=1, score_byte_2=0, score_byte_3=0, spare_lives=1, bomb_stock=4 }
+[[step]]
+id = "decision"
+until = "$0BE7"
+capture = ["spare_lives","life_loss_pending","bomb_stock"]
+[[step]]
+id = "outcome"
+until = "$0C0A"
+expect = { spare_lives=0, game_state=1 }
+capture = ["bomb_stock","object_y_speed[127]","wave_number","cloak_active"]
+[[step]]
+id = "first-contact-check"
+until = "check_player_contacts"
+capture = ["cloak_active","effect_phase","object_update_clock","play_clock","sprite_collision_latch","background_collision_latch","life_loss_pending"]
+[[step]]
+id = "contacts-enabled"
+until = "$1CEE"
+capture = ["cloak_active","effect_phase","object_update_clock","play_clock","life_loss_pending"]

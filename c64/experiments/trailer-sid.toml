@@ -1,0 +1,48 @@
+name = "Trailer frequency from live SID inputs"
+[[step]]
+id = "title"
+run_ms = 4000
+joystick = [2,16,12]
+
+# Inject phase bytes only. Capture RAM, not the write-only SID registers.
+[[step]]
+id = "queue"
+until = "$40A3"
+set = { "effect_phase[0]"=240, "effect_phase[1]"=240, "effect_phase[2]"=240, "effect_phase[3]"=240, "effect_phase[4]"=240, "effect_phase[5]"=240, "effect_phase[6]"=240, "effect_phase[7]"=240, "effect_phase[8]"=240, "effect_phase[9]"=240, "effect_phase[10]"=240, "effect_phase[11]"=240, "effect_phase[12]"=240, "effect_phase[13]"=0, "effect_phase[14]"=240 }
+expect = {game_state=1}
+
+[[step]]
+id = "low-0"
+until = "$41AB"
+expect = { "$4A"=26, "$4B"=212, "$B8FA"=13 }
+capture = ["effect_phase[13]"]
+
+[[step]]
+id = "high-0"
+until = "$41B1"
+expect = { "$4A"=26, "$4B"=212, "$B8FA"=13 }
+capture = ["effect_phase[13]"]
+
+[[step]]
+id = "low-1"
+until = "$41AB"
+expect = { "$4A"=26, "$4B"=212, "$B8FA"=13 }
+capture = ["effect_phase[13]"]
+
+[[step]]
+id = "high-1"
+until = "$41B1"
+expect = { "$4A"=26, "$4B"=212, "$B8FA"=13 }
+capture = ["effect_phase[13]"]
+
+[[step]]
+id = "low-2"
+until = "$41AB"
+expect = { "$4A"=26, "$4B"=212, "$B8FA"=13 }
+capture = ["effect_phase[13]"]
+
+[[step]]
+id = "high-2"
+until = "$41B1"
+expect = { "$4A"=26, "$4B"=212, "$B8FA"=13 }
+capture = ["effect_phase[13]"]

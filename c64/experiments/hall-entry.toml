@@ -1,0 +1,100 @@
+name = "Hall of Fame entry at 19990 points"
+[[step]]
+id = "title"
+run_ms = 4000
+joystick = [2,16,12]
+[[step]]
+id = "play"
+until = "$09AD"
+set = { life_loss_pending=1, spare_lives=0, bomb_stock=3, score_byte_0=0, score_byte_1=1, score_byte_2=153, score_byte_3=128 }
+expect = { game_state=1 }
+[[step]]
+id = "death"
+until = "handle_life_loss"
+expect = { game_state=3, spare_lives=0 }
+[[step]]
+id = "award"
+until = "$0B40"
+expect = { score_byte_1=1, score_byte_2=153, score_byte_3=144, spare_lives=0, bomb_stock=3 }
+[[step]]
+id = "decision"
+until = "$0BE7"
+capture = ["spare_lives","life_loss_pending","bomb_stock"]
+[[step]]
+id = "outcome"
+until = "$0C0A"
+expect = { spare_lives=0, game_state=4 }
+capture = ["bomb_stock","object_y_speed[127]","wave_number","cloak_active"]
+
+[[step]]
+id = "qualified"
+until = "enter_hall_of_fame"
+expect = { game_state=5, "score_table_1[8]"=1, "score_table_2[8]"=153, "score_table_3[8]"=144 }
+# Supply decoded joystick bytes after polling. Fire is active low.
+
+[[step]]
+id = "poll-0"
+until = "$932B"
+set = { fire_input=0, player_direction_bits=15 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "poll-1"
+until = "$932B"
+set = { fire_input=1, player_direction_bits=11 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "poll-2"
+until = "$932B"
+set = { fire_input=1, player_direction_bits=15 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "poll-3"
+until = "$932B"
+set = { fire_input=1, player_direction_bits=11 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "poll-4"
+until = "$932B"
+set = { fire_input=0, player_direction_bits=15 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "poll-5"
+until = "$932B"
+set = { fire_input=1, player_direction_bits=7 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "poll-6"
+until = "$932B"
+set = { fire_input=1, player_direction_bits=15 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "poll-7"
+until = "$932B"
+set = { fire_input=1, player_direction_bits=7 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "poll-8"
+until = "$932B"
+set = { fire_input=0, player_direction_bits=15 }
+capture = ["$B911","$B913","$F293","$F294","$F295"]
+
+[[step]]
+id = "third-fire"
+until = "$93F2"
+capture = ["$B911","$B9C1","$B9CA","$B9D3","game_state"]
+[[step]]
+id = "commit"
+until = "$93ED"
+expect = { "$B9C1"=97,"$B9CA"=122,"$B9D3"=97 }
+[[step]]
+id = "sorted"
+until = "$8F6D"
+expect = { "$B9B9"=97,"$B9C2"=122,"$B9CB"=97, "score_table_1[0]"=1, "score_table_2[0]"=153, "score_table_3[0]"=144 }

@@ -1,0 +1,15 @@
+; PRG header and BASIC 10 SYS 2061 at $0801.
+    org $07ff
+    dw $0801
+    dw $080b
+    dw 10
+    db $9e,$32,$30,$36,$31,0
+    dw 0
+    sei
+    cld
+    lda #$36
+    sta $01
+    jmp $0820
+    db 0,0,0,0,0,0,0,0,0,0
+    include "modules.gazm"
+    writebin "Dropzone.prg", $07ff, $b701

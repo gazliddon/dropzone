@@ -1,0 +1,69 @@
+name = "One linked Android attacks a base holding three humans"
+
+[[step]]
+id = "title"
+run_ms = 4000
+joystick = [2,16,12]
+
+[[step]]
+id = "first-wave"
+until = "$A29A"
+expect = { wave_number=1, human_first_index=26 }
+
+[[step]]
+id = "cloak"
+until = "update_cloak"
+set = { "$B92D"=1 }
+
+# Stage the state just after three arrivals. The game builds its own markers.
+[[step]]
+id = "setup"
+until = "check_base_target_mode"
+set = { humans_outside=0, humans_inside=3, "base_arrival_count"=3, "base_marker_count"=0, "object_flags[26]"=0, "object_flags[27]"=0, "object_flags[28]"=0, "object_flags[29]"=0, "object_flags[30]"=0, "object_flags[31]"=0, "object_flags[32]"=0, "object_flags[33]"=0 }
+capture = ["humans_inside", "humans_outside", "base_target_mode"]
+
+[[step]]
+id = "markers"
+until = "advance_base_runner"
+expect = { base_target_mode=1, "base_marker_count"=3, "$6346"=124 }
+
+# Align one flying Planter, disable the random gate. No writes after this point.
+[[step]]
+id = "aligned"
+until = "fly_planter"
+set = { "object_x[Y]"=89, "object_x_fraction[Y]"=0, "object_y[Y]"=10, "object_y_fraction[Y]"=0, "object_y_adjust[Y]"=0, deployment_sid_mask=0 }
+capture = ["object_flags[Y]", "humans_inside"]
+
+[[step]]
+id = "deployment"
+until = "$22EC"
+capture = ["object_link[Y]", "object_link[X]"]
+expect = { "object_param_2[X]"=124, "object_x[X]"=89 }
+
+[[step]]
+id = "landing"
+until = "base_attack_landing"
+capture = ["object_link[Y]", "object_flags[Y]"]
+expect = { humans_inside=3, "object_x[Y]"=89 }
+
+[[step]]
+id = "runner"
+until = "$25FD"
+expect = { "object_flags[126]"=64, "object_x[126]"=89, humans_inside=3, "object_flags[Y]"=0 }
+
+[[step]]
+id = "arrival"
+until = "$9FB4"
+expect = { "object_x[126]"=97, humans_inside=3, "base_arrival_count"=3 }
+
+[[step]]
+id = "before-loss"
+until = "$9E74"
+expect = { humans_inside=3, "base_arrival_count"=2, "base_marker_count"=3 }
+
+[[step]]
+id = "result"
+until = "$9EB5"
+delta_from = "setup"
+delta = { humans_inside=-1, humans_outside=0 }
+expect = { "base_marker_count"=2, "$6346"=0, "object_flags[26]"=32 }

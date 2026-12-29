@@ -1,0 +1,6566 @@
+# DROP ZONE [TDB] after relocation, raw game.bin at $0820.
+# $0E03 installs the interrupt vectors and first two handler pointers.
+entries = [0x0820, 0x12d5, 0x12d6]
+dynamic_vectors = [0xa918, 0xa91b]
+io_visible = true
+
+[names]
+refresh_base_animation = 0xa04b
+update_base_animation = 0xa066
+base_frame = 0xb8f8
+base_animation_latch = 0xb8f9
+base_upper_chars = 0x6aad
+base_lower_chars = 0x72a8
+transition_clock = 0xb894
+saved_transition_clock = 0xb990
+transition_pattern_index = 0xb893
+draw_transition_pattern = 0x1f02
+finish_storm_staging = 0x2e69
+store_lightning_pointers = 0x2e94
+track_nmeye_target = 0x3032
+finish_nmeye_update = 0x30c1
+hide_nmeye = 0x30c2
+finish_nmeye_gaze = 0x3180
+nmeye_sprite_colour = 0xb81e
+target_quadrant = 0xb8e4
+temp_ptr_0 = 0x0041
+temp_ptr_2 = 0x004c
+temp_ptr_3 = 0x004e
+check_storm_index = 0x2d14
+advance_storm_index = 0x2d49
+tick_storm_flash = 0x2dab
+check_storm_strike = 0x2db5
+stage_selected_storm = 0x2dc9
+position_storm_sprites = 0x2dcc
+hide_unselected_storm = 0x2e0d
+finish_storm_update = 0x2e10
+storm_sprite5_colour = 0xb81c
+storm_sprite6_colour = 0xb81d
+temp_0 = 0x0043
+temp_1 = 0x0044
+temp_2 = 0x0045
+temp_3 = 0x0046
+temp_4 = 0x0047
+temp_5 = 0x0048
+temp_6 = 0x0049
+temp_7 = 0x0051
+temp_8 = 0x0052
+temp_9 = 0x0053
+temp_10 = 0x0054
+scanner_player_spr = 0xbc00
+lower_spr_pointers = 0xbbf8
+lower_spr_pointer_values = 0x3621
+player_display_y = 0xb821
+land_android = 0x2601
+move_ground_android = 0x26c7
+android_catches_human = 0x26e2
+find_android_target = 0x2894
+reset_human_directions = 0x28e8
+begin_object_hit_stub = 0xa9b1
+update_android_indicator = 0x9fff
+android_previous_x_phase = 0xb835
+android_alert_column = 0xb8f4
+android_alert_timer = 0xb8f5
+android_indicator_left_cell = 0xbb33
+android_indicator_right_cell = 0xbb34
+planter_climb_by_column_plus_8 = 0xf008
+base_target_mode = 0xb8f3
+allocate_linked_android = 0x2272
+deployment_failed = 0x22f0
+reset_object_stub = 0xa984
+planter_climb_by_column = 0xf000
+object_motion_scaled = 0x0280
+vertical_speed_limit = 0xb8e6
+choose_planter_height = 0x2191
+start_planter_sweep = 0x21ac
+steer_planter_height = 0x21b8
+move_planter = 0x21c5
+draw_visible_planter = 0x21fa
+adjust_vertical_speed = 0x2c0f
+restore_motion_and_draw = 0x2a60
+erase_object_pose = 0x2abb
+erase_pose_tiles = 0x2ad0
+clear_drawn_cells = 0x2ca7
+init_planter_climb_map = 0x37b3
+object_draw_column = 0xf800
+object_draw_row_page = 0xf880
+saved_object_index = 0xb8da
+hit_search_index = 0xb8ba
+hit_search_end = 0xb8bb
+hit_column = 0x0058
+hit_row_page = 0x0059
+shot_direction = 0xb803
+resolve_shot_background = 0x19d8
+find_hit_object = 0x1a7f
+find_trailer_origin = 0x1acb
+check_trailer_neighbour = 0x1af4
+remove_player_shot = 0x9b14
+remove_player_shot_stub = 0xa963
+human_update_clock = 0xb841
+storm_eye_clock = 0xb840
+scanner_update_clock = 0xb83e
+clock_reset_counter = 0xb83a
+planter_pass_count = 0xb86d
+android_pass_count = 0xb86c
+update_spores_stub = 0xa92d
+update_trailers_stub = 0xa933
+update_humans_stub = 0xa9ae
+update_storms_and_eye = 0x2cd8
+update_storms_and_eye_stub = 0xa993
+refresh_scanner_marks = 0x34ca
+refresh_scanner_marks_stub = 0xa95a
+scanner_object_types = 0x34ad
+update_android_colours = 0x9d20
+update_android_colours_stub = 0xa9de
+android_colour_rows = 0xb930
+android_colour_columns = 0xb938
+android_colour_offsets = 0xb940
+android_colour_count = 0xb961
+old_android_colour_count = 0xb962
+scroll_fraction = 0xb8b8
+scroll_fine = 0xb91a
+next_scroll_fine = 0xb88b
+world_wrap_offset = 0x0057
+column_stamp_value = 0x005b
+advance_camera = 0x115c
+prepare_column_stamps = 0x127e
+camera_column = 0xf47f
+camera_fraction = 0xf4ff
+camera_speed = 0xf57f
+camera_direction = 0xf5ff
+player_shot_mask = 0xb801
+fire_input = 0xb92a
+previous_fire_input = 0xb802
+shot_index_by_mask = 0x9a5f
+update_player_shots = 0x9a6f
+try_start_player_shot = 0x9aa4
+wave_number = 0xb828
+wave_number_bcd = 0xb8d7
+wave_table_index = 0xb8e7
+deployment_sid_mask = 0xb8e8
+nmeye_delay = 0xb8e9
+deployment_limit = 0xb8ed
+active_deployments = 0xb8dd
+active_planter_family = 0xb8db
+spores_remaining = 0xb874
+trailers_remaining = 0xb875
+planter_family_remaining = 0xb879
+storms_remaining = 0xb87e
+human_spawn_count = 0xb87d
+active_trailers = 0xb869
+androids_in_use = 0xb878
+object_param = 0xfb00
+object_param_2 = 0xfb80
+object_x_goal = 0xff00
+setup_wave = 0xa19d
+setup_wave_stub = 0xa972
+restart_wave = 0xa29b
+restart_wave_stub = 0xa975
+init_wave_terrain = 0xa347
+init_nmeye_delay = 0xa376
+spawn_nmeye = 0xa382
+init_humans = 0xa414
+restore_trailers = 0xa488
+init_spores = 0xa4ea
+init_planters = 0xa5f3
+resolve_strata_bomb = 0x1c6d
+resolve_strata_bomb_stub = 0xa96c
+update_play_hud = 0x371d
+update_play_hud_stub = 0xa942
+update_cloak = 0x37ee
+queue_strata_bomb = 0x383b
+draw_cloak_meter = 0x3864
+draw_spare_lives = 0x389f
+draw_bomb_stock = 0x38af
+restore_cloak_unit = 0x38bf
+restore_cloak_unit_stub = 0xa96f
+drain_cloak_unit = 0x38cc
+reset_effect_channels = 0x41e5
+effect_phase = 0xb895
+cloak_active = 0xb8b2
+cloak_charge = 0xb8b3
+bomb_stock = 0xb8b5
+bomb_pending = 0xb8d6
+pending_key = 0xb92d
+previous_key = 0xb92e
+player_sprite_colour = 0xb81b
+cloak_meter_cells = 0xbb40
+bomb_stock_cell = 0xbbfa
+award_delivery_bonus = 0x290f
+award_500_bonus = 0x292f
+allocate_bonus_popup = 0x2938
+update_bonus_popups = 0x298a
+animate_bonus_digits = 0x2a27
+update_volcano_particles = 0x3198
+draw_projectile_tile = 0x32c1
+update_enemy_bullets = 0x330b
+try_fire_enemy_bullet = 0x335c
+init_life_loss_particles = 0x99b8
+update_volcano_particles_stub = 0xa92a
+update_enemy_bullets_stub = 0xa951
+try_fire_enemy_bullet_stub = 0xa954
+update_bonus_popups_stub = 0xa98a
+award_500_bonus_stub = 0xa98d
+award_delivery_bonus_stub = 0xa9c9
+volcano_active_count = 0xb86a
+enemy_bullet_count = 0xb86b
+player_world_column = 0xb823
+player_target_row = 0xb824
+visible_column_start = 0xb82f
+visible_column_last = 0xb830
+volcano_first_index = 0xb846
+volcano_capacity = 0xb852
+volcano_end_index = 0xb85e
+enemy_bullet_first_index = 0xb847
+enemy_bullet_capacity = 0xb853
+enemy_bullet_end_index = 0xb85f
+bonus_popup_first_index = 0xb84a
+bonus_popup_capacity = 0xb856
+bonus_popup_end_index = 0xb862
+process_collisions = 0x1906
+process_collisions_stub = 0xa921
+check_shot_sprite_hits = 0x1939
+find_shot_storm = 0x196f
+accept_storm_shot = 0x19ca
+check_player_contacts = 0x1ce1
+hit_player_and_object = 0x1d08
+check_player_storm = 0x1d10
+check_player_background = 0x1d2f
+scan_player_cells = 0x1d54
+request_life_loss = 0x1dc8
+sprite_x_half = 0xb807
+sprite_y = 0xb80f
+sprite_colour = 0xb817
+sprite_x_msb_bits = 0xb914
+storm_sprite5_x_half = 0xb80c
+storm_sprite6_x_half = 0xb80d
+nmeye_sprite_x_half = 0xb80e
+storm_sprite5_y = 0xb814
+storm_sprite6_y = 0xb815
+nmeye_sprite_y = 0xb816
+check_visible_column = 0x2b48
+collision_shot_index = 0xb891
+struck_character = 0xb8b7
+spore_first_index = 0xb844
+trailer_first_index = 0xb845
+android_first_index = 0xb848
+planter_first_index = 0xb849
+nmeye_first_index = 0xb84c
+human_first_index = 0xb84d
+storm_first_index = 0xb84e
+spore_capacity = 0xb850
+trailer_capacity = 0xb851
+android_capacity = 0xb854
+planter_capacity = 0xb855
+nmeye_capacity = 0xb858
+human_capacity = 0xb859
+storm_capacity = 0xb85a
+spore_end_index = 0xb85c
+trailer_end_index = 0xb85d
+android_end_index = 0xb860
+planter_end_index = 0xb861
+nmeye_end_index = 0xb864
+human_end_index = 0xb865
+storm_end_index = 0xb866
+stage_storm = 0x2e11
+stage_lightning = 0x2e6a
+scroll_storm_tail = 0x2ebb
+hide_storm = 0x2f84
+init_storms = 0xa3c9
+nmeye_countdown = 0xfbfd
+nmeye_enable = 0xb925
+storm_top_enable = 0xb926
+storm_mid_enable = 0xb927
+storm_low_enable = 0xb928
+nmeye_pointer = 0xb966
+storm_top_5 = 0xb967
+storm_top_6 = 0xb968
+storm_mid_5 = 0xb969
+storm_mid_6 = 0xb96a
+storm_low_5 = 0xb96b
+storm_low_6 = 0xb96c
+sprite5_pointer = 0x47fd
+sprite6_pointer = 0x47fe
+sprite7_pointer = 0x47ff
+release_spore_trailers = 0x9635
+release_spore_trailers_stub = 0xa930
+animate_enemy_legend = 0x88f6
+draw_legend_awards = 0x8945
+update_spores = 0x2012
+fly_planter = 0x2171
+try_deploy_android = 0x2224
+lower_android = 0x22f2
+pursue_as_nemesite = 0x23a5
+move_anti_matter = 0x2466
+descend_android = 0x258d
+pursue_human = 0x2673
+enter_anti_matter = 0x2728
+update_humans = 0x27c4
+update_blunder_storms = 0x2cf6
+update_nmeye = 0x2faa
+position_nmeye = 0x30ee
+update_trailers = 0x9520
+draw_trailer = 0x96b5
+player_quadrant_stub = 0xa996
+player_quadrant = 0x976e
+humans_outside = 0xb8ee
+humans_inside = 0xb8ef
+anti_matter_clock = 0xb8f6
+nemesite_count = 0xb8dc
+resolve_tile_hit = 0x1a47
+begin_object_hit = 0x1b06
+dispatch_hit_by_type = 0x1b39
+handle_planter_hit = 0x1ba3
+handle_android_hit = 0x1bf0
+draw_object_tiles = 0x2a78
+calculate_tile_position = 0x2baa
+hit_object_type = 0xb8d0
+hit_rule = 0xb8d1
+skip_base_award = 0xb8ec
+object_tile_offset = 0xf900
+blit_playfield_columns = 0x119d
+screen_column_active = 0x0240
+world_column_stamp = 0x0300
+scroll_column = 0xb8b9
+last_terrain_column = 0xb91b
+message_band_enabled = 0xb8d2
+terrain_screen_top = 0x4680
+terrain_screen_upper = 0x46a8
+terrain_screen_lower = 0x46d0
+terrain_screen_bottom = 0x46f8
+set_terrain_colours = 0x9d88
+init_lower_display = 0x35a9
+clear_scanner_marks = 0x3629
+scroll_scanner = 0x3652
+scanner_fine_scroll = 0xb88a
+last_scanner_column = 0xb91c
+scanner_screen_top = 0xbb4e
+scanner_screen_middle = 0xbb76
+scanner_screen_bottom = 0xbb9e
+score_screen = 0xbb20
+add_score = 0x38e9
+score_increment_lo = 0xb8d4
+score_increment_hi = 0xb8d5
+draw_score_digits = 0x392f
+check_score_bonus = 0x3980
+frame_tick = 0x0040
+irq_frame_update = 0x0c61
+frame_read_input = 0x0c9b
+frame_play = 0x0ccd
+frame_wave_complete = 0x0d25
+frame_game_over = 0x0d3a
+frame_life_lost = 0x0d43
+save_frame_scratch = 0x0db6
+restore_frame_scratch = 0x0ddf
+check_pause = 0x0d5e
+update_horizontal_motion = 0x10be
+refresh_terrain_rows = 0x12a9
+prime_play_raster = 0x12dc
+irq_playfield = 0x1306
+irq_reuse_sprites_5_6 = 0x13c4
+irq_lower_sprite_pair = 0x1416
+irq_sprite_6_pointer = 0x1462
+irq_capture_collisions = 0x1478
+irq_lower_sprite_6 = 0x14af
+irq_charset_6 = 0x1538
+irq_charset_7 = 0x1550
+irq_bottom_bank = 0x1568
+irq_bottom_scroll = 0x15f9
+irq_bottom_sprites = 0x1623
+irq_bottom_colours = 0x1651
+schedule_restore_xy = 0x166c
+schedule_raster = 0x1676
+acknowledge_raster = 0x1679
+update_player_display = 0x16e1
+integrate_player_height = 0x1742
+bounce_player_vertically = 0x1757
+project_player_sprite_y = 0x1767
+store_player_frame = 0x17c7
+select_player_sprite = 0x17ca
+update_androids_then_planters = 0x2097
+irq_title_intro = 0x85fd
+irq_title_intro_tick = 0x865a
+irq_title_top = 0x868b
+irq_title_middle = 0x8736
+irq_title_lower = 0x87c0
+irq_title_bottom = 0x8837
+irq_attract_top = 0x8ab0
+irq_attract_middle = 0x8bbb
+irq_attract_lower = 0x8cb4
+irq_hall_entry = 0x905f
+irq_handler_high = 0xa919
+alternate_handler_high = 0xa91c
+update_androids_then_planters_stub = 0xa97e
+read_controls_stub = 0xa9e7
+update_shots_stub = 0xa9ea
+play_clock = 0xb837
+object_update_clock = 0xb842
+sprite_collision_latch = 0xb92b
+background_collision_latch = 0xb92c
+start_game_session = 0x08c7
+update_play = 0x092b
+complete_wave = 0x09d6
+handle_life_loss = 0x0b33
+handle_game_over = 0x0c0b
+enter_hall_of_fame = 0x8fb4
+compare_scores = 0x8f6e
+hall_entry_stub = 0xa9cc
+compare_scores_stub = 0xa9d2
+run_title_sequence = 0x8009
+title_sequence_stub = 0xa9c3
+pause_flag = 0xb909
+spare_lives = 0xb8b4
+life_loss_pending = 0xb8d8
+score_byte_0 = 0xb829
+score_byte_1 = 0xb82a
+score_byte_2 = 0xb82b
+score_byte_3 = 0xb82c
+score_table_0 = 0xb995
+score_table_1 = 0xb99e
+score_table_2 = 0xb9a7
+score_table_3 = 0xb9b0
+draw_ui_message = 0x3c2f
+draw_heading_glyph = 0x8588
+draw_title_and_hall = 0x84d6
+message_address_hi = 0x39a2
+hall_qualification_line = 0x3b2b
+player_patch_index = 0xb8ea
+player_patch_delay = 0xb8eb
+player_frame = 0xb8ad
+player_frame_delay = 0xb8d9
+player_alternate = 0xb8f2
+player_sprite_ptr = 0xb92f
+player_sprite_side = 0xb822
+player_sprite_x_half = 0xb80b
+player_sprite_y = 0xb813
+player_direction_bits = 0xb929
+sprite4_pointer = 0x47fc
+object_time = 0xfa00
+update_object_transition = 0x1dce
+player_frame_03 = 0x50c0
+player_frame_09 = 0x5240
+shot_noise_a = 0x54b9
+shot_noise_b = 0x54fb
+build_object_ranges = 0xa313
+reset_object = 0xa0ee
+update_androids = 0x24f3
+find_column_target = 0x2870
+integrate_object_y = 0x2b5e
+integrate_object_x = 0x2b06
+object_x = 0xf400
+object_x_fraction = 0xf480
+object_x_speed = 0xf500
+object_x_direction = 0xf580
+object_y = 0xf600
+object_y_fraction = 0xf680
+object_y_speed = 0xf700
+object_y_direction = 0xf780
+object_flags = 0xf980
+object_link = 0xfa80
+object_y_adjust = 0xfd80
+object_y_goal = 0xfe00
+game_entry = 0x0820
+reset_game_state = 0x0858
+dispatch_state = 0x0874
+game_state = 0xb8b6
+init_vectors_and_sid = 0x0e03
+enable_raster_irq = 0x0e85
+blank_display = 0x0eb4
+nmi_return = 0x12d5
+irq_dispatch = 0x12d6
+alternate_dispatch = 0x12d9
+irq_handler_ptr = 0xa918
+alternate_handler_ptr = 0xa91b
+nmi_vector_lo = 0xfffa
+nmi_vector_hi = 0xfffb
+irq_vector_lo = 0xfffe
+irq_vector_hi = 0xffff
+start_base_attack_run = 0x9e57
+remove_base_occupant = 0x9e6c
+update_base = 0x9eb6
+check_base_target_mode = 0x9f32
+advance_base_runner = 0x9f8c
+base_runner_arrived = 0x9fa1
+base_attack_landing = 0x25d9
+start_base_attack_stub = 0xa9d5
+update_base_stub = 0xa9b4
+base_arrival_count = 0xb8f0
+base_marker_count = 0xb8f1
+base_runner_x_half = 0xb8f7
+base_runner_pointer = 0xb965
+base_runner_flags = 0xf9fe
+base_runner_column = 0xf47e
+base_runner_fraction = 0xf4fe
+base_runner_speed = 0xf57e
+base_runner_direction = 0xf5fe
+saved_skip_base_award = 0xb991
+nmeye_flags = 0xf9fd
+save_frame_scratch_stub = 0xa9f3
+restore_frame_scratch_stub = 0xa9f6
+check_shot_nmeye = 0x1951
+accept_nmeye_shot = 0x195b
+select_player_nmeye = 0x1d00
+finish_object_hit = 0x1ba2
+draw_death_particle = 0x98eb
+locate_death_particle = 0x9932
+bonus_effect_phase = 0xb896
+spare_lives_cell = 0xbbf9
+hall_initial_1 = 0xb9b9
+hall_initial_2 = 0xb9c2
+hall_initial_3 = 0xb9cb
+candidate_initial_1 = 0xb9c1
+candidate_initial_2 = 0xb9ca
+candidate_initial_3 = 0xb9d3
+show_hall_first = 0xb9d4
+hall_cursor_index = 0xb911
+hall_timeout_wraps = 0xb912
+hall_selected_glyph = 0xb913
+hall_input_cells = 0xf293
+hall_second_cell = 0xf294
+hall_third_cell = 0xf295
+hall_cursor_cells = 0xf2bb
+hall_cursor_second = 0xf2bc
+hall_cursor_third = 0xf2bd
+draw_hall_rankings = 0x8e9f
+draw_hall_score_pair = 0x8f0d
+sort_hall_entries = 0x8f4c
+swap_hall_entries = 0x8f93
+edit_hall_initials = 0x932b
+commit_hall_initials = 0x93db
+show_hall_after_entry = 0x8e28
+reset_sound_effects = 0x0ee7
+wait_frame_ticks = 0x0fb9
+restore_play_colours = 0x16c5
+refresh_life_hud = 0x3709
+refresh_life_hud_stub = 0xa945
+init_life_loss_particles_stub = 0xa95d
+update_life_loss_particles_stub = 0xa978
+update_life_loss_particles = 0x9829
+clear_scanner_marks_stub = 0xa97b
+draw_spare_lives_stub = 0xa990
+update_life_loss_sound_stub = 0xa99f
+update_life_loss_sound = 0x9df0
+life_loss_sound_phase = 0xb8a6
+life_loss_sound_length = 0x9ddf
+play_background_colour = 0xb91f
+play_multicolour_1 = 0xb920
+play_multicolour_2 = 0xb921
+reset_nonplayer_indices = 0xa0e5
+spawn_wave_objects = 0xa28e
+finish_score_update = 0x3963
+life_loss_loop = 0x0b5d
+update_frame_effects_stub = 0xa969
+update_wave_sound_stub = 0xa9c6
+update_frame_effects = 0x3d17
+update_frame_colours = 0x3d1e
+sprite_multicolour_0 = 0xb964
+dispatch_sound = 0x4092
+select_play_effect = 0x40a3
+remember_effect_index = 0x40b2
+update_movement_noise = 0x40c9
+gate_movement_noise = 0x40f9
+finish_sound_update = 0x4119
+render_effect = 0x411a
+load_effect_parameters = 0x4138
+set_alert_voice_two = 0x418b
+write_effect_voice_one = 0x41a9
+advance_effect_phase = 0x41d6
+step_effect_phase = 0x41fa
+finish_effect_tick = 0x4200
+render_enemy_bullet_sound = 0x4201
+render_player_shot_sound = 0x423c
+update_wave_sound = 0x9ba7
+selected_effect_index = 0xb8fa
+sid_output_state = 0xb900
+cloak_warning_phase = 0xb897
+android_alert_phase = 0xb898
+nemesite_visible_phase = 0xb899
+enemy_bullet_sound_phase = 0xb89a
+spore_hit_phase = 0xb89b
+transition_sound_phase = 0xb89c
+nmeye_hit_phase = 0xb89d
+storm_hit_phase = 0xb89e
+android_hit_phase = 0xb89f
+human_pickup_phase = 0xb8a0
+human_delivery_phase = 0xb8a1
+trailer_sound_phase = 0xb8a2
+scored_hit_phase = 0xb8a3
+player_shot_sound_phase = 0xb8a4
+wave_sound_phase = 0xb8a7
+human_loss_phase = 0xb8a8
+effect_frequency_ptr_hi = 0x4013
+effect_control_ptr_hi = 0x4033
+effect_envelope_ptr_hi = 0x4053
+effect_pulse_width_hi = 0x4073
+alert_voice_two_freq_hi = 0x3d81
+alert_voice_two_sr = 0x3db6
+alert_voice_two_ad = 0x3db7
+alert_voice_two_control = 0x3db8
+enemy_bullet_freq_hi = 0x3f8a
+player_shot_freq_hi = 0x3e97
+player_shot_sr = 0x3efa
+player_shot_ad = 0x3efb
+finish_title_at_raster = 0x8177
+wait_title_or_fire = 0x817f
+fade_in_title_text = 0x8198
+fill_title_text_colour = 0x81bc
+slide_legend_rows = 0x81cb
+advance_title_intro = 0x821d
+animate_title_strip = 0x82b1
+stamp_logo_codes = 0x8328
+clear_old_logo_edges = 0x836e
+copy_logo_scanline = 0x8393
+prepare_title_graphics = 0x8420
+fill_colour_ram = 0x8438
+build_title_charset = 0x844a
+draw_adversaries_heading = 0x852c
+draw_first_place_heading = 0x855e
+append_heading_cell = 0x858b
+copy_heading_cell = 0x85a2
+begin_attract_transition = 0x89a1
+publish_hall_screen = 0x8a4b
+blank_attract_screen = 0x8a81
+bounce_title_logo = 0x8d41
+integrate_logo_y = 0x8d8e
+split_top_logo = 0x8dc4
+shift_logo_left_half = 0x8ddc
+shift_logo_right_half = 0x8e0a
+title_phase = 0xb90a
+title_slide_counter = 0xb908
+logo_settled = 0xb910
+logo_previous_row = 0xb834
+logo_fine_y = 0xb836
+logo_row_step = 0xb904
+logo_row_step_fraction = 0xb905
+logo_source_row = 0xb906
+logo_source_fraction = 0xb907
+text_fade_index = 0xb924
+heading_screen_code = 0xb96d
+heading_row = 0xb96e
+heading_byte_column = 0xb96f
+heading_sprite_pointer = 0xb970
+title_colour_phase = 0xb915
+hall_colour_phase = 0xb916
+draw_initials_sprite_bands = 0x91b0
+update_initials_sprite_patterns = 0x92a1
+apply_initials_band = 0x9207
+colour_hall_heading_band = 0x8b5d
+arm_attract_middle = 0x8b96
+colour_first_place_band = 0x8c1f
+wait_for_logo_scroll = 0x8c42
+arm_attract_lower = 0x8c98
+rearm_attract_top = 0x8d26
+initials_pattern_phase = 0xb971
+initials_base_colour = 0xb974
+initials_pair_colour = 0xb975
+initials_centre_colour = 0xb976
+initials_multicolour_0 = 0xb977
+initials_multicolour_1 = 0xb978
+initials_reverse_offset = 0xb97a
+initials_forward_offset = 0xb97b
+clear_memory_pages = 0x168a
+finish_vertical_step = 0x2ba9
+select_tile_pose = 0x2bdd
+finish_tile_position = 0x2c0e
+finish_speed_adjustment = 0x2c5b
+wait_while_paused = 0x8bf
+finish_title_wait = 0x8192
+finish_frame_registers = 0xd1c
+finish_frame_scratch = 0xd19
+finish_frame_columns = 0xd16
+set_lower_row_colours = 0xfa7
+play_screen = 0x4400
+scanner_column_address_hi = 0x3436
+play_sprite_pointers = 0x47f8
+adjust_horizontal_speed = 0x2c5c
+horizontal_speed_limit = 0xb8e5
+redraw_scanner_mark = 0x3526
+storm_tail_top = 0x5680
+storm_tail_middle = 0x56c0
+storm_tail_bottom = 0x5700
+finish_play_update = 0x09d5
+finish_pause_check = 0x0db5
+finish_control_scan = 0x9ba6
+set_scanner_deadline = 0x0994
+service_play_events = 0x09a0
+cancel_frame_update = 0x0d22
+reset_display_buffers = 0x0fc3
+fade_in_message = 0x1005
+fade_out_message = 0x1026
+enable_message_band = 0x103f
+clear_message_band = 0x1051
+fill_message_colours = 0x1070
+choose_camera_start = 0x1089
+seed_star_positions = 0x16a8
+update_starfield = 0x979b
+draw_star_bands = 0x97b9
+resample_star_positions = 0x9815
+read_controls = 0x9b26
+update_player_patch = 0x9bf2
+advance_player_patch = 0x9c0f
+finish_player_patch = 0x9c63
+update_player_patch_stub = 0xa9ab
+update_starfield_stub = 0xa9b7
+[[grids]]
+region = "cram"
+width_name = "SCREEN_WIDTH"
+width = 40
+rows = 25
+# Y runs down to 1 in the fills. The terrain store at $9D9E colours the left neighbour.
+before_row = [0x0ff9, 0x1072, 0x35c2, 0x35cc, 0x81be, 0x81c1, 0x81c4, 0x8e5f, 0x9d9e]
+# Whole-page loops and overlapping clears use byte offsets.
+linear = [0x0f82, 0x0f85, 0x843d, 0x8440, 0x8443, 0x8a0a, 0x8a86]
+counts = [0x0ff5, 0x1070, 0x35b9, 0x35c8, 0x81bc, 0x8e5b]
+last_indices = [0x0f95, 0x0fa7, 0x27b4, 0x35d2, 0x812e]
+
+[[tables]]
+name="shot_clear_masks"
+start=39497
+length=4
+
+[[tables]]
+name = "storm_phase_x"
+start = 0x2eaf
+length = 4
+[[tables]]
+name="message_fade_colours"
+start=4096
+length=5
+[[tables]]
+name="camera_start_columns"
+start=4217
+length=16
+
+[[ram]]
+name = "screen_column_active"
+start = 0x0240
+length = 40
+description = "Visible columns with cells to clear"
+length_name = "SCREEN_WIDTH"
+[[tables]]
+name = "storm_first_seam_y"
+start = 0x2eb3
+length = 4
+[[ram]]
+name="star_x"
+start=65408
+length=8
+description="Four positions per cell. Seed indices 1 to 7, draw indices 0 to 6."
+[[ram]]
+start = 0x0040
+length = 1
+description = "Zero page - shared interrupt tick"
+[[ram]]
+name="star_previous_cell"
+start=65428
+length=7
+description="Last attempted cell offset from each star band origin."
+[[tables]]
+name = "storm_second_seam_y"
+start = 0x2eb7
+length = 4
+[[aliases]]
+name="star_scroll_phase"
+address=65
+length=1
+ranges=[[0x97b9,38932]]
+[[ram]]
+name = "object_motion_scaled"
+start = 0x0280
+length = 128
+description = "Motion scaling per index. The stamp guard shares the last two bytes."
+length_name = "OBJECT_CAPACITY"
+[[aliases]]
+name="star_position"
+address=66
+length=1
+ranges=[[0x97b9,38932]]
+[[aliases]]
+name = "storm_first_offset"
+address = 0x41
+length = 1
+ranges = [[0x2ebb, 0x2f81]]
+[[aliases]]
+name="star_band_ptr"
+address=74
+length=2
+ranges=[[0x97b9,38932]]
+[[ram]]
+name = "world_column_stamp"
+start = 0x0300
+length = 256
+description = "Refresh stamps indexed by world column"
+length_name = "WORLD_ROW_STRIDE"
+[[constants]]
+name="NO_KEY"
+value=255
+sites=[3450, 3484, 39838]
+[[aliases]]
+name = "storm_second_offset"
+address = 0x42
+length = 1
+ranges = [[0x2ebb, 0x2f81]]
+[[constants]]
+name="STAR_GLYPH_BASE"
+value=252
+sites=[38871, 38897]
+[[comments]]
+address = 0x2ff5
+text = "The title reuses this row and its fraction as logo_row and logo_row_fraction."
+[[constants]]
+name="STAR_BAND_COUNT"
+value=7
+sites=[38917, 5800]
+[[aliases]]
+name = "storm_saved_index"
+address = 0x53
+length = 1
+ranges = [[0x2ebb, 0x2f81]]
+[[locals]]
+scope=39718
+address=39782
+name="scan_pause"
+[[grids]]
+region = "storm_tail_top"
+width_name = "SPRITE_ROW_BYTES"
+width = 3
+rows = 21
+[[locals]]
+scope=39718
+address=39810
+name="scan_other_keys"
+
+[[ram]]
+start = 0x0041
+length = 9
+description = "Zero page - foreground scratch saved by the frame IRQ ($41-$54)"
+
+[[ram]]
+name = "temp_ptr_1"
+start = 0x004a
+length = 2
+description = "Shared zero-page pointer, low byte first. The frame IRQ saves and restores it. Each user must establish its own value."
+
+[[ram]]
+start = 0x004c
+length = 9
+description = "Remaining foreground scratch ($4C-$54)"
+[[locals]]
+scope=39718
+address=39838
+name="release_key"
+[[grids]]
+region = "storm_tail_middle"
+width_name = "SPRITE_ROW_BYTES"
+width = 3
+rows = 21
+[[locals]]
+scope=3395
+address=3419
+name="finish"
+[[ram]]
+name = "world_tiles"
+start = 0xe000
+length = 4096
+description = "16 pages of world characters. Title graphics reuse this RAM."
+[[locals]]
+scope=38811
+address=38825
+name="adjust_message_stars"
+[[grids]]
+region = "storm_tail_bottom"
+width_name = "SPRITE_ROW_BYTES"
+width = 3
+rows = 21
+[[locals]]
+scope=38841
+address=38879
+name="position_star"
+[[ram]]
+name = "title_screen"
+start = 0xf000
+length = 1000
+description = "Title screen. Gameplay reuses the first page for Planter climbing."
+length_name = "SCREEN_CELLS"
+[[locals]]
+scope=38841
+address=38901
+name="remember_cell"
+[[locals]]
+scope = 0x0820
+address = 0x082c
+name = "patch_immediate"
+[[locals]]
+scope=38841
+address=38916
+name="next_band"
+[[locals]]
+scope=38841
+address=38932
+name="done"
+[[repeats]]
+start = 0x11bb
+count = 15
+index = "row"
+bases = ['play_screen']
+
+[[ram]]
+start = 0x0057
+length = 5
+description = "Zero page - world wrapping, hit tests and column stamps"
+[[locals]]
+scope=38933
+address=38949
+name="next_star"
+[[locals]]
+scope=39922
+address=39942
+name="check_frame_09"
+[[repeats]]
+start = 0x11f0
+count = 15
+index = "row"
+bases = ['world_tiles', 'play_screen']
+[[ram]]
+name = "title_sprite_pointers"
+start = 0xf3f8
+length = 8
+description = "VIC sprite pointers for the title screen"
+length_name = "SPRITE_COUNT"
+[[locals]]
+scope=39951
+address=39978
+name="select_patch"
+[[locals]]
+scope=39951
+address=40018
+name="select_frame_09"
+[[repeats]]
+start = 0x125f
+count = 4
+index = "group"
+bases = ['world_tiles', 'play_screen']
+[[ram]]
+name = "object_x"
+start = 0xf400
+length = 128
+description = "World column by object index. At PLAYER_INDEX ($7F) this byte is camera_column."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[comments]]
+address=2227
+text="A value outside the six states selects START for the next pass."
+[[comments]]
+address=2507
+text="Wait for three frame ticks before publishing WAVE_COMPLETE. The IRQ still sees PLAY during this wait."
+[[repeats]]
+start = 0x8398
+count = 20
+index = "pair"
+bases = ['title_logo', 'logo_column_data']
+[[tables]]
+name = "initials_band_threshold"
+start = 0x9119
+length = 9
+[[comments]]
+address=3203
+text="Advance even when paused. The pause check runs after sampling controls and before the gameplay clock update."
+[[comments]]
+address=3241
+text="Carry set skips the state handler but still runs the column stamp pass."
+[[repeats]]
+start = 0x843a
+count = 4
+index = "page"
+bases = ['cram']
+
+[[ram]]
+name = "cram"
+start = 0xd800
+length = 1024
+description = "VIC colour RAM - one colour nibble per cell, 40 columns per screen row"
+[[comments]]
+address=3404
+text="Life loss has a separate wrap rule. Keep the particle clock one tick behind and leave the other clocks alone."
+[[comments]]
+address=3484
+text="Consume any new key. With no key, only an active direction resumes play. Fire alone is ignored."
+[[repeats]]
+start = 0x8dde
+count = 4
+index = "row"
+bases = ['title_screen', 'title_screen']
+[[ram]]
+name = "object_x_fraction"
+start = 0xf480
+length = 128
+description = "Fractional part of the world column, indexed alongside object_x."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[comments]]
+address=5800
+text="This loop writes indices 7 down to 1. The renderer reads 0 to 6, leaving the first position unseeded here."
+[[comments]]
+address=38841
+text="Begin at play_screen row 2. Advance two rows per band. The cell offset can exceed one screen row."
+[[repeats]]
+start = 0x8dfd
+count = 4
+index = "row"
+bases = ['title_screen']
+[[ram]]
+name = "object_x_speed"
+start = 0xf500
+length = 128
+description = "Horizontal speed by object index. Direction is stored separately in object_x_direction."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[comments]]
+address=38879
+text="Carry matters. Erasing a star leaves C set by CMP. CPX clears C on each loop back, so other cells add no carry."
+[[comments]]
+address=38901
+text="Remember the attempted cell even when an occupied cell prevents drawing."
+[[repeats]]
+start = 0x8e0c
+count = 4
+index = "row"
+bases = ['title_screen', 'title_screen']
+[[comments]]
+address=38921
+text="After drawing, sample oscillator 3 on ticks 5, 13, 21 and so on. Changes appear on a later pass."
+[[locals]]
+scope = 0x0820
+address = 0x0831
+name = "seed_rankings"
+[[comments]]
+address=38935
+text="Accept the whole oscillator byte only when bits 0 and 4 are both set."
+[[repeats]]
+start = 0x2ed0
+count = 5
+index = "group"
+bases = ['storm_tail_top', 'storm_tail_top']
+[[ram]]
+name = "object_x_direction"
+start = 0xf580
+length = 128
+description = "Horizontal direction by object index. Use the same index for object_x_speed."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[comments]]
+address=39718
+text="Read active-low direction and fire on every call. The keyboard scan below runs at half the tick rate."
+[[repeats]]
+start = 0x2f3b
+count = 5
+index = "group"
+bases = ['storm_tail_top']
+[[routines]]
+address=2164
+summary="Dispatch foreground work in state order until a reset."
+inputs="game_state selects the first applicable handler"
+outputs="Loops through wait_while_paused or jumps to reset_game_state after initials"
+alters="A, X, Y, flags and handler workspace"
+reads="game_state after each call, pause_flag at the end of the pass"
+writes="Invalid states become STATE_START. Handlers can change state."
+requires="Enter by jump. The dispatcher never returns."
+
+[[jump_tables]]
+name = "jump_stubs"
+start = 0xa91e
+length = 195
+[[routines]]
+address=2239
+summary="Gate the next foreground pass while the frame IRQ handles pause."
+inputs="No register arguments"
+outputs="Branches to dispatch_state when pause_flag is zero"
+alters="A, N, Z"
+reads="pause_flag"
+writes="None"
+requires="The frame IRQ must be able to run to release a pause."
+[[repeats]]
+start = 0x2ef1
+count = 4
+index = "group"
+bases = ['storm_tail_middle', 'storm_tail_middle']
+[[routines]]
+address=3422
+summary="Enter pause, hold it or consume a resume event."
+inputs="Controls sampled, direction bits active low"
+outputs="Carry set skips this frame handler. Carry clear permits dispatch."
+alters="A, Y, flags. X preserved."
+reads="game_state, pause_flag, pending_key, player_direction_bits"
+writes="Pause and key state. Entry removes four shots and silences SID voices 1 and 2."
+requires="Called after read_controls. Wave completion bypasses pause."
+[[ram]]
+name = "object_y"
+start = 0xf600
+length = 128
+description = "World row by object index. The title reuses NMEYE_INDEX for the moving logo."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[routines]]
+address=39718
+summary="Sample joystick and queue a changed key on odd ticks."
+inputs="CIA1 configured for input scanning"
+outputs="Direction nibble and fire bit active low. A held key generates no new event."
+alters="A, N, Z, C. X and Y preserved."
+reads="CIA1 ports, frame_tick, previous_key"
+writes="CIA1_PRA, player_direction_bits, fire_input, previous_key, pending_key"
+requires="CIA1 visible. Bomb takes priority over pause, then cloak."
+[[repeats]]
+start = 0x2f4f
+count = 4
+index = "group"
+bases = ['storm_tail_middle']
+[[routines]]
+address=38811
+summary="Erase and redraw stars from seven band origins two rows apart."
+inputs="scroll_fine selects a two-bit phase"
+outputs="Only empty destinations receive a star glyph. Some positions may change after drawing."
+alters="A, X, Y, flags, $41/$42, $4A/$4B"
+reads="game_state, scroll_fine, frame_tick, star_x, star_previous_cell, play_screen, SID_OSC3"
+writes="star_previous_cell, play_screen, star_x"
+requires="Binary arithmetic. The caller saves foreground scratch."
+[[locals]]
+scope = 0x0858
+address = 0x0863
+name = "clear_state_pages"
+[[routines]]
+address=38933
+summary="Conditionally replace each star position with a SID sample."
+inputs="No register arguments"
+outputs="Y = $FF. Rejected samples leave the previous position intact."
+alters="A, X, Y, N, Z, C"
+reads="SID_OSC3 once per index, from 6 down to 0"
+writes="star_x for samples matching the $11 mask"
+requires="SID visible"
+[[repeats]]
+start = 0x2f16
+count = 5
+index = "group"
+bases = ['storm_tail_bottom', 'storm_tail_bottom']
+[[routines]]
+address=39700
+summary="Remove one player shot from the active mask and display."
+inputs="Y = shot index from 0 to 3"
+outputs="Y and X preserved. A = updated mask."
+alters="A, N, Z"
+reads="shot_clear_masks, player_shot_mask"
+writes="shot_direction and sprite_x_half set to $FF at index Y, player_shot_mask"
+requires="Valid shot index"
+[[ram]]
+name = "object_y_fraction"
+start = 0xf680
+length = 128
+description = "Fractional part of the world row, indexed alongside object_y."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[repeats]]
+start = 0x2f5e
+count = 5
+index = "group"
+bases = ['storm_tail_bottom']
+[[comments]]
+address = 0x2ed0
+text = "X selects one of four phases. Move a byte down one row in each four-row group."
+[[tables]]
+name = "initials_band_enable"
+start = 0x9122
+length = 9
+[[ram]]
+name = "object_y_speed"
+start = 0xf700
+length = 128
+description = "Vertical speed by object index. Direction is stored separately in object_y_direction."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[comments]]
+address = 0x2eee
+text = "Switch to the phase-specific Y offset at the boundary between sprites $5A and $5B."
+[[comments]]
+address = 0x2f3b
+text = "Clear the source positions in the same phase before injecting new noise."
+[[locals]]
+scope = 0x0874
+address = 0x087e
+name = "check_play"
+[[ram]]
+name = "object_y_direction"
+start = 0xf780
+length = 128
+description = "Vertical direction by object index. Use the same index for object_y_speed."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[comments]]
+address = 0x3119
+text = "Convert the NMEYE row and the top three bits of its fraction to sprite pixels."
+[[ram]]
+name = "object_draw_column"
+start = 0xf800
+length = 128
+description = "Last drawn column by object index. The renderer needs the old location to erase a moving pose."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[locals]]
+scope = 0x0874
+address = 0x0888
+name = "check_wave_complete"
+[[ram]]
+name = "object_draw_row_page"
+start = 0xf880
+length = 128
+description = "Last drawn row page by object index, paired with object_draw_column."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[tables]]
+name = "initials_band_y_mask"
+start = 0x912b
+length = 9
+[[ram]]
+name = "object_tile_offset"
+start = 0xf900
+length = 128
+description = "Offset into the pose data for the current char alignment, selected by object index."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[locals]]
+scope = 0x0874
+address = 0x0892
+name = "check_life_loss"
+[[ram]]
+name = "object_flags"
+start = 0xf980
+length = 128
+description = "State byte by object index. The type determines the low bits. Bit 6 gates begin_object_hit and bit 7 marks a drawn pose on the tile path."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[tables]]
+name = "title_fade_colours"
+start = 0x8193
+length = 5
+[[ram]]
+name = "object_time"
+start = 0xfa00
+length = 128
+description = "Per-object counter. The handler determines whether it counts up or down. A hit starts the removal counter at zero."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[locals]]
+scope = 0x0874
+address = 0x089c
+name = "check_game_over"
+[[ram]]
+name = "object_link"
+start = 0xfa80
+length = 128
+description = "Type-dependent link by object index. A deploying Planter links to an Android. The link can outlive the pairing, so check the state too."
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[tables]]
+name = "initials_band_x_high"
+start = 0x9134
+length = 9
+[[ram]]
+name = "object_param"
+start = 0xfb00
+length = 128
+description = "First type-specific parameter"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[locals]]
+scope = 0x0874
+address = 0x08a6
+name = "check_initials"
+[[ram]]
+name = "object_param_2"
+start = 0xfb80
+length = 128
+description = "Second type-specific parameter"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[comments]]
+address = 0x824d
+text = "Use the top three bits of object_y_fraction[$7D] for fine vertical scrolling."
+[[ram]]
+name = "object_scanner_ptr_lo"
+start = 0xfc00
+length = 128
+description = "Scanner address low byte"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[locals]]
+scope = 0x0874
+address = 0x08b3
+name = "validate_state"
+[[ram]]
+name = "object_scanner_ptr_hi"
+start = 0xfc80
+length = 128
+description = "Scanner address high byte"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[tables]]
+name = "initials_band_y"
+start = 0x913d
+length = 9
+[[ram]]
+name = "object_scanner_erase_mask"
+start = 0xfd00
+length = 128
+description = "Mask for removing the previous scanner mark"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[locals]]
+scope = 0x092b
+address = 0x0943
+name = "advance_object_clock"
+[[ram]]
+name = "object_y_adjust"
+start = 0xfd80
+length = 128
+description = "Vertical speed adjustment"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[tables]]
+name = "sprite_multicolour_cycle"
+start = 0x3d07
+length = 16
+[[ram]]
+name = "object_y_goal"
+start = 0xfe00
+length = 128
+description = "Target row"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[locals]]
+scope = 0x092b
+address = 0x095d
+name = "check_human_clock"
+[[ram]]
+name = "object_x_adjust"
+start = 0xfe80
+length = 128
+description = "Horizontal speed adjustment"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[tables]]
+name = "initials_band_pointer_5"
+start = 0x9146
+length = 9
+[[ram]]
+name = "object_x_goal"
+start = 0xff00
+length = 128
+description = "Target column"
+indices = ["NMEYE_INDEX", "BASE_RUNNER_INDEX", "PLAYER_INDEX"]
+length_name = "OBJECT_CAPACITY"
+[[locals]]
+scope = 0x092b
+address = 0x096e
+name = "check_scanner_clock"
+[[grids]]
+region = "play_screen"
+width_name = "SCREEN_WIDTH"
+width = 40
+rows = 25
+counts = [0x2dd8, 0x30b5]
+before_row = [0x1064, 0x8e64]
+linear = [0x0f53, 0x0f56, 0x8054, 0x8057]
+[[tables]]
+name = "title_strip_colours"
+start = 0x82ad
+length = 4
+[[grids]]
+region = "title_screen"
+width_name = "SCREEN_WIDTH"
+width = 40
+rows = 25
+linear = [0x89f4]
+[[locals]]
+scope = 0x092b
+address = 0x0983
+name = "estimate_scanner_load"
+[[grids]]
+region = "world_tiles"
+width_name = "WORLD_ROW_STRIDE"
+width = 256
+rows = 16
+[[tables]]
+name = "initials_band_pointer_6"
+start = 0x914f
+length = 9
+[[locals]]
+scope = 0x0994
+address = 0x099d
+name = "store_scanner_clock"
+[[aliases]]
+name = "pose_ptr"
+address = 0x004a
+length = 2
+ranges = [[0x20d0, 0x29a5], [0x2a78, 0x2b03]]
+[[tables]]
+name = "death_multicolour_1"
+start = 0x0af3
+length = 16
+[[aliases]]
+name = "old_tile_ptr"
+address = 0x004c
+length = 2
+ranges = [[0x2abb, 0x2b03], [0x2baa, 0x2bdd], [0x2ca7, 0x2cd3]]
+[[locals]]
+scope = 0x09a0
+address = 0x09ad
+name = "check_life_loss"
+[[aliases]]
+name = "new_tile_ptr"
+address = 0x004e
+length = 2
+ranges = [[0x2a78, 0x2ab8], [0x2baa, 0x2bdd]]
+[[tables]]
+name = "initials_band_colour_index_5"
+start = 0x9158
+length = 9
+[[aliases]]
+name = "tile_object_index"
+address = 0x0053
+length = 1
+ranges = [[0x2a60, 0x2b03]]
+[[locals]]
+scope = 0x09a0
+address = 0x09ba
+name = "check_wave_end"
+[[aliases]]
+name = "visible_test_column"
+address = 0x0041
+length = 1
+ranges = [[0x2b48, 0x2b5d]]
+[[tables]]
+name = "logo_row_pointers"
+start = 0x82f4
+length = 52
+[[aliases]]
+name = "tile_x_phase_bits"
+address = 0x0041
+length = 1
+ranges = [[0x2bdd, 0x2c0e]]
+[[locals]]
+scope = 0x09d6
+address = 0x0a3e
+name = "stamp_bonus_cells"
+[[aliases]]
+name = "tile_y_phase_bits"
+address = 0x0042
+length = 1
+ranges = [[0x2bdd, 0x2c0e]]
+[[tables]]
+name = "initials_band_colour_index_6"
+start = 0x9161
+length = 9
+[[aliases]]
+name = "shifted_x_phase"
+address = 0x0043
+length = 1
+ranges = [[0x2bdd, 0x2c0e]]
+[[locals]]
+scope = 0x0a5b
+address = 0x0a71
+name = "refill_cloak"
+[[aliases]]
+name = "old_pose_offset"
+address = 0x0054
+length = 1
+ranges = [[0x207d, 0x29d1], [0x2bdd, 0x2c0e]]
+[[tables]]
+name = "effect_vary_frequency"
+start = 0x3fe2
+length = 16
+[[aliases]]
+name = "tile_erase_index"
+address = 0x0051
+length = 1
+ranges = [[0x2079, 0x29cd], [0x2baa, 0x2c0e]]
+[[locals]]
+scope = 0x0c0b
+address = 0x0c4a
+name = "wait_for_restart"
+[[aliases]]
+name = "clear_page_ptr"
+address = 0x004a
+length = 2
+ranges = [[0x168a, 0x16a7]]
+[[tables]]
+name = "initials_band_xor_04"
+start = 0x916a
+length = 9
+[[aliases]]
+name = "clear_end_page"
+address = 0x0041
+length = 1
+ranges = [[0x168a, 0x16a7]]
+[[locals]]
+scope = 0x0c0b
+address = 0x0c54
+name = "restart_session"
+[[aliases]]
+name = "scanner_mark_ptr"
+address = 0x004a
+length = 2
+ranges = [[0x3526, 0x35a5], [0x1b21, 0x1b32], [0x362b, 0x364c]]
+[[tables]]
+name = "heading_sprite_offsets"
+start = 0x8528
+length = 4
+[[aliases]]
+name = "scanner_mark_row"
+address = 0x0041
+length = 1
+ranges = [[0x3526, 0x35a5]]
+[[locals]]
+scope = 0x0c61
+address = 0x0c70
+name = "blank_display"
+[[aliases]]
+name = "scanner_pixel_index"
+address = 0x0042
+length = 1
+ranges = [[0x3526, 0x35a5]]
+[[tables]]
+name = "initials_band_xor_56"
+start = 0x9173
+length = 9
+[[aliases]]
+name = "scanner_pattern_index"
+address = 0x0044
+length = 1
+ranges = [[0x3526, 0x35a5]]
+[[locals]]
+scope = 0x0c61
+address = 0x0c7b
+name = "check_hall_state"
+[[aliases]]
+name = "scanner_object_index"
+address = 0x0053
+length = 1
+ranges = [[0x34ec, 0x35a5]]
+[[tables]]
+name = "effect_vary_control"
+start = 0x3ff2
+length = 16
+[[aliases]]
+name = "glyph_write_ptr"
+address = 0x004a
+length = 2
+ranges = [[0x844a, 0x8485]]
+[[locals]]
+scope = 0x0c9b
+address = 0x0ca6
+name = "check_pause"
+[[aliases]]
+name = "glyph_index"
+address = 0x0041
+length = 1
+ranges = [[0x844a, 0x8485]]
+[[tables]]
+name = "initials_band_x_0"
+start = 0x917c
+length = 9
+[[aliases]]
+name = "initials_pair_ptr"
+address = 0x004a
+length = 2
+ranges = [[0x92a1, 0x9324]]
+[[locals]]
+scope = 0x0c9b
+address = 0x0cae
+name = "dispatch_frame"
+[[aliases]]
+name = "initials_pair_index"
+address = 0x0053
+length = 1
+ranges = [[0x92a1, 0x9324]]
+[[tables]]
+name = "adversaries_sprite_x"
+start = 0x872f
+length = 7
+[[aliases]]
+name = "legend_hold_count"
+address = 0x0049
+length = 1
+ranges = [[0x8160, 0x8169]]
+[[locals]]
+scope = 0x0c9b
+address = 0x0cb8
+name = "check_life_loss"
+[[aliases]]
+name = "logo_row"
+address = 0xf67d
+length = 1
+ranges = [[0x8236, 0x8e72]]
+[[tables]]
+name = "initials_band_x_4"
+start = 0x9185
+length = 9
+[[aliases]]
+name = "logo_row_fraction"
+address = 0xf6fd
+length = 1
+ranges = [[0x824d, 0x8cff]]
+[[locals]]
+scope = 0x0c9b
+address = 0x0cbf
+name = "check_game_over"
+[[aliases]]
+name = "logo_column_data"
+address = 0xe808
+length = 1280
+ranges = [[0x8393, 0x841f]]
+[[tables]]
+name = "heading_colour_cycle"
+start = 0x8797
+length = 33
+[[aliases]]
+name = "heading_sprite_data"
+address = 0xe000
+length = 512
+ranges = [[0x8518, 0x8557]]
+[[locals]]
+scope = 0x0c9b
+address = 0x0cc6
+name = "check_initials"
+[[aliases]]
+name = "title_glyph_fill"
+address = 0xe440
+length = 43
+ranges = [[0x8431, 0x8431]]
+[[tables]]
+name = "initials_band_x_5"
+start = 0x918e
+length = 9
+[[aliases]]
+name = "title_charset"
+address = 0xf800
+length = 1792
+ranges = [[0x8485, 0x84a0]]
+[[locals]]
+scope = 0x0d5e
+address = 0x0d81
+name = "remove_shots"
+[[constants]]
+name = "PLAYER_INDEX"
+value = 127
+sites = [0x115c, 0x16ff]
+[[tables]]
+name = "initials_band_x_6"
+start = 0x9197
+length = 9
+[[aliases]]
+name = "stamp_window_left"
+address = 0x02fe
+length = 1
+relative_to = "world_column_stamp"
+ranges = [[0x1257, 0x1257], [0x1296, 0x12a1]]
+[[locals]]
+scope = 0x0d5e
+address = 0x0d98
+name = "stay_paused"
+[[routines]]
+address = 0x3526
+summary = "Erase the old scanner mark and draw the new one."
+inputs = "X = object index, scanner_mark_style selects the pattern, scanner_second_row enables a second row"
+outputs = "X restored. Previous address and erase mask saved for the next update"
+alters = "A, Y, flags, $41/$42, $44, scanner_mark_ptr and scanner_object_index"
+reads = "object_x, object_y, previous scanner address and mask"
+writes = "Scanner glyph RAM, object_scanner_ptr_lo, object_scanner_ptr_hi, object_scanner_erase_mask"
+requires = "Binary arithmetic"
+[[constants]]
+name = "NMEYE_INDEX"
+value = 125
+sites = [0x1965, 0x2fc2, 0x3032]
+[[routines]]
+address = 0x2c5c
+summary = "Adjust horizontal speed toward the target column."
+inputs = "Y = object index"
+outputs = "X and Y preserved. An adjustment of zero leaves speed unchanged"
+alters = "A and arithmetic flags"
+reads = "object_x, object_x_goal, object_x_adjust, horizontal_speed_limit"
+writes = "object_x_speed and object_x_direction"
+requires = "Binary arithmetic"
+[[comments]]
+address = 0x8488
+text = "The title reuses gameplay tables for glyphs. A full Y sweep copies 256 bytes at each destination."
+[[locals]]
+scope = 0x0d5e
+address = 0x0d9c
+name = "check_resume"
+[[comments]]
+address = 0x1257
+text = "The two left guard positions share $02FE and $02FF with the last two motion-scaling entries. X is the scroll column."
+[[tables]]
+name = "death_multicolour_2"
+start = 0x0b03
+length = 16
+[[locals]]
+scope = 0x0d5e
+address = 0x0daf
+name = "resume_play"
+
+[[aliases]]
+name = "scanner_mark_style"
+address = 0x0043
+length = 1
+ranges = [[0x34ca, 0x35a8]]
+[[tables]]
+name = "initials_sprite_x"
+start = 0x91a0
+length = 8
+[[aliases]]
+name = "scanner_second_row"
+address = 0x0045
+length = 1
+ranges = [[0x34ca, 0x35a8]]
+[[locals]]
+scope = 0x0db6
+address = 0x0db8
+name = "save_pair"
+[[aliases]]
+name = "scanner_style_mode"
+address = 0x0046
+length = 1
+ranges = [[0x34ca, 0x351b]]
+[[tables]]
+name = "heading_band_colours"
+start = 0x87b8
+length = 4
+[[aliases]]
+name = "scanner_end_index"
+address = 0x0052
+length = 1
+ranges = [[0x34ca, 0x351b]]
+[[locals]]
+scope = 0x0ddf
+address = 0x0de1
+name = "restore_pair"
+[[tables]]
+name = "scanner_column_addresses"
+start = 0x3435
+length = 54
+[[tables]]
+name = "initials_sprite_pointers"
+start = 0x91a8
+length = 8
+[[tables]]
+name = "scanner_clear_masks"
+start = 0x346b
+length = 4
+[[locals]]
+scope = 0x0e85
+address = 0x0ea5
+name = "wait_for_high_raster"
+[[tables]]
+name = "scanner_style_offsets"
+start = 0x3473
+length = 6
+[[tables]]
+name = "effect_vary_envelope"
+start = 0x4002
+length = 16
+[[tables]]
+name = "scanner_top_pixels"
+start = 0x3479
+length = 24
+[[locals]]
+scope = 0x0eb4
+address = 0x0ed9
+name = "wait_for_raster_bit_7"
+[[tables]]
+name = "scanner_bottom_pixels"
+start = 0x3491
+length = 24
+[[tables]]
+name = "initials_pattern_masks"
+start = 0x929f
+length = 2
+[[tables]]
+name = "scanner_style_by_flags"
+start = 0x34a9
+length = 4
+[[locals]]
+scope = 0x0ee7
+address = 0x0eeb
+name = "mark_effects_idle"
+[[tables]]
+name = "scanner_second_row_by_type"
+start = 0x34b5
+length = 7
+[[tables]]
+name = "adversaries_band_lines"
+start = 0x87bc
+length = 4
+[[tables]]
+name = "scanner_style_by_type"
+start = 0x34bc
+length = 7
+[[locals]]
+scope = 0x0ee7
+address = 0x0f50
+name = "clear_screen"
+[[tables]]
+name = "scanner_mode_by_type"
+start = 0x34c3
+length = 7
+[[comments]]
+address = 0x354c
+text = "One scanner byte covers eight world columns. Each pair of columns selects one of its four two-bit pixels."
+[[tables]]
+name = "initials_pattern_rows"
+start = 0x90ad
+length = 108
+[[comments]]
+address = 0x3564
+text = "Save the glyph address plus row for the erase pass. The new mark uses the column base indexed by row."
+[[locals]]
+scope = 0x0ee7
+address = 0x0f5e
+name = "clear_sprite_data"
+[[comments]]
+address = 0x865a
+text = "Advance frame_tick here during the intro. The first handler sets this compare to 70 + 8 times the logo row, modulo 256."
+[[comments]]
+address = 0x35a5
+text = "Save the two-bit clear mask alongside the address for this object index."
+[[locals]]
+scope = 0x0ee7
+address = 0x0f6d
+name = "remove_shots"
+[[tables]]
+name = "effect_frequency_ptr"
+start = 0x4012
+length = 32
+[[locals]]
+scope = 0x0ee7
+address = 0x0f7f
+name = "fill_colour_ram"
+[[comments]]
+address = 0x8b5d
+text = "Wait until the raster passes the indexed threshold before changing sprites 0 to 3 within the same IRQ."
+[[locals]]
+scope = 0x0ee7
+address = 0x0f8f
+name = "clear_column_stamps"
+[[tables]]
+name = "hall_heading_band_lines"
+start = 0x8a93
+length = 4
+[[locals]]
+scope = 0x0ee7
+address = 0x0f97
+name = "reset_visible_columns"
+[[comments]]
+address = 0x8bbb
+text = "Line 78 selects the logo scroll path or the enlarged first-place sprites. Both paths arm the lower interrupt."
+[[locals]]
+scope = 0x0fa7
+address = 0x0fb2
+name = "fill_row_colours"
+[[tables]]
+name = "first_place_band_lines"
+start = 0x8a97
+length = 9
+[[locals]]
+scope = 0x0fb9
+address = 0x0fbb
+name = "wait_for_tick"
+[[comments]]
+address = 0x8c42
+text = "Borrow sprite_x_msb_bits for the next compare. Bounce uses 232. The split overrides it with 212."
+[[locals]]
+scope = 0x0fc3
+address = 0x0fe3
+name = "clear_scanner_player_marker"
+[[constants]]
+name = "BASE_RUNNER_INDEX"
+value = 126
+sites = [0x9f8c, 0x9fcb]
+[[locals]]
+scope = 0x0fc3
+address = 0x0fef
+name = "fill_lower_screen"
+[[comments]]
+address = 0x8c6b
+text = "@timing After the raster passes 88 apply vertical fine scroll. Wait past 96 for the horizontal control store."
+[[locals]]
+scope = 0x0fc3
+address = 0x0ff9
+name = "fill_lower_colours"
+[[tables]]
+name = "death_flash_colours"
+start = 0x0b13
+length = 16
+[[locals]]
+scope = 0x1005
+address = 0x100d
+name = "next_fade_step"
+[[comments]]
+address = 0x8ca2
+text = "Read the saved compare here before the lower handler reuses the same scratch byte for logo motion."
+[[locals]]
+scope = 0x1026
+address = 0x102b
+name = "next_fade_step"
+[[tables]]
+name = "hall_heading_colours"
+start = 0x8aa0
+length = 8
+[[locals]]
+scope = 0x1051
+address = 0x1064
+name = "clear_message_cells"
+[[comments]]
+address = 0x8cb4
+text = "Line 232 advances the bounce. Line 212 restores the logo character set during the split and rankings."
+[[locals]]
+scope = 0x1070
+address = 0x1072
+name = "fill_message_colours"
+[[tables]]
+name = "effect_control_ptr"
+start = 0x4032
+length = 32
+[[locals]]
+scope = 0x124a
+address = 0x125f
+name = "copy_bottom_cells"
+[[comments]]
+address = 0x905f
+text = "One IRQ per steady initials frame. All nine bands run inline before the editor reads the joystick."
+[[locals]]
+scope = 0x127e
+address = 0x1296
+name = "check_column_stamp"
+[[tables]]
+name = "hall_heading_x"
+start = 0x8aa8
+length = 4
+[[locals]]
+scope = 0x12b1
+address = 0x12ba
+name = "write_terrain_column"
+[[comments]]
+address = 0x91b0
+text = "Start with eight double-width multicolour sprites. Load X positions and pointers in descending sprite order."
+[[locals]]
+scope = 0x12dc
+address = 0x12e1
+name = "wait_for_top"
+[[tables]]
+name = "effect_envelope_ptr"
+start = 0x4052
+length = 32
+[[locals]]
+scope = 0x1306
+address = 0x1394
+name = "upload_sprite"
+[[comments]]
+address = 0x9207
+text = "Use title_colour_phase as the band index from 0 to 8. Poll the low raster byte until it exceeds the threshold."
+[[locals]]
+scope = 0x1568
+address = 0x15b5
+name = "upload_lower_pair"
+[[tables]]
+name = "hall_heading_pointers"
+start = 0x8aac
+length = 4
+[[locals]]
+scope = 0x168a
+address = 0x1694
+name = "clear_page"
+[[comments]]
+address = 0x9275
+text = "Test sprite 7 first. Only sprites selected by the Y mask start a new row at the band Y coordinate."
+[[locals]]
+scope = 0x168a
+address = 0x169a
+name = "clear_byte"
+[[tables]]
+name = "first_place_sprite_x"
+start = 0x8bb1
+length = 5
+[[locals]]
+scope = 0x168a
+address = 0x16a7
+name = "done"
+[[comments]]
+address = 0x0dd8
+text = "Preserve the interrupted award flag. The collision pass inherits the current value until a path changes it."
+[[locals]]
+scope = 0x16a8
+address = 0x16aa
+name = "sample_below_160"
+[[comments]]
+address = 0x92a1
+text = "Build two pairs of sprite patterns at $E000 and $E080. Each pair shares a phase and an OR mask."
+[[locals]]
+scope = 0x16c5
+address = 0x16c7
+name = "load_sprite_colour"
+[[comments]]
+address = 0x92eb
+text = "Fill one three-byte row forwards in the second sprite and backwards in the first. Leave both padding bytes intact."
+[[locals]]
+scope = 0x16c5
+address = 0x16d2
+name = "load_background_colour"
+[[tables]]
+name = "death_player_colours"
+start = 0x0b23
+length = 16
+[[locals]]
+scope = 0x16e1
+address = 0x16ed
+name = "store_player_column"
+[[comments]]
+address = 0xd21
+text = "Return to interrupted work after restoring scratch and registers. At wave start the display may already have reached the fourth IRQ of the next frame."
+[[locals]]
+scope = 0x1906
+address = 0x190b
+name = "test_shot_mask"
+[[tables]]
+name = "first_place_sprite_pointers"
+start = 0x8bb6
+length = 5
+[[locals]]
+scope = 0x196f
+address = 0x197a
+name = "find_drawn_storm"
+[[tables]]
+name = "effect_pulse_width"
+start = 0x4072
+length = 32
+[[locals]]
+scope = 0x196f
+address = 0x1990
+name = "test_sprite_mask"
+[[tables]]
+name = "title_logo"
+start = 0xab00
+length = 1280
+incbin = true
+[[locals]]
+scope = 0x1a7f
+address = 0x1a91
+name = "test_object_flags"
+
+[[jump_tables]]
+name = "more_jump_stubs"
+start = 0xa9e4
+length = 21
+[[locals]]
+scope = 0x1c6d
+address = 0x1c7b
+name = "select_bomb_target_type"
+[[constants]]
+name = "TITLE_LEGEND"
+value = 1
+sites = [0x80ae, 0x8274, 0x8693]
+[[locals]]
+scope = 0x1c6d
+address = 0x1c93
+name = "test_sid_threshold"
+[[tables]]
+name = "alert_voice_two_freq"
+start = 0x3d80
+length = 48
+[[locals]]
+scope = 0x1d10
+address = 0x1d1d
+name = "find_drawn_storm"
+[[constants]]
+name = "TITLE_HANDOFF"
+value = 3
+sites = [0x883f, 0x89a1]
+[[locals]]
+scope = 0x2272
+address = 0x2277
+name = "find_free_index"
+[[tables]]
+name = "life_loss_sid_control"
+start = 0x9dce
+length = 16
+[[locals]]
+scope = 0x2728
+address = 0x2730
+name = "test_active_flag"
+[[constants]]
+name = "TITLE_BOUNCE"
+value = 4
+sites = [0x8add, 0x8ae1]
+[[locals]]
+scope = 0x27b4
+address = 0x27b8
+name = "fill_row_colours"
+[[tables]]
+name = "enemy_bullet_freq"
+start = 0x3f89
+length = 18
+[[locals]]
+scope = 0x2894
+address = 0x28aa
+name = "measure_distance"
+[[constants]]
+name = "TITLE_SPLIT"
+value = 5
+sites = [0x8a24, 0x8c7d, 0x8cc6, 0x8d46]
+[[locals]]
+scope = 0x28e8
+address = 0x28f5
+name = "check_human"
+[[tables]]
+name = "player_shot_freq"
+start = 0x3e96
+length = 80
+[[locals]]
+scope = 0x2938
+address = 0x2948
+name = "find_popup_index"
+[[constants]]
+name = "TITLE_RANKINGS"
+value = 6
+sites = [0x8a67, 0x8b54, 0x8bc9, 0x8e28]
+[[locals]]
+scope = 0x2a27
+address = 0x2a34
+name = "copy_bonus_frame"
+[[constants]]
+name = "TITLE_MOTION_INDEX"
+value = 125
+sites = [0x8067, 0x821d, 0x89a6, 0x8d41]
+[[locals]]
+scope = 0x2a27
+address = 0x2a53
+name = "copy_leading_digit"
+[[comments]]
+address = 0x0dfc
+text = "Discard any change the frame handler made to skip_base_award before returning to the interrupted code."
+[[locals]]
+scope = 0x2a78
+address = 0x2a8c
+name = "top_right"
+[[tables]]
+name = "life_loss_sid_envelope"
+start = 0x9de0
+length = 16
+[[locals]]
+scope = 0x2a78
+address = 0x2a95
+name = "bottom_right"
+[[constants]]
+name = "LOGO_FLOOR_ROW"
+value = 21
+sites = [0x8d53, 0x8d5e, 0x8dba, 0x8dbe, 0x8e70]
+[[locals]]
+scope = 0x2a78
+address = 0x2aa5
+name = "bottom_left"
+[[constants]]
+name = "PLAY_EFFECT_COUNT"
+value = 16
+sites = [0x40ab, 0x41eb]
+[[locals]]
+scope = 0x2a78
+address = 0x2aae
+name = "stamp_columns"
+[[constants]]
+name = "TITLE_HOLD_DELAY"
+value = 127
+sites = [0x8162, 0x8a71]
+[[locals]]
+scope = 0x2ad0
+address = 0x2adb
+name = "top_right"
+[[constants]]
+name = "BASE_DESTINATION_COLUMN"
+value = 97
+sites = [0x9f9d]
+[[locals]]
+scope = 0x2ad0
+address = 0x2ae6
+name = "bottom_right"
+[[comments]]
+address = 0x8009
+text = "After initials entry go directly to the rankings. Otherwise initialise the intro and its raster pair."
+[[locals]]
+scope = 0x2ad0
+address = 0x2af8
+name = "bottom_left"
+[[constants]]
+name = "EFFECT_TRANSITION"
+value = 7
+sites = [0x40b5]
+[[locals]]
+scope = 0x2ad0
+address = 0x2b03
+name = "restore_index"
+[[comments]]
+address = 0x8067
+text = "Reuse index $7D for the logo motion before the gameplay object tables are active."
+[[locals]]
+scope = 0x2b06
+address = 0x2b27
+name = "store_column"
+[[constants]]
+name = "HALL_CANDIDATE"
+value = 8
+sites = [0x0c10, 0x8f4c]
+[[locals]]
+scope = 0x2b06
+address = 0x2b2d
+name = "move_left"
+[[comments]]
+address = 0x80ab
+text = "Wait for the intro IRQ to finish scaling the logo before installing the four-stage title raster chain."
+[[locals]]
+scope = 0x2b06
+address = 0x2b45
+name = "store_left_column"
+[[constants]]
+name = "EFFECT_ENEMY_BULLET"
+value = 5
+sites = [0x412a]
+[[locals]]
+scope = 0x2b48
+address = 0x2b51
+name = "test_bounds"
+[[comments]]
+address = 0x8104
+text = "Copy the credit band into the top screen and clear its staging cells."
+[[locals]]
+scope = 0x2b48
+address = 0x2b5d
+name = "done"
+[[constants]]
+name = "HALL_LAST_RANK"
+value = 7
+sites = [0x0c0e]
+[[locals]]
+scope = 0x2b5e
+address = 0x2b88
+name = "move_up"
+[[comments]]
+address = 0x814a
+text = "Fire can leave while the six legend rows are still moving."
+[[locals]]
+scope = 0x2b5e
+address = 0x2b98
+name = "decrement_row"
+[[constants]]
+name = "EFFECT_PLAYER_SHOT"
+value = 15
+sites = [0x4131]
+[[locals]]
+scope = 0x2baa
+address = 0x2bc1
+name = "compare_column"
+[[comments]]
+address = 0x8162
+text = "Six waits of 128 ticks keep the settled legend visible for 768 ticks unless interrupted."
+[[locals]]
+scope = 0x2baa
+address = 0x2bcc
+name = "compare_row"
+[[constants]]
+name = "EFFECT_ANDROID_ALERT"
+value = 3
+sites = [0x4179]
+[[locals]]
+scope = 0x2bdd
+address = 0x2c08
+name = "check_vertical_alignment"
+[[comments]]
+address = 0x817f
+text = "Wait X plus one changes of frame_tick. Carry set means active-low fire was sampled."
+[[locals]]
+scope = 0x2c0f
+address = 0x2c23
+name = "above_goal"
+[[comments]]
+address = 0x192d
+text = "Use the same saved sprite bits after shots. A removed storm no longer qualifies, but the NMEYE bit still costs a life if unprotected."
+[[locals]]
+scope = 0x2c0f
+address = 0x2c28
+name = "brake"
+[[comments]]
+address = 0x8198
+text = "Apply five colour steps. Fire aborts this fade with carry set."
+[[locals]]
+scope = 0x2c0f
+address = 0x2c48
+name = "accelerate"
+[[constants]]
+name = "HALL_TABLE_STRIDE"
+value = 9
+sites = [0x8fa7, 0x8fac]
+[[locals]]
+scope = 0x2c0f
+address = 0x2c4f
+name = "limit_speed"
+[[comments]]
+address = 0x81cb
+text = "Subtract two from 160 each pass. Copy six alternating 40-cell windows for 80 updates."
+[[locals]]
+scope = 0x2c0f
+address = 0x2c57
+name = "store_speed"
+[[constants]]
+name = "EFFECT_IDLE"
+value = 240
+sites = [0x41e5, 0x0ee9]
+[[locals]]
+scope = 0x2c0f
+address = 0x2c5a
+name = "no_reversal"
+[[comments]]
+address = 0x81e4
+text = "Name rows read at (160 minus counter) divided by four."
+[[locals]]
+scope = 0x30ee
+address = 0x3168
+name = "fill_eye_rows"
+[[constants]]
+name = "SID_MOVING"
+value = 127
+sites = [0x4105]
+[[locals]]
+scope = 0x3198
+address = 0x31c0
+name = "test_particle"
+[[comments]]
+address = 0x8204
+text = "Picture rows read at counter divided by four. The raster handler supplies fine scrolling."
+[[locals]]
+scope = 0x335c
+address = 0x3382
+name = "find_bullet_index"
+[[comments]]
+address = 0x8259
+text = "Reduce the 8.8 source step by eight times its integer part. Once below one, switch phase and set the step to $0101."
+[[locals]]
+scope = 0x35a9
+address = 0x35ae
+name = "copy_hud_cells"
+
+[[references]]
+url = "https://www.c64-wiki.com/wiki/Dropzone"
+title = "Dropzone • C64-Wiki"
+[[locals]]
+scope = 0x35a9
+address = 0x35c2
+name = "fill_upper_colours"
+[[constants]]
+name = "HALL_FIELDS"
+value = 7
+sites = [0x8f93]
+[[locals]]
+scope = 0x35a9
+address = 0x35cc
+name = "fill_lower_colours"
+[[comments]]
+address = 0x82b1
+text = "Animate the character pairs and advance eight expanded background sprites behind the logo."
+[[locals]]
+scope = 0x35a9
+address = 0x35d4
+name = "copy_hud_colours"
+[[constants]]
+name = "SID_STATIONARY"
+value = 128
+sites = [0x410a]
+[[locals]]
+scope = 0x35a9
+address = 0x35df
+name = "fill_hud_cells"
+[[comments]]
+address = 0x82da
+text = "Use two oscillator bits to choose a colour when a sprite reaches the wrap zone."
+[[locals]]
+scope = 0x3633
+address = 0x3637
+name = "fill_scanner_column"
+[[comments]]
+address = 0x1951
+text = "The shot path tests bit 7 of object_flags[NMEYE_INDEX]. An inactive NMEYE still blocks the storm fallback."
+[[locals]]
+scope = 0x3652
+address = 0x367b
+name = "copy_scanner_column"
+[[comments]]
+address = 0x8328
+text = "Fill four screen rows with codes 1 through 160 in column order, using the row at index $7D."
+[[locals]]
+scope = 0x375b
+address = 0x3763
+name = "sample_sprite_noise"
+[[comments]]
+address = 0x0e32
+text = "Set voice 3 frequency to $FFFF. Its oscillator output also supplies variable gameplay inputs."
+[[locals]]
+scope = 0x3795
+address = 0x3799
+name = "fill_score_cells"
+[[comments]]
+address = 0x836e
+text = "Clear only the previous top and bottom rows. The next stamp replaces the interior."
+[[locals]]
+scope = 0x3795
+address = 0x37a3
+name = "write_sequential_codes"
+[[constants]]
+name = "AWARD_DEATH"
+value = 8
+sites = [0x0b3b]
+[[locals]]
+scope = 0x37b3
+address = 0x37b7
+name = "clear_climb_table"
+[[comments]]
+address = 0x8393
+text = "X selects a source scanline and Y the destination. Two unrolled passes copy alternate columns of the 40-column logo."
+[[locals]]
+scope = 0x37b3
+address = 0x37bf
+name = "next_volcano"
+[[comments]]
+address = 0x0cf7
+text = "Update frame colours and dispatch one gameplay sound after the base and HUD updates."
+[[locals]]
+scope = 0x37b3
+address = 0x37c8
+name = "mark_right_columns"
+[[comments]]
+address = 0x844a
+text = "Reuse gameplay RAM as title glyphs. The final copy includes the legend characters at $FD00 and $FE00."
+[[locals]]
+scope = 0x37b3
+address = 0x37d7
+name = "mark_left_columns"
+[[comments]]
+address = 0x25d9
+text = "Linked Android at column 89. Remove it without points, set pursuit on the parent and start the base runner."
+[[locals]]
+scope = 0x3864
+address = 0x3883
+name = "fill_cloak_meter"
+[[comments]]
+address = 0x852c
+text = "Pack the adversaries heading into horizontal sprite strips."
+[[locals]]
+scope = 0x38e9
+address = 0x38f6
+name = "lookup_increment"
+[[comments]]
+address = 0x1e1b
+text = "Drive effect 7 directly from the transition countdown. The normal effect step is zero."
+[[locals]]
+scope = 0x38e9
+address = 0x3904
+name = "add_bcd"
+[[comments]]
+address = 0x855e
+text = "Enlarge the first ranked row. Skip the three separator cells between initials and score."
+[[locals]]
+scope = 0x38e9
+address = 0x391e
+name = "propagate_carry"
+[[constants]]
+name = "HALL_GLYPH_A"
+value = 97
+sites = [0x9019]
+[[locals]]
+scope = 0x392f
+address = 0x3933
+name = "unpack_digit_pair"
+[[comments]]
+address = 0x858b
+text = "Advance to a new sprite after each three glyph columns."
+[[locals]]
+scope = 0x392f
+address = 0x3954
+name = "blank_leading_zero"
+[[comments]]
+address = 0x245a
+text = "The Nemesite was not drawn on the previous pass. A zero from the bit test requests effect 4."
+[[locals]]
+scope = 0x3980
+address = 0x3995
+name = "check_bomb_stock"
+[[comments]]
+address = 0x85a2
+text = "Read eight bytes starting one byte into the selected glyph. Sprite rows have a three-byte stride."
+[[locals]]
+scope = 0x3980
+address = 0x39a0
+name = "done"
+[[comments]]
+address = 0x195d
+text = "Allow the NMEYE award even if an Android landing left scoring suppressed in the interrupted code."
+[[locals]]
+scope = 0x3c4f
+address = 0x3c80
+name = "fill_message_cells"
+[[comments]]
+address = 0x883c
+text = "Switch to the attract raster chain only after the foreground requests phase three."
+[[locals]]
+scope = 0x40a3
+address = 0x40a5
+name = "scan_effects"
+[[comments]]
+address = 0x3d17
+text = "The frame handler calls this for play, wave complete and game over. Life loss uses a separate sound path."
+[[locals]]
+scope = 0x41e5
+address = 0x41e7
+name = "reset_effect"
+[[comments]]
+address = 0x89a1
+text = "Start the logo at row one with row 21 as the goal. Reset the slide counter for the split."
+[[locals]]
+scope = 0x8009
+address = 0x8051
+name = "fill_title_cells"
+[[constants]]
+name = "HALL_GLYPH_Z"
+value = 122
+sites = [0x93bb]
+[[locals]]
+scope = 0x8009
+address = 0x808f
+name = "position_sprite"
+[[comments]]
+address = 0x8a29
+text = "Recheck the split after each interruptible wait. All 40 half-row shifts must finish."
+[[locals]]
+scope = 0x8009
+address = 0x80ab
+name = "wait_for_legend"
+[[comments]]
+address = 0x4092
+text = "Dispatch only play and wave complete. Other states return without scanning the phase table."
+[[locals]]
+scope = 0x8009
+address = 0x80ca
+name = "wait_for_high_raster"
+[[comments]]
+address = 0x8a4b
+text = "Copy the lower ranking rows to screen memory. The first entry uses enlarged sprites."
+[[locals]]
+scope = 0x8009
+address = 0x80cf
+name = "wait_for_low_raster"
+[[comments]]
+address = 0x40a3
+text = "Lowest index wins. A clear sign bit means active. Leave selected_effect_index unchanged if none qualify."
+[[locals]]
+scope = 0x8009
+address = 0x80e2
+name = "fill_title_colours"
+[[comments]]
+address = 0x8a71
+text = "Six more 128-tick waits. Fire returns to the session setup. Timeout restarts the intro."
+[[locals]]
+scope = 0x8009
+address = 0x80f7
+name = "prepare_picture_cells"
+[[comments]]
+address = 0x8ae1
+text = "Acknowledge the handoff and enter the bouncing logo phase."
+[[locals]]
+scope = 0x8009
+address = 0x8104
+name = "copy_legend_rows"
+# Keys are suggested symbol stems. They convey no claim about code addresses.
+[references.terms]
+dropzone = "Dropzone • landing platform at the moon base"
+human = "Human • rescue target"
+ionic_crystal = "Ionic crystal • cargo carried by a human"
+cloak = "Cloak • temporary protection"
+strata_bomb = "Strata bomb • screen weapon triggered by Space"
+planet_scanner = "Planet scanner • radar display"
+planter = "Planter • deploys an android"
+android = "Android • pursues a human"
+nemesite = "Nemesite • homing threat after deployment"
+antimatter = "Antimatter • threat when no humans remain"
+spore = "Spore • releases trailers"
+trailer = "Trailer • one of four released by a spore"
+blunderstorm = "Blunderstorm • atmospheric hazard"
+nmeye = "Nmeye • appears during long waves"
+volcano = "Volcano • source of projectiles"
+[[locals]]
+scope = 0x8009
+address = 0x8130
+name = "fill_award_colours"
+[[constants]]
+name = "HALL_EMPTY_CELL"
+value = 124
+sites = [0x9021, 0x9374]
+[[locals]]
+scope = 0x8009
+address = 0x814a
+name = "poll_slide"
+[[comments]]
+address = 0x8d41
+text = "Use the gameplay vertical acceleration helper on the title motion index."
+[[locals]]
+scope = 0x8009
+address = 0x8162
+name = "hold_legend"
+[[comments]]
+address = 0x40b5
+text = "Transition phase zero cancels the remaining requests immediately, before rendering."
+[[locals]]
+scope = 0x8009
+address = 0x816d
+name = "wait_for_lower_border"
+[[comments]]
+address = 0x8d57
+text = "Stop on impact below speed $40. Otherwise reverse and halve the speed, rounding down to a multiple of four."
+[[locals]]
+scope = 0x817f
+address = 0x8181
+name = "wait_for_tick"
+[[comments]]
+address = 0x1b09
+text = "Bit 6 gates removal and scoring. A second hit after removal returns immediately, leaving the caller to handle life loss."
+[[locals]]
+scope = 0x817f
+address = 0x8191
+name = "fire_pressed"
+[[comments]]
+address = 0x8d8e
+text = "Add or subtract the fractional speed from the row and fraction. Clamp the row at 21."
+[[locals]]
+scope = 0x8198
+address = 0x81a0
+name = "next_fade_step"
+[[comments]]
+address = 0x40c9
+text = "With no active effects, initialise movement noise when returning from a numbered effect."
+[[locals]]
+scope = 0x81bc
+address = 0x81be
+name = "fill_text_colours"
+[[comments]]
+address = 0x8dc4
+text = "Alternate left and right shifts for 40 interrupts. A complete split moves each half by 20 cells."
+[[locals]]
+scope = 0x81cb
+address = 0x81e4
+name = "copy_name_cells"
+[[constants]]
+name = "HALL_TIMEOUT_LIMIT"
+value = 12
+sites = [0x9034]
+[[locals]]
+scope = 0x81cb
+address = 0x8204
+name = "copy_picture_cells"
+[[comments]]
+address = 0x8e28
+text = "After initials entry skip the legend and reconstruct the settled logo and rankings."
+[[locals]]
+scope = 0x81cb
+address = 0x821c
+name = "done"
+[[comments]]
+address = 0x40f9
+text = "Neutral joystick closes the voice 2 gate. Keep the output state separate from the selected effect index."
+[[locals]]
+scope = 0x821d
+address = 0x828b
+name = "scale_scanline"
+[[comments]]
+address = 0xab00
+text = "Forty columns of 32 multicolour scanlines. Edit gfx/title_logo.png. The last line of each column is preserved."
+[[locals]]
+scope = 0x82b1
+address = 0x82c0
+name = "move_strip_sprite"
+[[comments]]
+address = 0x9e57
+text = "Start the attack at column 89. Index $7E is shared with the delivery animation."
+[[locals]]
+scope = 0x8328
+address = 0x835a
+name = "stamp_column"
+[[comments]]
+address = 0x411a
+text = "Clear both voice controls when changing effects. A retrigger of the same index skips this reset."
+[[locals]]
+scope = 0x836e
+address = 0x838b
+name = "clear_edge_cells"
+[[constants]]
+name = "DEATH_PARTICLE_COUNT"
+value = 112
+sites = [0x0b6b]
+[[locals]]
+scope = 0x8398
+address = 0x841f
+name = "done"
+[[comments]]
+address = 0x4138
+text = "Double the index for three little-endian pointers and a pulse width. The shot routines bypass this lookup."
+[[locals]]
+scope = 0x8420
+address = 0x8431
+name = "fill_title_glyph"
+[[comments]]
+address = 0x1d05
+text = "Take the index from the NMEYE range without rechecking active flags. The earlier shot may already have removed it."
+[[locals]]
+scope = 0x8438
+address = 0x843a
+name = "fill_colour_pages"
+[[comments]]
+address = 0x4168
+text = "Keep the phase in $42 and twice the phase in $43 for byte and word tables."
+[[locals]]
+scope = 0x844a
+address = 0x845d
+name = "begin_glyph_block"
+
+[[comments]]
+address = 0x0820
+text = "Entry from the monitor at $C05E. The first branch depends on the byte at $A000."
+[[locals]]
+scope = 0x844a
+address = 0x8461
+name = "copy_glyph_byte"
+[[comments]]
+address = 0x4172
+text = "A zero uses frequency offset zero. Otherwise index by two times the phase and update voice 2."
+[[locals]]
+scope = 0x844a
+address = 0x8485
+name = "copy_font_byte"
+[[comments]]
+address = 0x0831
+text = "Initialise all nine entries to ADM and 10,000. Later resets start at $0858 and preserve the rankings."
+[[locals]]
+scope = 0x8505
+address = 0x8518
+name = "fill_heading_cells"
+[[comments]]
+address = 0x418b
+text = "The Android alert pairs a second frequency stream with voice 1."
+[[locals]]
+scope = 0x853b
+address = 0x854e
+name = "fill_heading_cells"
+[[comments]]
+address = 0x1d3b
+text = "Background contact starts with scoring enabled. The sprite path above can inherit a suppressed award."
+[[locals]]
+scope = 0x855e
+address = 0x856d
+name = "copy_initial"
+[[comments]]
+address = 0x41a9
+text = "For Trailer effect 13 the pointer is $D41A. Read SID_POT_Y and SID_OSC3 as the two frequency bytes."
+[[locals]]
+scope = 0x85a2
+address = 0x85e7
+name = "copy_glyph_row"
+[[comments]]
+address = 0x0a17
+text = "Award 100 per rescued human per wave, capped at 500 each from wave five."
+[[locals]]
+scope = 0x868b
+address = 0x86c4
+name = "set_sprite_pointer"
+[[comments]]
+address = 0x41b6
+text = "The control byte and envelope pair have independent indexing flags."
+[[locals]]
+scope = 0x868b
+address = 0x86f1
+name = "upload_sprite"
+[[comments]]
+address = 0x9e6c
+text = "When arrivals fall below the displayed marker count, lose one rescued human. Clear six terrain bytes and start a removal effect."
+[[locals]]
+scope = 0x8736
+address = 0x8759
+name = "set_heading_pointer"
+[[comments]]
+address = 0x41cb
+text = "Read sustain and release first, followed by attack and decay."
+[[locals]]
+scope = 0x8736
+address = 0x8767
+name = "position_heading_sprite"
+[[comments]]
+address = 0x0b3b
+text = "Add 10 before checking reserves. Dying on 9,990 can earn the spare life used by this very restart."
+[[locals]]
+scope = 0x87db
+address = 0x87de
+name = "wait_for_colour_band"
+[[comments]]
+address = 0x41e5
+text = "Retire X and every lower priority request through index 15. Stop both voices. Indices 16 to 19 survive."
+[[locals]]
+scope = 0x8924
+address = 0x8926
+name = "read_frame_pair"
+
+[[comments]]
+address = 0x082c
+text = "Writes the immediate operand at $0828. Preserve the instruction width here."
+[[locals]]
+scope = 0x894f
+address = 0x8953
+name = "select_column"
+[[comments]]
+address = 0x4201
+text = "Enemy fire initialises both voices at phase zero. They share the low frequency byte."
+[[locals]]
+scope = 0x89a1
+address = 0x89eb
+name = "clear_title_rows"
+[[comments]]
+address = 0x0b5d
+text = "The frame IRQ advances play_clock. Move particles only when that clock passes object_update_clock."
+[[locals]]
+scope = 0x89a1
+address = 0x89fe
+name = "fill_title_colours"
+[[comments]]
+address = 0x4234
+text = "Shift the high byte only. This is not a full 16-bit multiply."
+[[locals]]
+scope = 0x89a1
+address = 0x8a10
+name = "poll_bounce"
+[[comments]]
+address = 0x9f32
+text = "Enable base attacks when nobody remains outside, the runner is idle and every rescued human has a marker."
+[[locals]]
+scope = 0x89a1
+address = 0x8a15
+name = "abort_attract"
+[[comments]]
+address = 0x423c
+text = "Player fire uses a dedicated voice 1 sequence and clears voice 2 sustain and release on entry."
+[[locals]]
+scope = 0x89a1
+address = 0x8a34
+name = "fill_legend_rows"
+[[comments]]
+address = 0x0b76
+text = "Visit eight particle indices initially, then all 112 from clock $30 onward."
+[[locals]]
+scope = 0x8a4b
+address = 0x8a4d
+name = "copy_rankings"
+[[comments]]
+address = 0x960a
+text = "First drawn Trailer requests effect 13. A later zero oscillator sample can request it again."
+[[locals]]
+scope = 0x8a4b
+address = 0x8a71
+name = "hold_rankings"
+
+[[comments]]
+address = 0x0874
+text = "Reload game_state before each check. Later states can run in this same pass. Returning to an earlier state waits until the next pass."
+[[locals]]
+scope = 0x8a81
+address = 0x8a86
+name = "fill_bottom_colours"
+[[comments]]
+address = 0x9ba7
+text = "Wave complete uses a separate two-voice path. Start on a tick divisible by four and gate both voices together."
+[[locals]]
+scope = 0x8ab0
+address = 0x8b20
+name = "position_heading_sprite"
+[[comments]]
+address = 0x0b90
+text = "Reverse index $40 minus the clock. At $30 the read reaches the first byte of death_player_colours."
+[[locals]]
+scope = 0x8b5d
+address = 0x8b60
+name = "wait_for_band"
+[[comments]]
+address = 0x9f8c
+text = "Advance the runner before testing column 97. An attack decrements the arrival count. A delivery increments it."
+[[locals]]
+scope = 0x8b65
+address = 0x8b82
+name = "wait_for_last_band"
+[[comments]]
+address = 0x0b99
+text = "Advance two ticks per particle update. The upper nibble selects the two playfield colours."
+[[locals]]
+scope = 0x8bbb
+address = 0x8bde
+name = "position_first_place_sprite"
+
+[[comments]]
+address = 0x0e03
+text = "Select RAM under both ROMs, keep I/O visible and initialise the interrupt vectors."
+[[locals]]
+scope = 0x8c1f
+address = 0x8c22
+name = "wait_for_band"
+[[comments]]
+address = 0x0bbc
+text = "Hide the player at X zero once the updated clock reaches $24."
+[[locals]]
+scope = 0x8c42
+address = 0x8c50
+name = "wait_for_background"
+[[comments]]
+address = 0x14af
+text = "Reuse sprite 6 for the base runner. The sprite moves behind the foreground at column 94 and a half."
+[[locals]]
+scope = 0x8c42
+address = 0x8c66
+name = "wait_for_vertical_scroll"
+[[comments]]
+address = 0x0bd1
+text = "Wait until the last particle is gone. The explosion borrows the enemy bullet count."
+[[locals]]
+scope = 0x8c42
+address = 0x8c70
+name = "wait_for_horizontal_scroll"
+[[locals]]
+scope = 0x8ddc
+address = 0x8dde
+name = "shift_column_left"
+
+[[tables]]
+name = "object_type_order"
+start = 0xa309
+length = 9
+[[locals]]
+scope = 0x8e0a
+address = 0x8e0c
+name = "shift_column_right"
+[[locals]]
+scope = 0x8e28
+address = 0x8e4c
+name = "copy_logo_row"
+
+[[tables]]
+name = "shot_sprites"
+start = 0x5480
+length = 128
+incbin = true
+[[locals]]
+scope = 0x8e28
+address = 0x8e5d
+name = "fill_ranking_colours"
+
+[[comments]]
+address = 0xa335
+text = "Use Y as the type ID. Add capacity to the first index to get the exclusive end index. Allocation starts at index 1."
+[[locals]]
+scope = 0x8f4c
+address = 0x8f50
+name = "begin_sort_pass"
+[[comments]]
+address = 0x389f
+text = "Only the display saturates at three. Additional spare lives remain available."
+[[locals]]
+scope = 0x8f4c
+address = 0x8f54
+name = "compare_neighbours"
+
+[[comments]]
+address = 0x2277
+text = "Use the first Android index with zero flags. Preserve the target in $41."
+[[locals]]
+scope = 0x8f93
+address = 0x8f97
+name = "swap_field"
+[[comments]]
+address = 0x391d
+text = "Restore decimal carry after the bonus routine and continue into the upper four digits."
+[[locals]]
+scope = 0x8fb4
+address = 0x8feb
+name = "copy_ranking_cells"
+
+[[comments]]
+address = 0x22e9
+text = "Store the human index or sentinel $7C in the object_param_2 table at the Android index X."
+[[locals]]
+scope = 0x8fb4
+address = 0x9043
+name = "wait_for_lower_screen"
+[[comments]]
+address = 0x3980
+text = "Test the old top byte before propagating carry. Award each 10,000 through 1,000,000 inclusive."
+[[locals]]
+scope = 0x8fb4
+address = 0x9052
+name = "wait_for_initials"
+
+[[comments]]
+address = 0x251d
+text = "The Android update gives bits 4 and 5 priority, then tests bit 6 and the low two state bits."
+[[locals]]
+scope = 0x91b0
+address = 0x91ca
+name = "load_sprite"
+[[comments]]
+address = 0x3987
+text = "Start effect 1. Check each stock independently. A count of 127 can reach 128, then bit 7 inhibits further increments."
+[[locals]]
+scope = 0x9207
+address = 0x920d
+name = "wait_for_band"
+
+[[comments]]
+address = 0x9af6
+text = "VIC bank $4000. Pointers $52 and $53 select shot_sprites at $5480 and $54C0."
+[[locals]]
+scope = 0x9207
+address = 0x9259
+name = "check_outer_colours"
+[[comments]]
+address = 0x8e9f
+text = "Sort all nine entries and draw only the first eight, two character rows apart."
+[[locals]]
+scope = 0x9207
+address = 0x9267
+name = "check_inner_colours"
+
+[[comments]]
+address = 0x0e32
+text = "Voice 3 doubles as a pseudorandom source. Set frequency to $FFFF and select noise with $81 at $0E5C. OSC3 feeds the projectile pixels at $9A98 and the deployment check at $2234."
+[[locals]]
+scope = 0x9207
+address = 0x9275
+name = "apply_y_mask"
+[[comments]]
+address = 0x8f0d
+text = "Emit two packed decimal digits with leading blanks and a thousands separator."
+[[locals]]
+scope = 0x9207
+address = 0x927c
+name = "test_sprite_mask"
+
+[[comments]]
+address = 0x5480
+text = "Two multicolour shot sprites, pointers $52 and $53. Row 19 (zero-based) changes at runtime. The game replaces $54B9 and $54FB with the same SID noise sample masked by $55. See notes/shot-noise.md."
+[[locals]]
+scope = 0x9207
+address = 0x928a
+name = "next_sprite"
+[[comments]]
+address = 0x8f4c
+text = "Stable descending bubble sort. Shrink the comparison range by one on each pass."
+[[locals]]
+scope = 0x9207
+address = 0x929e
+name = "done"
+
+[[comments]]
+address = 0x9a98
+text = "Flicker the two projectile sprites with one SID voice 3 sample. AND $55 leaves four pixel pairs as 00 or 01. Writes affect the left four logical pixels of row 19 in $5480 and the right four in $54C0. Six live samples verified in evidence/noise.log."
+[[locals]]
+scope = 0x92ad
+address = 0x92d3
+name = "check_half_cycle"
+[[comments]]
+address = 0x8f5c
+text = "Carry includes equality. A new tie remains below existing scores of the same value."
+[[locals]]
+scope = 0x92dd
+address = 0x92eb
+name = "mirror_row"
+[[comments]]
+address = 0x8f93
+text = "Exchange four score bytes and three initials. Advance both indices by nine to reach the next table."
+[[locals]]
+scope = 0x92dd
+address = 0x9322
+name = "next_pair"
+
+[[tables]]
+name = "turn_left"
+start = 0x1872
+length = 18
+[[locals]]
+scope = 0x9635
+address = 0x9661
+name = "initialise_trailer"
+[[comments]]
+address = 0x9019
+text = "Start at A with the other two cells blank. The cursor occupies the row below."
+[[locals]]
+scope = 0x97b9
+address = 0x97d0
+name = "inspect_cell"
+
+[[tables]]
+name = "turn_right"
+start = 0x1884
+length = 18
+[[locals]]
+scope = 0x9815
+address = 0x9817
+name = "sample_noise"
+[[comments]]
+address = 0x932b
+text = "Each wrap of frame_tick consumes one timeout unit. Commit unfinished initials when the counter expires."
+[[locals]]
+scope = 0x99b8
+address = 0x99c7
+name = "initialise_particle"
+
+[[tables]]
+name = "turn_idle"
+start = 0x1896
+length = 18
+[[locals]]
+scope = 0x9a6f
+address = 0x9a8a
+name = "test_shot_mask"
+[[comments]]
+address = 0x9352
+text = "Active-low fire accepts once per press. A held button cannot fill the next cell."
+[[locals]]
+scope = 0x9c0f
+address = 0x9c42
+name = "patch_frame_03"
+
+[[tables]]
+name = "frame_edge_enabled"
+start = 0x18a8
+length = 18
+[[locals]]
+scope = 0x9c0f
+address = 0x9c56
+name = "patch_frame_09"
+[[comments]]
+address = 0x937c
+text = "A changed direction takes effect immediately. A held direction repeats every eight ticks."
+[[locals]]
+scope = 0x9d20
+address = 0x9d27
+name = "build_colour_pointer"
+
+[[tables]]
+name = "frame_side"
+start = 0x18ba
+length = 18
+[[locals]]
+scope = 0x9d20
+address = 0x9d50
+name = "select_colour_row"
+[[comments]]
+address = 0x93b1
+text = "Decrement the screen code. From the initial blank $7C the first step reaches another blank at $7B."
+[[locals]]
+scope = 0x9fc0
+address = 0x9fc3
+name = "hide_runner"
+
+[[tables]]
+name = "player_frames"
+start = 0x5000
+length = 1152
+incbin = true
+[[locals]]
+scope = 0xa066
+address = 0xa0b6
+name = "copy_pattern"
+[[comments]]
+address = 0x93c0
+text = "Increment the screen code. Values above Z wrap to the blank at $60."
+[[locals]]
+scope = 0xa0e5
+address = 0xa0e7
+name = "reset_index"
+
+[[tables]]
+name = "player_frames_alt"
+start = 0x5b80
+length = 1152
+incbin = true
+[[locals]]
+scope = 0xa313
+address = 0xa335
+name = "assign_type_range"
+
+[[comments]]
+address = 0x178e
+text = "Re-evaluate the turn table every third call after reloading the delay. Horizontal joystick bits are active low. State 2 forces the idle table."
+[[locals]]
+scope = 0xa347
+address = 0xa359
+name = "clear_terrain"
+[[comments]]
+address = 0x93db
+text = "Copy the three screen cells into candidate index 8. The title path sorts the scores later."
+[[locals]]
+scope = 0xa382
+address = 0xa39e
+name = "sample_world_column"
+
+[[comments]]
+address = 0x17ca
+text = "Sprite 4 uses pointer $40 + frame, plus $2E when player_alternate is set. The IRQ copies it to $47FC at $1376."
+[[locals]]
+scope = 0xa3c9
+address = 0xa3dc
+name = "select_storm_row"
+[[comments]]
+address = 0xa0e5
+text = "Clear indices 125 through zero, leaving the base runner and player outside this loop."
+[[locals]]
+scope = 0xa414
+address = 0xa435
+name = "sample_human_offset"
+
+[[comments]]
+address = 0x1830
+text = "Patch the selected sprite edge. Repeat the outer pattern above and below the middle row."
+[[locals]]
+scope = 0xa488
+address = 0xa49f
+name = "choose_trailer_parameter"
+[[comments]]
+address = 0xa28e
+text = "Fresh setup and restart share the final human, storm, Spore and Planter initialisation calls."
+[[locals]]
+scope = 0xa488
+address = 0xa4cc
+name = "sample_world_column"
+
+[[comments]]
+address = 0x5000
+text = "18 normal player records. Preserve byte 63 of each. Frames 3 and 9 receive additional writes at $9C44 and $9C58."
+[[locals]]
+scope = 0xa4ea
+address = 0xa4fc
+name = "sample_screen_column"
+[[comments]]
+address = 0x9856
+text = "Keep the low bit of the packed hundreds digit in $45. Only odd hundreds let SID noise select alternate death particles."
+[[locals]]
+scope = 0xa50c
+address = 0xa51e
+name = "sample_row"
+
+[[comments]]
+address = 0x5b80
+text = "18 alternate player records. Same turn tables and edge patch as the normal set. Selected by $B8F2."
+[[locals]]
+scope = 0xa586
+address = 0xa58d
+name = "sample_world_column"
+[[comments]]
+address = 0x98eb
+text = "Use character base $86 unless both the hundreds digit and SID oscillator sample are odd. Then use $1C. Add the quarter-cell pose offset."
+[[locals]]
+scope = 0xa586
+address = 0xa5ae
+name = "sample_inner_column"
+
+[[comments]]
+address = 0x1b10
+text = "Begin removal. Keep the low two state bits, set bit 5 and clear the phase counter."
+[[locals]]
+scope = 0xa60d
+address = 0xa618
+name = "sample_world_column"
+[[comments]]
+address = 0x9932
+text = "Retain the old screen pointer for the trail. Derive the new screen cell and tile offset from position and the top two fraction bits on each axis."
+[[routines]]
+address = 0x0fb9
+summary = "Delay the foreground without blocking display updates."
+inputs = "X = ticks minus one (0 to 127)"
+outputs = "X = $FF, Y preserved"
+alters = "A, X, N, Z, C"
+reads = "frame_tick"
+requires = "A running interrupt must advance frame_tick"
+
+[[comments]]
+address = 0x1e3a
+text = "Increment the transition counter. At $20 clear flags and counter, freeing the index for reuse. Does not clear the link or saved target."
+[[routines]]
+address = 0x817f
+summary = "End a timed title hold early when fire is pressed."
+inputs = "X = ticks minus one (0 to 127)"
+outputs = "C set on fire, clear on timeout. Y preserved"
+alters = "A, X, N, Z, C"
+reads = "frame_tick, fire_input"
+requires = "Title interrupts must advance frame_tick"
+
+[[comments]]
+address = 0x1e13
+text = "The bit 4 transition counts down instead. Underflow clears bits 4 and 5 and sets bit 6."
+[[routines]]
+address = 0x168a
+summary = "Zero consecutive pages, leaving the end page untouched."
+inputs = "X = first page, Y = exclusive end page"
+outputs = "X preserved. If Y <= X no page is cleared"
+alters = "A, Y, N, Z, C"
+writes = "clear_end_page, clear_page_ptr and each selected 256-byte page"
+requires = "Destination must exclude live code, stack and scratch"
+
+[[tables]]
+name = "edge_patterns"
+start = 0x18de
+length = 10
+incbin = true
+[[routines]]
+address = 0x2b06
+summary = "Move horizontally in the wrapping world and test visibility."
+inputs = "Y = object index"
+outputs = "C set inside the viewport. X and Y preserved"
+alters = "A, arithmetic flags"
+reads = "object_x_speed, object_x_direction, viewport bounds"
+writes = "object_x, object_x_fraction, visible_test_column"
+requires = "Binary arithmetic (D clear)"
+
+[[tables]]
+name = "next_player_patch"
+start = 0x9c64
+length = 32
+[[routines]]
+address = 0x2b48
+summary = "Test the wrapped column against both viewport edges."
+inputs = "Y = object index"
+outputs = "C set if visible. visible_test_column holds the adjusted column"
+alters = "A, arithmetic flags"
+reads = "object_x, world_wrap_offset, visible_column_start, visible_column_last"
+writes = "visible_test_column"
+requires = "Binary arithmetic (D clear)"
+
+[[tables]]
+name = "player_patch_addresses"
+start = 0x9c84
+length = 64
+[[routines]]
+address = 0x2b5e
+summary = "Integrate vertical motion through the 16-row playfield."
+inputs = "Y = object index"
+outputs = "Y preserved. C set on a row wrap for valid input rows"
+alters = "A, arithmetic flags"
+reads = "object_y_speed, object_y_direction"
+writes = "object_y, object_y_fraction"
+requires = "Binary arithmetic (D clear)"
+
+[[tables]]
+name = "player_patches"
+start = 0x9cc4
+length = 56
+incbin = true
+[[routines]]
+address = 0x2c0f
+summary = "Accelerate toward the goal or brake against the current direction."
+inputs = "Y = object index"
+outputs = "C set on reversal. X and Y preserved"
+alters = "A, arithmetic flags"
+reads = "object_y, object_y_goal, object_y_adjust, vertical_speed_limit"
+writes = "object_y_speed, object_y_direction"
+requires = "Binary arithmetic (D clear)"
+
+[[comments]]
+address = 0x9c39
+text = "Copy seven rows into normal frame 3 or 9. Side 1 starts at $50C6, side 0 at $5248. Advance three bytes per row. These writes always target the normal set."
+[[routines]]
+address = 0x2baa
+summary = "Prepare old and new character addresses and select a preshifted pose."
+inputs = "Y = object index"
+outputs = "old_tile_ptr = old address, new_tile_ptr = new address, old_pose_offset = previous pose"
+alters = "A, arithmetic flags, tile_x_phase_bits, tile_y_phase_bits, shifted_x_phase, tile_erase_index"
+reads = "object_x, object_y, both fractions and world_wrap_offset"
+writes = "object_draw_column, object_draw_row_page, object_tile_offset"
+requires = "Binary arithmetic (D clear)"
+
+[[comments]]
+address = 0x9cc4
+text = "Eight four-pixel strips of seven rows each. The 32 pointers at $9C84 reuse these strips. Edit gfx/player_patches.png."
+[[routines]]
+address = 0x2a78
+summary = "Draw nonzero pose cells clockwise and mark both columns for refresh."
+inputs = "Y = object index, pose_ptr = pose table, new_tile_ptr = top left"
+outputs = "Y restored from tile_object_index. Bit 7 of object_flags set"
+alters = "A, X, Y, N, Z, new_tile_ptr"
+reads = "object_tile_offset, column_stamp_value, row lookup"
+writes = "World cells, object_flags and world_column_stamp"
+requires = "tile_object_index holds the index to resume"
+
+[[comments]]
+address = 0x18de
+text = "Five outer/middle byte pairs. X selects a pair at offset 0, 2, 4, 6 or 8. The final pair clears the edge. Edit gfx/edge_patterns.png."
+[[routines]]
+address = 0x2ad0
+summary = "Clear just the cells covered by the old pose."
+inputs = "A = old pose offset, pose_ptr = pose table, old_tile_ptr = old top left"
+outputs = "Y restored from tile_object_index"
+alters = "A, X, Y, N, Z, old_tile_ptr"
+reads = "Four pose bytes and row lookup"
+writes = "Nonzero pose positions in the world buffer"
+
+[[tables]]
+name = "message_addresses"
+start = 0x39a1
+length = 42
+[[routines]]
+address = 0x2abb
+summary = "Remove the stored pose and clear its drawn flag."
+inputs = "Y = object index, pose_ptr = pose table"
+outputs = "Y restored from tile_object_index"
+alters = "A, X, Y, N, Z, old_tile_ptr"
+reads = "object_draw_column, object_draw_row_page, object_tile_offset"
+writes = "object_flags and occupied world cells"
+
+[[tables]]
+name = "msg_empty"
+start = 0x39cc
+length = 1
+[[routines]]
+address = 0x2ca7
+summary = "Clear six cells around the recorded drawing position."
+inputs = "Y = object index"
+outputs = "Y preserved"
+alters = "A, X, N, Z, old_tile_ptr"
+reads = "object_draw_column, object_draw_row_page and row lookups"
+writes = "World character buffer"
+
+[[tables]]
+name = "msg_wave_complete"
+start = 0x39cd
+length = 35
+[[routines]]
+address = 0xa0ee
+summary = "Reset motion, drawing and timing fields for one object."
+inputs = "Y = object index"
+outputs = "A = $7C. X and Y preserved"
+alters = "A, N, Z"
+writes = "Object tables including object_flags = 0, object_time = $20, object_link = $7C"
+
+[[tables]]
+name = "msg_bonus"
+start = 0x39f0
+length = 23
+[[routines]]
+address = 0x38e9
+summary = "Add a packed decimal award and refresh the seven visible digits."
+inputs = "X = award index 0 to 11 or bit 7 set for a prepared increment"
+outputs = "X and Y preserved. Indices 12 to 127 skip the award"
+alters = "A, flags"
+reads = "score_increments_bcd or score_increment_lo and score_increment_hi"
+writes = "Score bytes, score_screen and potential bonus stocks"
+
+[[tables]]
+name = "msg_no_bonus"
+start = 0x3a07
+length = 25
+[[routines]]
+address = 0x092b
+summary = "Service pending foreground work and decide whether to leave play."
+inputs = "game_state = STATE_PLAY"
+outputs = "game_state may change to life loss or wave complete"
+alters = "A, X, Y, flags and shared scratch"
+reads = "play_clock, subsystem clocks, bomb_pending, life_loss_pending and wave counts"
+writes = "Object, human and scanner clocks plus state updated by each pass"
+requires = "Frame IRQ active"
+
+[[tables]]
+name = "msg_trailer_invasion"
+start = 0x3a20
+length = 27
+[[routines]]
+address = 0x0c61
+summary = "Run the interrupt-driven part of a game frame."
+inputs = "IRQ stack frame via alternate_dispatch"
+outputs = "RTI restores interrupted registers and flags"
+alters = "Temporarily uses A, X, Y and flags"
+reads = "game_state, input and subsystem clocks"
+writes = "frame_tick, raster vector, display and game state on active paths"
+requires = "Enter through the IRQ vector. Display IRQs can nest after CLI"
+
+[[tables]]
+name = "msg_adversaries"
+start = 0x3a3b
+length = 120
+[[routines]]
+address = 0x0db6
+summary = "Preserve the foreground workspace before nested display work."
+inputs = "No register arguments"
+outputs = "X preserved, Y = $FE"
+alters = "A, Y, N, Z"
+reads = "$41-$54, $B894, skip_base_award"
+writes = "$B97C-$B991"
+requires = "Single save area, restore before saving again"
+
+[[tables]]
+name = "msg_game_over"
+start = 0x3ab3
+length = 27
+[[routines]]
+address = 0x0ddf
+summary = "Recover the interrupted foreground workspace."
+inputs = "Matching saved workspace"
+outputs = "X preserved, Y = $FE"
+alters = "A, Y, N, Z"
+reads = "$B97C-$B991"
+writes = "$41-$54, $B894, skip_base_award"
+
+[[tables]]
+name = "msg_author_credit"
+start = 0x3ace
+length = 28
+[[routines]]
+address = 0x12d6
+summary = "Dispatch to the currently armed raster handler."
+inputs = "Hardware IRQ stack frame"
+outputs = "Tail jump through irq_handler_ptr"
+alters = "No registers before the handler"
+reads = "irq_handler_ptr"
+
+[[tables]]
+name = "msg_qualification"
+start = 0x3aea
+length = 86
+[[routines]]
+address = 0x0ee7
+summary = "Silence the first two voices and reset the playfield for a fresh start."
+inputs = "No register arguments"
+outputs = "Falls through to set_lower_row_colours"
+alters = "A, X, Y, flags and scratch"
+reads = "Scroll state, VIC collision latches and anti_matter_clock"
+writes = "20 effect bytes, SID and VIC state, object indices, screen and colour RAM"
+
+[[tables]]
+name = "msg_rank_intro"
+start = 0x3b40
+length = 20
+[[routines]]
+address = 0x0fa7
+summary = "Choose the colour of two lower screen rows."
+inputs = "No register arguments"
+outputs = "Y = $FF, X = anti_matter_clock, A = selected colour"
+alters = "A, X, Y, N, Z"
+reads = "anti_matter_clock"
+writes = "$DB48-$DB97"
+
+[[tables]]
+name = "msg_unlisted"
+start = 0x3b54
+length = 37
+[[routines]]
+address = 0x16c5
+summary = "Reload the sprite and playfield palettes."
+inputs = "No register arguments"
+outputs = "A = 6, Y = $FF, X preserved"
+alters = "A, Y, N, Z"
+reads = "$16BD and $16B8"
+writes = "sprite_colour, play_background_colour, VIC_SPR_MC1"
+
+[[tables]]
+name = "msg_dextral_dodger"
+start = 0x3b79
+length = 19
+[[routines]]
+address = 0x8438
+summary = "Fill all four colour RAM pages."
+inputs = "A = colour"
+outputs = "A and X preserved, Y = 0"
+alters = "Y, N, Z"
+writes = "$D800-$DBFF"
+requires = "VIC I/O visible"
+
+[[tables]]
+name = "msg_trekie"
+start = 0x3b8c
+length = 11
+[[routines]]
+address = 0x81bc
+summary = "Colour three adjacent 200-cell title regions."
+inputs = "A = colour"
+outputs = "A and X preserved, Y = 0"
+alters = "Y, N, Z"
+writes = "$D8C8-$DB1F"
+requires = "VIC I/O visible"
+
+[[tables]]
+name = "msg_moon_cadet"
+start = 0x3b97
+length = 15
+[[routines]]
+address = 0x81cb
+summary = "Move name and picture rows in opposite directions."
+inputs = "title_slide_counter = even value from 0 to 160"
+outputs = "Counter falls by two until zero"
+alters = "A, X, Y, flags"
+reads = "Six source windows in the title buffer"
+writes = "title_slide_counter and six screen rows"
+requires = "Binary arithmetic (D clear)"
+
+[[tables]]
+name = "msg_planetsman"
+start = 0x3ba6
+length = 15
+[[routines]]
+address = 0x8393
+summary = "Transfer a multicolour row into the title character set."
+inputs = "X = source row, Y = destination row (0 to 31)"
+outputs = "X and Y advanced by 64"
+alters = "A, X, Y, flags, $41"
+reads = "title_logo in column order"
+writes = "40 character bytes at $E808 + 32 * column + destination row"
+requires = "Binary arithmetic (D clear)"
+
+[[tables]]
+name = "msg_ace"
+start = 0x3bb5
+length = 8
+[[routines]]
+address = 0x91b0
+summary = "Multiplex the initials display inside one raster handler."
+inputs = "Enter early enough to catch the first band"
+outputs = "Nine sprite bands configured"
+alters = "A, X, Y, flags, title_colour_phase, hall_colour_phase"
+reads = "initials_band tables, VIC_RASTER and palette bytes"
+writes = "VIC sprite registers and screen sprite pointers"
+requires = "VIC I/O visible, correct raster timing"
+
+[[tables]]
+name = "msg_planet_marshal"
+start = 0x3bbd
+length = 19
+[[routines]]
+address = 0x92a1
+summary = "Mirror 21 pattern rows into each pair of initials sprites."
+inputs = "Two phase counters at $B971 and $B972"
+outputs = "Both phases advanced"
+alters = "A, X, Y, flags, initials_pair_ptr, initials_pair_index and sprite scratch"
+reads = "initials_pattern_rows, frame_tick and SID_OSC3 at colour changes"
+writes = "Four sprite records at $E000-$E0FF, phases and palette bytes"
+requires = "Binary arithmetic (D clear)"
+
+[[tables]]
+name = "msg_planet_lord"
+start = 0x3bd0
+length = 17
+
+[[tables]]
+name = "msg_star_warrior"
+start = 0x3be1
+length = 17
+
+[[tables]]
+name = "msg_solar_prodigy"
+start = 0x3bf2
+length = 19
+
+[[tables]]
+name = "msg_mission_complete"
+start = 0x3c05
+length = 42
+
+[[tables]]
+name = "heading_dropzone"
+start = 0x84a7
+length = 13
+
+[[tables]]
+name = "heading_hall_of_fame"
+start = 0x84b4
+length = 13
+
+[[tables]]
+name = "heading_adversaries"
+start = 0x84c1
+length = 21
+
+[[comments]]
+address = 0x39a1
+text = "21 little-endian message addresses, indexed by A times two. Entry zero is empty."
+
+[[comments]]
+address = 0x3c2f
+text = "Draw message A at $44C8. Values below $28 advance X. $9B ends, $9C advances one row, $9D clears a row. $40 is space. Add $20 to ordinary glyphs."
+
+[[comments]]
+address = 0x3aea
+text = "Message 8. Hall of Fame qualification prompt, called from $8FD9. Its final line begins at $3B2B."
+
+[[comments]]
+address = 0x3c88
+text = "$9E and $9F expand the two nibbles of $B8D7. $A1 uses the low nibble or 5 when $B828 is at least 5."
+
+[[comments]]
+address = 0x84b4
+text = "Standalone Hall of Fame heading, zero terminated. The loop at $8505 calls $8588 for each glyph."
+
+[[comments]]
+address = 0x8fd9
+text = "A = 8 selects the qualification message. Separate from the heading at $84B4."
+
+[[comments]]
+address = 0x3ace
+text = "Message 7. The corrected build credits ARCHER MACLEAN at $3AD7. Original disk bytes remain the reference for analysis."
+
+[[comments]]
+address = 0x80f0
+text = "Draw author credit, message 7. The 25-character line is padded to preserve all following message addresses."
+
+[[constants]]
+name = "STATE_START"
+value = 0
+sites = [0x086c, 0x0877, 0x08ba, 0x0c54, 0x93ed]
+
+[[constants]]
+name = "STATE_PLAY"
+value = 1
+sites = [0x0881, 0x0925, 0x0aed, 0x0c05, 0x37f1, 0x383e, 0x4095]
+
+[[constants]]
+name = "STATE_WAVE_COMPLETE"
+value = 2
+sites = [0x088b, 0x09d0, 0x0cb1, 0x0d61, 0x17a6, 0x180d, 0x979e]
+
+[[constants]]
+name = "STATE_LIFE_LOST"
+value = 3
+sites = [0x0895, 0x0cb8, 0x09b2]
+
+[[constants]]
+name = "STATE_GAME_OVER"
+value = 4
+sites = [0x089f, 0x0cbf, 0x0bec]
+
+[[constants]]
+name = "STATE_HALL_ENTRY"
+value = 5
+sites = [0x08a9, 0x0c7b, 0x0cc6, 0x0c2f, 0x9055]
+
+[[constants]]
+name = "STATE_COUNT"
+value = 6
+sites = [0x08b6]
+
+[[comments]]
+address = 0x08bf
+text = "Stay here while paused. The interrupt path can release the pause flag."
+
+[[comments]]
+address = 0x08c7
+text = "Run the title sequence, initialise the session and enter play."
+
+[[comments]]
+address = 0x09ad
+text = "Life loss takes priority over wave completion. Otherwise test five counters before leaving play."
+
+[[comments]]
+address = 0x09d6
+text = "Display wave message 1, then the bonus result. Return to play after preparing the next wave."
+
+[[comments]]
+address = 0x0be7
+text = "A spare life is consumed only if one remains. Zero sends this pass directly to game over."
+
+[[comments]]
+address = 0x0c0b
+text = "Copy the four score bytes into candidate index 8. Compare index 7 against 8. Only a strictly greater candidate enters the Hall of Fame."
+
+[[comments]]
+address = 0x8f6e
+text = "Compare score X to score Y, most significant byte first. Carry set means X is greater than or equal to Y."
+
+[[comments]]
+address = 0x8fb4
+text = "Show qualification message 8. The caller jumps to reset_game_state when this routine returns."
+
+[[constants]]
+name = "LINE_PRIME"
+value = 20
+sites = [0x12e8]
+
+[[constants]]
+name = "LINE_PLAYFIELD"
+value = 25
+sites = [0x0c85]
+
+[[constants]]
+name = "LINE_REUSE_PAIR"
+value = 90
+sites = [0x13bf]
+
+[[constants]]
+name = "LINE_LOWER_PAIR"
+value = 130
+sites = [0x1411]
+
+[[constants]]
+name = "LINE_SPRITE_6"
+value = 138
+sites = [0x145d]
+
+[[constants]]
+name = "LINE_COLLISIONS"
+value = 178
+sites = [0x1473]
+
+[[constants]]
+name = "LINE_LOWER_SPRITE"
+value = 186
+sites = [0x14aa]
+
+[[constants]]
+name = "LINE_CHARSET_6"
+value = 194
+sites = [0x1511]
+
+[[constants]]
+name = "LINE_CHARSET_7"
+value = 202
+sites = [0x154b]
+
+[[constants]]
+name = "LINE_BOTTOM_BANK"
+value = 210
+sites = [0x1563]
+
+[[constants]]
+name = "LINE_BOTTOM_SCROLL"
+value = 220
+sites = [0x15dc]
+
+[[constants]]
+name = "LINE_BOTTOM_SPRITES"
+value = 223
+sites = [0x161e]
+
+[[constants]]
+name = "LINE_BOTTOM_COLOURS"
+value = 240
+sites = [0x164c]
+
+[[constants]]
+name = "LINE_FRAME_UPDATE"
+value = 248
+sites = [0x1667]
+
+[[comments]]
+address = 0x0c61
+text = "Line 248 via alternate_dispatch. Save scratch for states 1 through 4. Install line 25 and acknowledge the VIC before CLI."
+
+[[comments]]
+address = 0x0c9a
+text = "Allow nested raster IRQs. In three PAL frames the next playfield interrupt ran before this handler reached RTI."
+
+[[comments]]
+address = 0x0ccd
+text = "Input is already sampled. Update scroll, shots and player display, then other per-frame work before advancing play_clock."
+
+[[comments]]
+address = 0x092b
+text = "Main loop compares object_update_clock with play_clock. Android and Planter updates run here, outside the IRQ."
+
+[[comments]]
+address = 0x0cfa
+text = "Advance the gameplay clock. If it wraps, move to 1 and clear five counters."
+
+[[comments]]
+address = 0x0db6
+text = "Save $41 through $54, plus $B894 and $B8EC. The frame tick at $40 remains shared."
+
+[[comments]]
+address = 0x12d6
+text = "RAM IRQ vector points here. Read the mutable handler at $A918. See notes/raster-schedule.md for PAL traces."
+
+[[comments]]
+address = 0x12dc
+text = "One-time compare at line 20. The recurring playfield interrupt uses line 25."
+
+[[comments]]
+address = 0x1306
+text = "Select bank $4000 and screen $4400. Upload all eight sprite positions and colours."
+
+[[comments]]
+address = 0x1478
+text = "Capture sprite/background and sprite/sprite collision results before reusing the lower display."
+
+[[comments]]
+address = 0x1568
+text = "Switch to bank $8000, screen $B800 and character data $B000. Reconfigure sprites for the lower display."
+
+[[comments]]
+address = 0x1623
+text = "Programmed compare 223. VICE reached the dispatch JMP on line 224 in all three measured frames."
+
+[[comments]]
+address = 0x1651
+text = "The next IRQ takes two indirect jumps, via $A918 to $12D9 and then via $A91B to $0C61."
+
+[[comments]]
+address = 0x868b
+text = "Observed title loop at lines 16, 90, 134 and 240. Other title phases can select different handlers."
+
+[[tables]]
+name = "ui_font"
+start = 0x4280
+length = 384
+incbin = true
+
+[[tables]]
+name = "playfield_tiles"
+start = 0x4800
+length = 2048
+incbin = true
+
+[[tables]]
+name = "terrain_bands"
+start = 0x6000
+length = 8192
+incbin = true
+
+[[tables]]
+name = "score_digits"
+start = 0xb000
+length = 80
+incbin = true
+
+[[tables]]
+name = "scanner_tiles"
+start = 0xb590
+length = 624
+incbin = true
+
+[[tables]]
+name = "scanner_column_codes"
+start = 0x36b6
+length = 54
+
+[[tables]]
+name = "score_increments_bcd"
+start = 0x3968
+length = 24
+
+[[comments]]
+address = 0x119d
+text = "CPU cycles including RTS = 1605 + 134 per copied column + 83 per cleared column. Excludes IRQ and VIC delays."
+
+[[comments]]
+address = 0x12a9
+text = "Store the same 40 consecutive indices in rows 16 through 19. Four raster bands select different character data. Skip unchanged coarse scroll."
+
+[[comments]]
+address = 0x4280
+text = "UI font. The 48 glyphs cover codes $50 through $7F in the $4000 bank. The heading builder reads each glyph starting at its second byte."
+
+[[comments]]
+address = 0x4800
+text = "Playfield character set. Some glyphs are rewritten during gameplay. See notes/display-banks.md."
+
+[[comments]]
+address = 0x6000
+text = "Four terrain bands. Each contains 208 world columns, a 40-column wrap copy and eight extra characters. Edit gfx/terrain.png. Runtime writes affect columns $55 to $59 and $66 to $6D."
+
+[[comments]]
+address = 0xb000
+text = "Score digits 0 through 9. Screen code $0A is the separate blank glyph."
+
+[[comments]]
+address = 0xb590
+text = "Scanner characters $B2 through $FF form 26 columns of 24 rows each. Top 17 rows are cleared by $3629."
+
+[[comments]]
+address = 0x3652
+text = "Convert coarse world X to a scanner column and reversed three-bit fine scroll. Draw 28 columns from a 26-column ring."
+
+
+[[comments]]
+address = 0x392f
+text = "Write seven BCD digits. Discard the highest nibble of score_byte_0 for display. Replace leading zeroes with $0A, keeping the final digit."
+
+[[comments]]
+address = 0x391a
+text = "Carry out of the low four digits invokes the bonus check before propagating carry to the upper score bytes."
+
+[[constants]]
+name = "WORLD_COLUMNS"
+value = 208
+sites = [0x117c, 0x1182, 0x16e7, 0x16eb, 0x2b21, 0x2b25, 0x2b43, 0x2fe7, 0x2feb, 0xa3a1, 0xa3f0, 0xa3f5, 0xa453, 0xa4cf, 0xa590, 0xa61b]
+
+[[constants]]
+name = "SCREEN_LAST_COLUMN"
+value = 39
+sites = [0x1177, 0x11a1, 0x11a4, 0x12b5, 0x12b7]
+
+[[constants]]
+name = "SCANNER_COLUMNS"
+value = 26
+sites = [0x363d, 0x3675]
+
+[[constants]]
+name = "SCORE_BLANK"
+value = 10
+sites = [0x3959]
+
+[[tables]]
+name = "tile_hit_rules"
+start = 0xa6c0
+length = 256
+
+[[tables]]
+name = "planter_flight_tiles"
+start = 0xa7f4
+length = 64
+
+[[tables]]
+name = "planter_linked_tiles"
+start = 0xa834
+length = 16
+
+[[tables]]
+name = "nemesite_tiles"
+start = 0xa844
+length = 64
+
+[[tables]]
+name = "anti_matter_tiles"
+start = 0xa884
+length = 64
+
+[[tables]]
+name = "android_ground_tiles"
+start = 0xa8c4
+length = 16
+
+[[tables]]
+name = "android_linked_tiles"
+start = 0xa8d4
+length = 16
+
+[[tables]]
+name = "android_freefall_tiles"
+start = 0xa8e4
+length = 16
+
+[[constants]]
+name = "OBJ_PLANTER"
+value = 6
+sites = [0x1b4b]
+
+[[constants]]
+name = "OBJ_ANDROID"
+value = 5
+sites = [0x1b55, 0x26f7]
+
+[[constants]]
+name = "AWARD_EXTRA_100"
+value = 9
+sites = [0x1bea]
+
+[[constants]]
+name = "AWARD_EXTRA_500"
+value = 7
+sites = [0x2933]
+
+[[comments]]
+address = 0x1a47
+text = "A indexes tile_hit_rules. The rule low nibble selects the type. Bits 6 and 5 move the hit left and up. Carry set means an object accepted the hit."
+
+[[comments]]
+address = 0x1b92
+text = "Skip only the base award when nonzero. State bonuses have already run."
+
+[[comments]]
+address = 0x1bbe
+text = "The Android points back to this Planter. Switch it to state 2 and sever both links. Hitting it before landing now pays an extra 500."
+
+[[comments]]
+address = 0x1bea
+text = "Nemesite state 3 earns 100 on top of the usual 150."
+
+[[comments]]
+address = 0x1c09
+text = "Android hit first. Release its Planter into state 0 and set a new vertical goal."
+
+[[comments]]
+address = 0x1c37
+text = "Detached Android in state 2 earns 500 on top of the usual 50."
+
+[[comments]]
+address = 0x2a78
+text = "Read four character IDs clockwise from top left via pose_ptr. Zero preserves the existing playfield cell."
+
+[[comments]]
+address = 0x2be2
+text = "Top two fractional bits on each axis select one of 16 poses. Byte offset = 16 * y_phase + 4 * x_phase."
+
+[[comments]]
+address = 0x2371
+text = "Linked Planter uses only vertical shifts. Divide the aligned pose offset by four."
+
+[[comments]]
+address = 0x2601
+text = "Landing clears the low two state bits and closes the freefall bonus window."
+
+[[comments]]
+address = 0x265e
+text = "Linked and detached descent use separate four-pose vertical strips."
+
+[[tables]]
+name = "legend_animation"
+start = 0x887d
+length = 72
+
+[[tables]]
+name = "legend_phase_end"
+start = 0x88c5
+length = 4
+
+[[tables]]
+name = "legend_columns"
+start = 0x88c9
+length = 18
+
+[[tables]]
+name = "legend_hundreds"
+start = 0x88db
+length = 9
+
+[[tables]]
+name = "legend_tens"
+start = 0x88e4
+length = 9
+
+[[tables]]
+name = "legend_units"
+start = 0x88ed
+length = 9
+
+[[tables]]
+name = "spore_tiles"
+start = 0xa7c0
+length = 52
+
+[[tables]]
+name = "human_walk_tiles"
+start = 0xa8f4
+length = 16
+
+[[tables]]
+name = "trailer_next_state"
+start = 0x9410
+length = 72
+
+[[tables]]
+name = "trailer_top_choice"
+start = 0x9458
+length = 11
+
+[[tables]]
+name = "trailer_bottom_choice"
+start = 0x9463
+length = 11
+
+[[tables]]
+name = "trailer_draw_mode"
+start = 0x946e
+length = 18
+
+[[tables]]
+name = "trailer_head_tile"
+start = 0x9480
+length = 18
+
+[[tables]]
+name = "trailer_x_speed"
+start = 0x94c6
+length = 18
+
+[[tables]]
+name = "trailer_y_speed"
+start = 0x94d8
+length = 18
+
+[[tables]]
+name = "trailer_x_direction"
+start = 0x94ea
+length = 18
+
+[[tables]]
+name = "trailer_y_direction"
+start = 0x94fc
+length = 18
+
+[[comments]]
+address = 0x88f6
+text = "Every fourth tick animate nine pairs of characters. Draw to the scrolling buffer until the legend settles in screen RAM."
+
+[[comments]]
+address = 0x8945
+text = "Draw awards from the bottom right. Man and Android both display a question mark."
+
+[[comments]]
+address = 0x2012
+text = "Integrate both axes of active Spores, then erase or redraw the shifted character pair."
+
+[[comments]]
+address = 0x2101
+text = "Type 6 covers Planter, Nemesite and Anti Matter in the same index range. Global mode overrides the low state bits."
+
+[[comments]]
+address = 0x230a
+text = "At row 14 or below, switch the deploying Planter to state 3. Its next update follows the Nemesite path."
+
+[[comments]]
+address = 0x23a5
+text = "Aim for the player column and use the height lookup for the vertical goal."
+
+[[comments]]
+address = 0x26dd
+text = "Search the column again. X can identify a different human from object_link,Y."
+
+[[comments]]
+address = 0x2857
+text = "Start Anti Matter once both human counters and the alternate player flag are zero. Do this only once."
+
+[[comments]]
+address = 0x2dbd
+text = "A SID sample of $FC through $FF starts the 40-count storm sequence."
+
+[[comments]]
+address = 0x3057
+text = "Track the player column. Move vertically only when the NMEYE is visible and its countdown is below nine."
+
+[[comments]]
+address = 0x957a
+text = "Use the low two bits for a turn unless the SID sample wins or the stored value is $FF. Top and bottom override the result."
+
+[[comments]]
+address = 0x95b4
+text = "Four choices per state. Load the new state and use it to select direction and speed on both axes."
+
+[[comments]]
+address = 0x976e
+text = "Compare horizontal separation with half the 208-column world. The vertical comparison supplies bit zero."
+
+[[tables]]
+name = "trailer_initial_states"
+start = 0x9631
+length = 4
+
+[[comments]]
+address = 0x963d
+text = "Each Spore owns four consecutive Trailer indices. Its offset from spore_first_index selects the group."
+
+[[comments]]
+address = 0x9676
+text = "Read backwards to release states 10, 0, 1, 9 at the same origin."
+
+[[tables]]
+name = "storm_sprites"
+start = 0x5500
+length = 384
+incbin = true
+
+[[tables]]
+name = "nmeye_sprite"
+start = 0x5b40
+length = 64
+incbin = true
+
+[[tables]]
+name = "nmeye_gaze"
+start = 0x30de
+length = 16
+incbin = true
+
+[[tables]]
+name = "nmeye_blink_rows"
+start = 0x30d5
+length = 9
+
+[[tables]]
+name = "storm_spawn_rows"
+start = 0xa3c5
+length = 4
+
+[[tables]]
+name = "storm_capacity_by_wave"
+start = 0xa170
+length = 15
+
+[[comments]]
+address = 0x1379
+text = "Sprite 7 keeps the NMEYE pointer. Reuse sprites 5 and 6 across three vertical bands for a single Blunder Storm."
+
+
+
+
+[[comments]]
+address = 0x30de
+text = "Four gaze patterns indexed by quadrant. Each holds four consecutive bytes for the middle four rows of the NMEYE."
+
+[[comments]]
+address = 0x3131
+text = "Choose gaze by quadrant. Overwrite the first byte of sprite rows 15 through 20, including both fixed caps."
+
+[[comments]]
+address = 0x315c
+text = "Countdown 1 through 8 fills a variable number of inner rows with $FF. Higher values delay the next blink."
+
+[[comments]]
+address = 0x3174
+text = "When idle, an OSC3 sample at least $FD starts an eight-count blink."
+
+[[comments]]
+address = 0x5500
+text = "Six hires records. $54 is the cloud and $55 through $59 extend the bolt down the playfield."
+
+[[comments]]
+address = 0x5b40
+text = "Pointer $6D. Sprite 7 doubles the width in hardware. For persistent eye changes edit nmeye_gaze.png."
+
+[[tables]]
+name = "object_type_first_index"
+start = 0xb843
+length = 12
+
+[[comments]]
+address = 0xb843
+text = "First object index for each type ID on this wave. Iterate up to but excluding object_type_end_index."
+
+[[tables]]
+name = "object_type_capacity"
+start = 0xb84f
+length = 12
+
+[[comments]]
+address = 0xb84f
+text = "Reserved index count per type ID on this wave, including inactive entries."
+
+[[tables]]
+name = "object_type_end_index"
+start = 0xb85b
+length = 12
+
+[[comments]]
+address = 0xb85b
+text = "Exclusive end index for each type ID. An end index equal to the first index means an empty range."
+
+[[constants]]
+name = "OBJ_SPORE"
+value = 1
+sites = [0x1b3c]
+
+[[constants]]
+name = "OBJ_TRAILER"
+value = 2
+sites = [0x1a5c]
+
+[[constants]]
+name = "OBJ_NMEYE"
+value = 9
+sites = [0x1960, 0x1b64, 0x1c3e, 0x1d00]
+
+[[constants]]
+name = "OBJ_HUMAN"
+value = 10
+sites = [0x1b78, 0x1d84, 0x26e8]
+
+[[constants]]
+name = "OBJ_BLUNDER_STORM"
+value = 11
+sites = [0x19cf, 0x1b6e, 0x1c4d, 0x1d10]
+
+[[tables]]
+name = "shot_sprite_bits"
+start = 0x1902
+length = 4
+
+[[tables]]
+name = "player_contact_dx"
+start = 0x1cd5
+length = 6
+
+[[tables]]
+name = "player_contact_dy"
+start = 0x1cdb
+length = 6
+
+[[constants]]
+name = "SPR_PLAYER_BIT"
+value = 16
+sites = [0x1cf1, 0x1d32]
+
+[[constants]]
+name = "SPR_SHOT_BITS"
+value = 15
+sites = [0x193c]
+
+[[constants]]
+name = "SPR_ENEMY_BITS"
+value = 224
+sites = [0x1946, 0x1cf8]
+
+[[constants]]
+name = "SPR_NMEYE_BIT"
+value = 128
+sites = [0x194d, 0x1cfc, 0x3114]
+
+[[constants]]
+name = "SPR_STORM_BITS"
+value = 96
+sites = [0x19a8, 0x2e45, 0x2e71, 0x2e83]
+
+[[constants]]
+name = "STORM_SHOT_Y_END"
+value = 95
+sites = [0x19a1]
+
+[[constants]]
+name = "HIGH_CLOUD_SHOT_Y_END"
+value = 55
+sites = [0x19c6]
+
+[[comments]]
+address = 0x1906
+text = "Process shot hits on background characters, then sprite targets, then player contacts. Clear both saved VIC latches on return."
+
+[[comments]]
+address = 0x192a
+text = "A shot can remove the active storm before the player sees the same collision bits."
+
+[[comments]]
+address = 0x1939
+text = "Bits 0 through 3 are shots. Bit 7 gives the NMEYE priority over the storm sprites."
+
+[[comments]]
+address = 0x198e
+text = "Use the highest numbered shot in the latch. Lower shot indices get no second chance."
+
+[[comments]]
+address = 0x199e
+text = "Test the shot sprite Y shadow. All storm rows reject Y at or above 95."
+
+[[comments]]
+address = 0x19a5
+text = "Sprite 6 alone requires row 4. Sprite 5, with or without 6, requires row 7 or row 2. Row 2 also requires Y below 55."
+
+[[comments]]
+address = 0x1ce1
+text = "Cloak or an active Strata Bomb effect bypasses all player contacts, including rescues. Shot hits have already run."
+
+[[comments]]
+address = 0x1d08
+text = "Pass the object through the hit and scoring routine before requesting life loss. Keep the existing skip_base_award flag."
+
+[[comments]]
+address = 0x1d10
+text = "Sprite 5 or 6 can mean cloud, lightning or tail. Unlike the shot path there is no height test here."
+
+[[comments]]
+address = 0x1d1d
+text = "Find the first storm with both high flag bits set. If none qualify, return without scanning the background."
+
+[[comments]]
+address = 0x1d54
+text = "Scan three columns across two rows. Each nonzero character indexes tile_hit_rules."
+
+[[comments]]
+address = 0x1dc8
+text = "Defer the state change. The main loop checks this flag before wave completion."
+
+[[tables]]
+name = "volcano_columns"
+start = 0x3190
+length = 4
+
+[[tables]]
+name = "volcano_launch_speeds"
+start = 0x3194
+length = 4
+
+[[tables]]
+name = "bonus_popup_tiles"
+start = 0xa904
+length = 8
+
+[[tables]]
+name = "bonus_500_frames"
+start = 0x29e3
+length = 40
+
+[[tables]]
+name = "bonus_frame_offsets"
+start = 0x2a0b
+length = 4
+
+[[tables]]
+name = "bonus_leading_digits"
+start = 0x2a0f
+length = 19
+
+[[tables]]
+name = "bonus_digit_offsets"
+start = 0x2a22
+length = 5
+
+[[constants]]
+name = "OBJ_ENEMY_BULLET"
+value = 4
+sites = [0x1a58, 0x1d80]
+
+[[constants]]
+name = "BULLET_LIFETIME"
+value = 125
+sites = [0x3418]
+
+[[constants]]
+name = "POPUP_LIFETIME"
+value = 25
+sites = [0x297d]
+
+[[constants]]
+name = "BULLET_TILE_BASE"
+value = 134
+sites = [0x3223, 0x3345]
+
+[[comments]]
+address = 0x290f
+text = "Delivery scores hundreds derived from the wave. From index 5 onward use the fixed 500 path shared with the falling Android bonus."
+
+[[comments]]
+address = 0x2938
+text = "Type 7 displays points already awarded. Prefer the first free index. Otherwise replace the lowest object_time value, keeping the first index on ties."
+
+[[comments]]
+address = 0x2974
+text = "Offset 4 selects tiles $C7/$73 for variable hundreds. Offset 0 selects $72/$73 for 500."
+
+[[comments]]
+address = 0x298a
+text = "Update popups on odd ticks. Refresh the shared digit shapes every fourth tick."
+
+[[comments]]
+address = 0x29bf
+text = "Erase on expiry or when the popup leaves the visible columns."
+
+[[comments]]
+address = 0x3190
+text = "Type 3. Four launch choices at three volcanic vents. The two entries for column $8F use different speeds."
+
+[[comments]]
+address = 0x31ed
+text = "Launch from row 15 at fractional coordinates $80,$FF. Add the low five bits of OSC3 to the selected speed."
+
+[[comments]]
+address = 0x3223
+text = "In Anti Matter mode the volcano uses the same lethal character range as enemy bullets."
+
+[[comments]]
+address = 0x3251
+text = "Shift the exclusive end index twice. The loop still visits the first index."
+
+[[comments]]
+address = 0x32c1
+text = "Shared single-character renderer for types 3 and 4. Choose one of 16 fractional positions relative to the tile base in $FB00+Y."
+
+[[comments]]
+address = 0x335c
+text = "Type 4. Test firing every 16 ticks. The threshold in object_param,Y must meet or exceed the OSC3 sample."
+
+[[comments]]
+address = 0x3395
+text = "Copy the firing object position including both fractions. Aim from the coarse displacement to the player."
+
+[[comments]]
+address = 0x3418
+text = "Set a 125-update lifetime. An OSC3 sample of $E0 or higher overrides horizontal speed."
+
+[[comments]]
+address = 0x99b8
+text = "During life loss the game temporarily reuses type 4 table entries for the particle burst."
+
+[[comments]]
+address = 0xa309
+text = "Allocation order by type ID. 6 Planter, 1 Spore, 2 Trailer, 3 volcano particle, 4 enemy bullet, 5 Android, 7 bonus popup, 10 human, 11 storm. NMEYE uses fixed index $7D."
+
+[[comments]]
+address = 0x2a22
+text = "Shared byte $13 ends the fourth digit and occupies offset index 0. Indices 1 through 4 select offsets 0, 5, 10 and 15."
+
+[[tables]]
+name = "bomb_type_order"
+start = 0x1c58
+length = 6
+
+[[tables]]
+name = "bomb_sid_thresholds"
+start = 0x1c5f
+length = 6
+
+[[tables]]
+name = "lives_glyphs"
+start = 0x3897
+length = 4
+
+[[tables]]
+name = "bomb_stock_glyphs"
+start = 0x389b
+length = 4
+
+[[tables]]
+name = "effect_phase_steps"
+start = 0x3fb2
+length = 16
+
+[[tables]]
+name = "effect_tick_masks"
+start = 0x3fc2
+length = 16
+
+[[tables]]
+name = "effect_phase_limits"
+start = 0x3fd2
+length = 16
+
+[[constants]]
+name = "KEY_STRATA_BOMB"
+value = 33
+sites = [0x9b56, 0x3804, 0x3845]
+
+[[constants]]
+name = "KEY_PAUSE"
+value = 28
+sites = [0x9b72, 0x3808, 0x0d71]
+
+[[constants]]
+name = "KEY_CLOAK"
+value = 1
+sites = [0x9b8e]
+
+[[constants]]
+name = "CLOAK_CAPACITY"
+value = 24
+sites = [0x0a5e, 0x0a6b, 0x37df, 0x38c2]
+
+[[constants]]
+name = "CLOAK_DRAIN_MASK"
+value = 31
+sites = [0x382b]
+
+[[constants]]
+name = "BOMB_PASS_COUNT"
+value = 6
+sites = [0x1ccb]
+
+[[comments]]
+address = 0x09a0
+text = "The frame handler has already spent one bomb. Resolve the queued request in the main loop."
+
+[[comments]]
+address = 0x0a5b
+text = "Wave completion restores up to 12 charge units, capped at 24."
+
+[[comments]]
+address = 0x1c58
+text = "Trailer, Spore, Planter family, Trailer again, NMEYE, Blunder Storm. The second Trailer pass catches newly released indices."
+
+[[comments]]
+address = 0x1c5f
+text = "Zero skips the random test. On pass four accept each Trailer only if OSC3 is at most $C0."
+
+[[comments]]
+address = 0x1c72
+text = "Start effect 0 at phase zero. The player remains protected until the effect resets to $F0."
+
+[[comments]]
+address = 0x1ca0
+text = "Require flags $C0 through $C3. Preserve state-specific scoring through the normal hit routine."
+
+[[comments]]
+address = 0x1cb2
+text = "Hits eight and higher still score. Clear the entries immediately to skip the transition."
+
+[[comments]]
+address = 0x37fd
+text = "Consume an ordinary key to toggle the cloak. Leave bomb and pause events to their own handlers."
+
+[[comments]]
+address = 0x3829
+text = "Drain when the global tick is divisible by 32. Switching on does not reset the tick."
+
+[[comments]]
+address = 0x384b
+text = "Consume the event even if the request is already pending or stock has run out."
+
+[[comments]]
+address = 0x3864
+text = "Six characters, four charge units each. The last partial cell uses glyph $0C, $0D or $0E."
+
+[[comments]]
+address = 0x38af
+text = "Clamp the displayed bomb count to three without changing the actual stock."
+
+[[comments]]
+address = 0x38cc
+text = "Switch off immediately at zero. Crossing from six units to five starts effect 2."
+
+[[comments]]
+address = 0x41d6
+text = "Effect 0 advances every update. Phases 0 through 27 block player contact before the reset."
+
+[[comments]]
+address = 0x9b44
+text = "Scan keys on odd ticks. Suppress held keys by comparing the decoded event with previous_key."
+
+[[tables]]
+name = "spores_by_wave"
+start = 0xa134
+length = 15
+
+[[tables]]
+name = "planters_by_wave"
+start = 0xa143
+length = 15
+
+[[tables]]
+name = "enemy_bullets_by_wave"
+start = 0xa152
+length = 15
+
+[[tables]]
+name = "androids_by_wave"
+start = 0xa161
+length = 15
+
+[[tables]]
+name = "deployment_limit_by_wave"
+start = 0xa17f
+length = 15
+
+[[tables]]
+name = "nmeye_delay_by_wave"
+start = 0xa18e
+length = 15
+
+[[tables]]
+name = "planter_speed_by_wave"
+start = 0xa5d5
+length = 15
+
+[[tables]]
+name = "planter_fire_by_wave"
+start = 0xa5e4
+length = 15
+
+[[tables]]
+name = "deployment_speed_by_wave"
+start = 0x2215
+length = 15
+
+[[tables]]
+name = "planter_group_delays"
+start = 0xa5ce
+length = 7
+
+[[constants]]
+name = "OBJECT_STATE_MASK"
+value = 3
+sites = [0x2127, 0x2140, 0x253b, 0x2593]
+
+[[constants]]
+name = "OBJECT_ACTIVE"
+value = 64
+sites = [0x2105, 0x2533, 0x261f, 0x2685, 0x28bd, 0x28d8, 0x2d24, 0x3097]
+
+[[constants]]
+name = "OBJECT_DRAWN"
+value = 128
+sites = [0x2115, 0x2134, 0x21e8, 0x2d30, 0x2d60, 0x3021, 0x3067]
+
+[[constants]]
+name = "OBJECT_TRANSITIONS"
+value = 48
+sites = [0x20e0, 0x2521, 0x2d17, 0x2fc9]
+
+[[constants]]
+name = "PLANTER_DEPLOYING"
+value = 1
+sites = [0x2129, 0x22cc]
+
+[[constants]]
+name = "PLANTER_PURSUIT"
+value = 3
+sites = [0x230f]
+
+[[constants]]
+name = "ANDROID_FREEFALL"
+value = 2
+sites = [0x2595, 0x1bbc]
+
+[[comments]]
+address = 0x0a84
+text = "Increment the binary and packed decimal wave numbers. Announce Trailer Invasion when the new units digit is 4 or 9."
+
+[[comments]]
+address = 0x0abb
+text = "After wave 99 reset both counters to 95. The last five waves repeat."
+
+[[comments]]
+address = 0xa1a0
+text = "Waves 1 to 15 use table indices 0 to 14. From wave 16 the decimal units digit selects index 9 to 14."
+
+[[comments]]
+address = 0xa1cc
+text = "Reset to eight humans on wave 1 and every fifth wave. Otherwise carry forward the number rescued."
+
+[[comments]]
+address = 0xa237
+text = "Index the wave tables with Y. Index 12 and above removes the SID test for Planter deployment."
+
+[[comments]]
+address = 0xa243
+text = "Reserve four Trailer indices for each Spore. These are potential releases, not four active enemies."
+
+[[comments]]
+address = 0xa2bd
+text = "After a life loss rebuild the type tables from surviving counts. Include active Trailers in the outstanding total."
+
+[[comments]]
+address = 0xa605
+text = "The wave table supplies a base horizontal speed. Add the low four bits of a SID sample per Planter."
+
+[[comments]]
+address = 0xa64c
+text = "The firing threshold in the object_param table uses the wave base plus the low four bits of OSC3."
+
+[[comments]]
+address = 0xa69d
+text = "Each group of eight Planter indices shares an initial value in the object_time table."
+
+[[comments]]
+address = 0x20e0
+text = "Y is the object index. Check transition bits in the object_flags table before selecting behaviour."
+
+[[comments]]
+address = 0x2126
+text = "State 1 lowers an Android even when off screen. Other off-screen indices alternate by clock parity."
+
+[[comments]]
+address = 0x213f
+text = "In the object_flags table state 0 selects flight. States 2 and 3 share the pursuit routine."
+
+[[comments]]
+address = 0x2311
+text = "Store the new state in object_flags,Y. The index and type ID stay the same."
+
+[[comments]]
+address = 0x23bc
+text = "Store the player column in the object_x_goal table at the pursuing object index."
+
+[[comments]]
+address = 0x1dda
+text = "Read the object_time table with Y as the object index. The transition flags determine whether time counts up or down."
+
+[[comments]]
+address = 0x22b9
+text = "Use the wave table index to read the descent speed. Copy it to both entries in the object_y_speed table."
+
+[[comments]]
+address = 0x115c
+text = "Use the fixed player index $7F for horizontal motion."
+
+[[comments]]
+address = 0x16ff
+text = "Use the same player index $7F for vertical motion. Sprite 4 displays the player."
+
+[[comments]]
+address = 0xa0e5
+text = "Wave setup and restart clear indices $7D down to zero, leaving player index $7F alone."
+
+[[comments]]
+address = 0x0bf4
+text = "Spend a spare life and clear object_y_speed at player index $7F before restarting."
+
+[[comments]]
+address = 0x2097
+text = "Call the Android loop first. The Planter loop follows here. Each loop reads its own range from the type tables."
+
+[[comments]]
+address = 0x2290
+text = "Y is the Planter index and X the Android index. Each object_link entry holds the other index."
+
+[[comments]]
+address = 0x22f5
+text = "Read the Android index from the Planter link to compare their heights."
+
+[[comments]]
+address = 0x2619
+text = "On ordinary landing replace the Android link with the active human index or $7C for no target."
+
+[[comments]]
+address = 0x9a6f
+text = "Record a change on either fire edge before checking the four sprite bits. A full mask drops the request."
+
+[[comments]]
+address = 0x9a82
+text = "X holds the occupied sprite mask. The table selects a free shot index in Y."
+
+[[comments]]
+address = 0x3375
+text = "Skip firing when the count equals capacity. There is no carry result for the caller."
+
+[[comments]]
+address = 0x3382
+text = "Check bit 6 in object_flags,X even if the count suggested space. Stop at the exclusive end and restore X."
+
+[[comments]]
+address = 0x31b0
+text = "Normal launch gate accepts volcano_active_count up to and including capacity divided by four. Anti Matter requires count below capacity."
+
+[[comments]]
+address = 0x31bd
+text = "Scan the full reserved range for the first clear active bit. If none is free continue to the movement loop."
+
+[[comments]]
+address = 0x138b
+text = "Y is the hardware sprite index from 7 down to 0. X is twice Y for the VIC position registers."
+
+[[comments]]
+address = 0x1394
+text = "Double sprite_x_half and rotate each carry into the high X bits for $D010. Copy colour and Y directly."
+
+[[comments]]
+address = 0x2d47
+text = "Each visible storm replaces the candidate. The last visible index wins."
+
+[[comments]]
+address = 0x2dcc
+text = "Subtract the scroll position and convert columns to half pixels. Sprites 5 and 6 share X."
+
+
+[[comments]]
+address = 0x10be
+text = "Save the current camera column, fraction and fine scroll for display before integrating movement."
+
+[[comments]]
+address = 0x1161
+text = "Invert the high three bits of camera_fraction to get the next VIC horizontal scroll value."
+
+[[comments]]
+address = 0x1170
+text = "Keep the last visible column unwrapped. A window crossing column 207 needs an offset of 208 for low world columns."
+
+[[comments]]
+address = 0x127e
+text = "Draws stamp both columns with min(play_clock + 2, 255). At tick 1 repair 44 stamp bytes around the window."
+
+[[comments]]
+address = 0x1310
+text = "Scroll the character playfield in two-dot steps. Mask out the low bit of the saved scroll value."
+
+[[comments]]
+address = 0x147c
+text = "Restore the low scroll bit for single-dot terrain steps and select the first terrain character bank."
+
+[[comments]]
+address = 0x16e1
+text = "Add the player offset to the left edge of the view. Wrap past the last world column back to column zero."
+
+[[comments]]
+address = 0x2b48
+text = "Add world_wrap_offset for columns below 40 before checking the inclusive viewport bounds."
+
+[[comments]]
+address = 0x11a6
+text = "Compare world_column_stamp,X with play_clock. Skip a stale column if screen_column_active,Y is already zero."
+
+[[comments]]
+address = 0x11b6
+text = "Clear the screen flag and all 15 upper cells once. The next stale pass skips this column."
+
+[[comments]]
+address = 0x11eb
+text = "Mark the screen column active. Copy rows 0 to 14 from world column X to screen column Y."
+
+[[comments]]
+address = 0x125f
+text = "Always copy row 15 in four groups of ten. No stamp check here."
+
+[[comments]]
+address = 0x0939
+text = "Only even object ticks run the Spore pass. That pass also calls the Trailer loop."
+
+[[comments]]
+address = 0x0943
+text = "Advance one tick after the object pass. If the frame IRQ advanced play_clock, the next loop can run again."
+
+[[comments]]
+address = 0x0946
+text = "When enabled, force a clock rollover on pass 33. The frame IRQ resets the clocks at $0CFA."
+
+[[comments]]
+address = 0x095d
+text = "Humans have an independent clock. Advance it by two per visit."
+
+[[comments]]
+address = 0x096e
+text = "Refresh the scanner marks only when play_clock exceeds scanner_update_clock."
+
+[[comments]]
+address = 0x0979
+text = "Schedule the next scan with a delay of 16, 8 or 12. The strict comparison adds one tick before it runs."
+
+[[comments]]
+address = 0x0985
+text = "Load estimate is planter_pass_count plus one quarter of active_trailers. At 18 use the longer delay."
+
+
+[[comments]]
+address = 0x2548
+text = "Carry set queues an Android colour change for the frame IRQ. Save its row, world column and second cell offset."
+
+[[comments]]
+address = 0x9d20
+text = "Restore the previous Android cells to colour 14. Paint the current queue with colour 10 after scrolling."
+
+[[comments]]
+address = 0x34ca
+text = "Refresh scanner marks for seven object types. Scrolling the scanner is a separate frame task."
+
+[[comments]]
+address = 0x1916
+text = "A confirmed character hit only removes the shot if its sprite Y is at least $98."
+
+[[comments]]
+address = 0x19d8
+text = "Y is the shot index. Convert sprite Y and half X into a world cell, including the fractional scroll carry."
+
+[[comments]]
+address = 0x1a24
+text = "Check up to three cells in total. The first nonzero character ends the search even if its hit rule is zero."
+
+[[comments]]
+address = 0x1a7f
+text = "Read the type range and scan in ascending index order. The first eligible drawn origin wins."
+
+[[comments]]
+address = 0x1a91
+text = "Require both active and drawn bits. Compare the last draw column and row page, not the current physics position."
+
+[[comments]]
+address = 0x1aa8
+text = "Abort this hit if the matching index or its link equals the object index saved by the frame IRQ."
+
+[[comments]]
+address = 0x1acb
+text = "A Trailer needs a neighbour with rule bit 7 set. Test left, right, above and below in order."
+
+[[comments]]
+address = 0x1af4
+text = "On success discard the inner return address so carry returns directly to the Trailer caller."
+
+[[comments]]
+address = 0x1d68
+text = "At the bottom of the playfield test page $EE after $EF. Terrain screen codes do not enter the scan."
+
+[[comments]]
+address = 0x2171
+text = "Y is the Planter index. Finish a vertical sweep before trying to deploy. Only rows 0 to 10 in the first half of a cell qualify."
+
+[[comments]]
+address = 0x2191
+text = "X is the world column. A marked column starts a climb below the goal. Elsewhere start a descent at or above the goal."
+
+[[comments]]
+address = 0x21ac
+text = "Off-screen movement runs every other tick. Use four times the acceleration for a step twice as long."
+
+[[comments]]
+address = 0x21b8
+text = "The goal is a braking threshold. On reversal clear speed and acceleration so the Planter flies level again."
+
+[[comments]]
+address = 0x21cd
+text = "On leaving the screen double the speeds and quadruple vertical acceleration once. The draw path reverses this scaling."
+
+[[comments]]
+address = 0x21fa
+text = "Try a shot before drawing the Planter. If its cells changed, erase the previous pose first."
+
+[[comments]]
+address = 0x2224
+text = "Y is the Planter index. Return carry set with a linked Android or clear if deployment failed."
+
+[[comments]]
+address = 0x2234
+text = "The SID gate and the high two bits of object_x_fraction must all be zero. Only the first quarter column qualifies."
+
+[[comments]]
+address = 0x226a
+text = "Take the first active human in this exact world column. A failed search returns to ordinary flight."
+
+[[comments]]
+address = 0x2a60
+text = "Restore normal speed and acceleration for an object returning to view, then draw its character cells."
+
+
+[[comments]]
+address = 0x37b3
+text = "Clear all 256 entries. Only columns 0 to 207 are used for Planter flight."
+
+[[comments]]
+address = 0x37c8
+text = "Store at $F008 + X then decrement X. At the western vent X wraps after zero, so the final six writes land at $F102 to $F107."
+
+[[comments]]
+address = 0x37d7
+text = "Include columns 76 to 105 around the landing area."
+
+[[comments]]
+address = 0xa635
+text = "Start on row 2 to 5. A second SID sample and SEC place the braking threshold 1 to 4 rows lower."
+
+[[constants]]
+name = "PLANTER_VERTICAL_LIMIT"
+value = 112
+sites = [0x2171]
+
+[[constants]]
+name = "DEPLOY_ROW_END"
+value = 11
+sites = [0x2185]
+
+[[constants]]
+name = "PLANTER_Y_ACCEL"
+value = 2
+sites = [0x21ac]
+
+[[constants]]
+name = "PLANTER_SCALED_Y_ACCEL"
+value = 8
+sites = [0x21b3]
+
+[[constants]]
+name = "DEPLOY_X_PHASE_MASK"
+value = 192
+sites = [0x223f]
+
+[[constants]]
+name = "VENT_MARK_COUNT"
+value = 16
+sites = [0x37c2]
+
+[[comments]]
+address = 0x2248
+text = "Base targeting requires 1 to 7 humans inside, no deployment underway and exact alignment with column 89. Use $7C in place of a human index."
+
+[[comments]]
+address = 0x2272
+text = "Save target index X in $41. Search the Android table for a free index while Y still identifies the Planter."
+
+[[constants]]
+name = "BASE_TARGET_COLUMN"
+value = 89
+sites = [0x225e]
+
+[[constants]]
+name = "NO_HUMAN_TARGET"
+value = 124
+sites = [0x2265, 0x2623, 0x267e, 0x26c2, 0x289a, 0x28e5]
+
+[[comments]]
+address = 0x262b
+text = "Copy the saved human index and direction. The Android initially runs the same way as that human."
+
+[[comments]]
+address = 0x2673
+text = "Y holds the Android index. An active link keeps the current heading. Only an absent or inactive target triggers a new search."
+
+[[comments]]
+address = 0x268e
+text = "Store the selected human index. Choose a direction by comparing columns directly, without a world wrap correction."
+
+[[comments]]
+address = 0x26b4
+text = "With no target, keep moving. Only on a search tick does a SID bit choose a new direction."
+
+[[comments]]
+address = 0x26c7
+text = "Compare the upper two bits of the X fraction before and after movement. Test contact only when this phase changes."
+
+[[comments]]
+address = 0x26e2
+text = "X is the first active human in the new column. Remove that human and this Android without points. Count the lost human once."
+
+[[comments]]
+address = 0x27e1
+text = "The human clock advances by two. Bit 1 selects which index parity moves on this visit."
+
+[[comments]]
+address = 0x2870
+text = "Y is the actor index. Return the first active human in the same coarse column in X with carry set. Ignore height and fractions."
+
+[[comments]]
+address = 0x2894
+text = "Y is the Android index. On a search tick return the best active human index in X with carry set. Failure returns $7C and carry clear."
+
+[[comments]]
+address = 0x28aa
+text = "Subtract the human column from the Android column. Complement negative results without adding one. A human one column right scores zero."
+
+[[comments]]
+address = 0x28b4
+text = "Keep the earlier human index on ties. Only an active human can improve the best score."
+
+[[comments]]
+address = 0x28cf
+text = "Scores below 20 admit humans up to 19 columns left or 20 right. The search does not join the ends of the world."
+
+[[comments]]
+address = 0x28e8
+text = "When the human clock is zero, face occupied entries toward the split between columns 85 and 86."
+
+[[comments]]
+address = 0x9fff
+text = "Use the column saved at deployment or retargeting. Clear the indicator when the timer expires or the Android pass count is zero."
+
+[[comments]]
+address = 0xa019
+text = "Select the two HUD characters from the saved column relative to the player. This comparison accounts for the world seam."
+
+[[constants]]
+name = "ANDROID_RUN_SPEED"
+value = 20
+sites = [0x2614]
+
+[[constants]]
+name = "ANDROID_SEARCH_TICK_MASK"
+value = 31
+sites = [0x26b6, 0x2896]
+
+[[constants]]
+name = "ANDROID_SCORE_LIMIT"
+value = 20
+sites = [0x28cf]
+
+[[constants]]
+name = "ANDROID_X_PHASE_MASK"
+value = 192
+sites = [0x26ca, 0x26d6]
+
+[[constants]]
+name = "HUMAN_DIRECTION_SPLIT"
+value = 86
+sites = [0x28fd]
+
+[[constants]]
+name = "HUMAN_WALK_SPEED"
+value = 32
+sites = [0xa46f]
+
+[[constants]]
+name = "ANDROID_ALERT_DURATION"
+value = 200
+sites = [0x26a7]
+
+[[comments]]
+address = 0xb8b6
+text = "Foreground state. 0 start, 1 play, 2 wave complete, 3 life lost, 4 game over, 5 Hall of Fame entry. dispatch_state rereads this after each handler."
+
+[[comments]]
+address = 0xb909
+text = "A nonzero value holds the foreground at wait_while_paused. The frame interrupt can still process input."
+
+[[comments]]
+address = 0xb837
+text = "Play clock advanced by the frame interrupt. Foreground handlers compare their own clocks with this value to catch up."
+
+[[comments]]
+address = 0xb842
+text = "Last object tick serviced by the foreground. Advance by one per due pass. Even ticks also service Spores and Trailers."
+
+[[comments]]
+address = 0xb841
+text = "Human update clock. Advance by two when behind play_clock."
+
+[[comments]]
+address = 0xb8d0
+text = "Type ID used by dispatch_hit_by_type. Y selects the individual object in the property tables."
+
+[[comments]]
+address = 0xb8ec
+text = "Nonzero suppresses the base award. A type handler can still award a state bonus."
+
+[[comments]]
+address = 0x1b39
+text = "Choose the hit response by type ID. The type handler can award a bonus before the base award test."
+
+[[routines]]
+address = 0x1b06
+summary = "Start object removal once and dispatch the hit by type."
+inputs = "Y = object index, hit_object_type = type ID"
+outputs = "Bit 6 clear returns immediately. Otherwise retain the low two state bits and set bit 5."
+alters = "A, X, Y, flags and type-specific workspace on the active path"
+reads = "object_flags, scanner address tables, hit_object_type and skip_base_award"
+writes = "object_flags, object_time, scanner mark and drawn cells on the active path"
+requires = "The scanner address for an active object must be valid."
+
+[[locals]]
+scope = 0x1b06
+address = 0x1b10
+name = "start_removal"
+
+[[locals]]
+scope = 0x1b39
+address = 0x1b4b
+name = "check_planter"
+
+[[locals]]
+scope = 0x1b39
+address = 0x1b55
+name = "check_android"
+
+[[locals]]
+scope = 0x1b39
+address = 0x1b64
+name = "check_nmeye"
+
+[[locals]]
+scope = 0x1b39
+address = 0x1b6e
+name = "check_blunder_storm"
+
+[[locals]]
+scope = 0x1b39
+address = 0x1b78
+name = "check_human"
+
+[[routines]]
+address = 0x16e1
+summary = "Compute the player target for pursuing objects, then update vertical motion and sprite 4."
+inputs = "Saved scroll column, player position, active-low direction bits and animation state"
+outputs = "Player world column and target row before vertical movement, sprite position and frame after movement"
+alters = "A, X, Y, flags and scratch pointers"
+
+[[comments]]
+address = 0x16eb
+text = "CMP leaves carry set on this path, so SBC subtracts exactly one world width."
+
+[[comments]]
+address = 0x16f0
+text = "Aim one char below the player. Clamp to the bottom row instead of wrapping vertically."
+
+[[comments]]
+address = 0x1701
+text = "Invert the active-low up and down bits. With neither pressed the player drifts down."
+
+[[comments]]
+address = 0x1733
+text = "Stop accelerating once the player reaches the bottom row."
+
+[[comments]]
+address = 0xb823
+text = "World column used by pursuers. Derived from the saved left edge of the view, wrapped to the world width."
+
+[[comments]]
+address = 0xb824
+text = "Target row for pursuers, one char below the player before movement and clamped to the last playfield row."
+
+[[comments]]
+address = 0x2fe7
+text = "Wrap the new NMEYE column if the random offset carries it past the end of the world."
+
+[[comments]]
+address = 0xa3ee
+text = "Space successive storms a quarter of a world apart, wrapping at the right edge."
+
+[[comments]]
+address = 0x117e
+text = "LDA changes the zero and sign flags but preserves the carry from the width comparison."
+
+[[constants]]
+name = "PLAYER_COLUMN_OFFSET"
+value = 19
+sites = [0x16e5]
+
+[[constants]]
+name = "PLAYFIELD_ROWS"
+value = 16
+sites = [0x16f6]
+
+[[constants]]
+name = "PLAYFIELD_LAST_ROW"
+value = 15
+sites = [0x16fa, 0x1716, 0x172e, 0x1753, 0x3073, 0x3083]
+
+[[constants]]
+name = "JOY_VERTICAL_MASK"
+value = 3
+sites = [0x1704, 0x1706]
+
+[[constants]]
+name = "JOY_UP_BIT"
+value = 1
+sites = [0x171a]
+
+[[constants]]
+name = "PLAYER_VERTICAL_LIMIT"
+value = 128
+sites = [0x170c]
+
+[[constants]]
+name = "PLAYER_VERTICAL_ADJUST"
+value = 12
+sites = [0x1711]
+
+[[constants]]
+name = "PLAYER_DRIFT_LIMIT"
+value = 64
+sites = [0x1729]
+
+[[constants]]
+name = "STORM_COLUMN_SPACING"
+value = 52
+sites = [0xa3ee]
+
+[[locals]]
+scope = 0x16e1
+address = 0x16fc
+name = "store_player_target_row"
+
+[[locals]]
+scope = 0x16e1
+address = 0x1720
+name = "set_vertical_goal"
+
+[[locals]]
+scope = 0x16e1
+address = 0x1729
+name = "drift_down"
+
+[[locals]]
+scope = 0x16e1
+address = 0x173c
+name = "set_drift_adjustment"
+
+[[locals]]
+scope = 0x115c
+address = 0x1184
+name = "store_wrap_offset"
+
+[[locals]]
+scope = 0x115c
+address = 0x1190
+name = "store_left_margin"
+
+[[locals]]
+scope = 0x2faa
+address = 0x2fb2
+name = "update_active_eye"
+
+[[locals]]
+scope = 0x2faa
+address = 0x2fed
+name = "store_eye_column"
+
+[[locals]]
+scope = 0x2faa
+address = 0x301b
+name = "finish_transition"
+
+[[locals]]
+scope = 0x2faa
+address = 0x301e
+name = "check_eye_speed"
+
+[[locals]]
+scope = 0x2faa
+address = 0x302d
+name = "use_higher_speed_limit"
+
+[[locals]]
+scope = 0xa3c9
+address = 0xa3f7
+name = "save_next_storm_column"
+
+[[locals]]
+scope = 0xa3c9
+address = 0xa413
+name = "done"
+
+[[locals]]
+scope = 0x1742
+address = 0x1750
+name = "check_bottom_row"
+
+[[locals]]
+scope = 0x1767
+address = 0x1788
+name = "store_sprite_y"
+
+[[locals]]
+scope = 0x1767
+address = 0x17b7
+name = "check_left"
+
+[[locals]]
+scope = 0x1767
+address = 0x17c4
+name = "turn_toward_idle"
+
+[[locals]]
+scope = 0x17ca
+address = 0x17d8
+name = "store_sprite_pointer"
+
+[[locals]]
+scope = 0x17ca
+address = 0x17ed
+name = "store_sprite_x_half"
+
+[[locals]]
+scope = 0x17ca
+address = 0x1830
+name = "patch_sprite_edge"
+
+[[locals]]
+scope = 0x17ca
+address = 0x184b
+name = "save_side_mask"
+
+[[constants]]
+name = "PLAYER_SPR_Y_ORIGIN"
+value = 50
+sites = [0x1780, 0x1850]
+
+[[constants]]
+name = "PLAYER_SPR_Y_MAX"
+value = 168
+sites = [0x1782, 0x1786]
+
+[[constants]]
+name = "PLAYER_TURN_DELAY"
+value = 3
+sites = [0x179e]
+
+[[constants]]
+name = "JOY_RIGHT_BIT"
+value = 8
+sites = [0x17ad]
+
+[[constants]]
+name = "JOY_LEFT_BIT"
+value = 4
+sites = [0x17ba]
+
+[[constants]]
+name = "JOY_HORIZONTAL_MASK"
+value = 12
+sites = [0x1814, 0x1816]
+
+[[constants]]
+name = "PLAYER_SPR_BASE"
+value = 64
+sites = [0x17ce]
+
+[[constants]]
+name = "PLAYER_ALT_SPR_OFFSET"
+value = 46
+sites = [0x17d6]
+
+[[constants]]
+name = "PLAYER_EDGE_IDLE"
+value = 8
+sites = [0x1808]
+
+[[comments]]
+address = 0x1742
+text = "Advance player height and check both vertical boundaries."
+
+[[comments]]
+address = 0x1757
+text = "Reverse vertical direction, discard the fractional row and halve the speed on impact."
+
+[[comments]]
+address = 0x1767
+text = "Convert the row and its top three fractional bits to pixels, then add the sprite origin and cap Y."
+
+[[comments]]
+address = 0x17c7
+text = "Save the next turn frame selected by the direction table."
+
+[[comments]]
+address = 0x17f0
+text = "Convert the sprite pointer to a byte address in the VIC bank and select the edge for this facing."
+
+[[comments]]
+address = 0x184c
+text = "One scanner row represents eight player pixels. Multiply the row by the sprite stride for X."
+
+[[comments]]
+address = 0x1872
+text = "Next player frame by current frame while turning left."
+
+[[comments]]
+address = 0x1884
+text = "Next player frame by current frame while turning right."
+
+[[comments]]
+address = 0x1896
+text = "Next player frame by current frame when returning to idle."
+
+[[comments]]
+address = 0xa3f4
+text = "@opt CMP already set carry here. Omitting SEC would save 1 byte and 2 cycles per wrap."
+
+[[comments]]
+address = 0x181a
+text = "@opt Y still holds the frame from the frame_side lookup. If the frame stays stable across IRQs,\nomitting this LDY would save 3 bytes and 4 cycles each time this path runs."
+
+[[aliases]]
+name = "player_spr_edge_ptr"
+address = 0x004a
+length = 2
+ranges = [[0x17fd, 0x1840]]
+
+[[aliases]]
+name = "bonus_cell_ptr"
+address = 0x004a
+length = 2
+ranges = [[0x0a2f, 0x0a42]]
+
+[[grids]]
+region = "edge_patterns"
+width_name = "EDGE_PAIR_BYTES"
+width = 2
+rows = 5
+
+[[grids]]
+region = "player_frames"
+width_name = "SPRITE_ROW_BYTES"
+width = 3
+rows = 21
+counts = [0x1830, 0x1837, 0x183b]
+
+[[grids]]
+region = "scanner_player_spr"
+width_name = "SPRITE_ROW_BYTES"
+width = 3
+rows = 21
+counts = [0x0fe1]
+
+[[comments]]
+address = 0x1842
+text = "Draw the player marker in the scanner sprite. The facing selects the tip pixel above and below the two-pixel centre."
+
+[[comments]]
+address = 0x185d
+text = "Clear the rows just outside the marker, then draw its two tips and centre."
+
+[[comments]]
+address = 0xbc00
+text = "Scanner player marker in lower sprite 0. Pointer $F0 in VIC bank $8000 selects this 64-byte record."
+
+[[comments]]
+address = 0x3621
+text = "Eight sprite pointers for the lower display. The first selects scanner_player_spr."
+
+[[comments]]
+address = 0xb821
+text = "Player display Y in pixels after adding the sprite origin and clamping. Also used to position the scanner marker."
+
+[[aliases]]
+name = "marker_row"
+address = 0x0041
+length = 1
+ranges = [[0x1855, 0x185a]]
+
+[[aliases]]
+name = "edge_phase"
+address = 0x0041
+length = 1
+ranges = [[0x1826, 0x182d]]
+
+[[constants]]
+name = "MARKER_LEFT_PIXEL"
+value = 64
+sites = [0x1842]
+
+[[constants]]
+name = "MARKER_RIGHT_PIXEL"
+value = 32
+sites = [0x1849]
+
+[[constants]]
+name = "MARKER_BOTH_PIXELS"
+value = 96
+sites = [0x186c]
+
+[[constants]]
+name = "EDGE_PHASE_BIT"
+value = 2
+sites = [0x1824]
+
+[[locals]]
+scope = 0x2cf6
+address = 0x2cfe
+name = "start_storm_scan"
+
+[[locals]]
+scope = 0x2d14
+address = 0x2d21
+name = "check_active"
+
+[[locals]]
+scope = 0x2d14
+address = 0x2d47
+name = "select_visible_storm"
+
+[[locals]]
+scope = 0x2d49
+address = 0x2d5b
+name = "draw_selected_storm"
+
+[[locals]]
+scope = 0x2d49
+address = 0x2d7a
+name = "check_flash_count"
+
+[[locals]]
+scope = 0x2d49
+address = 0x2d9c
+name = "pick_flash_colour"
+
+[[locals]]
+scope = 0x2dcc
+address = 0x2dde
+name = "store_draw_column"
+
+[[aliases]]
+name = "storm_candidate_index"
+address = 0x52
+length = 1
+ranges = [[0x2d0d, 0x2d52]]
+
+[[aliases]]
+name = "storm_index"
+address = 0x53
+length = 1
+ranges = [[0x2d12, 0x2dab]]
+
+[[aliases]]
+name = "player_vertical_input"
+address = 0x41
+length = 1
+ranges = [[0x170a, 0x1718]]
+
+[[aliases]]
+name = "storm_x_fraction"
+address = 0x42
+length = 1
+ranges = [[0x2de8, 0x2df4]]
+
+[[constants]]
+name = "NO_VISIBLE_STORM"
+value = 124
+sites = [0x2d0b, 0x2d54]
+
+[[constants]]
+name = "STORM_TAIL_FIRST_ROW"
+value = 7
+sites = [0x2d68]
+
+[[constants]]
+name = "STORM_NORMAL_COLOUR"
+value = 14
+sites = [0x2d6f, 0x2db5]
+
+[[constants]]
+name = "STORM_FLASH_MIN_COUNT"
+value = 5
+sites = [0x2d7f]
+
+[[constants]]
+name = "STORM_STRIKE_COUNT"
+value = 4
+sites = [0x2d83]
+
+[[constants]]
+name = "STORM_FLASH_COLOUR_MASK"
+value = 7
+sites = [0x2d9f]
+
+[[constants]]
+name = "STORM_STRIKE_COLOUR_MASK"
+value = 3
+sites = [0x2d8d]
+
+[[constants]]
+name = "STORM_TRIGGER_MIN"
+value = 252
+sites = [0x2dc0]
+
+[[constants]]
+name = "STORM_FLASH_DURATION"
+value = 40
+sites = [0x2dc4]
+
+[[constants]]
+name = "CLEAR_OBJECT_DRAWN"
+value = 127
+sites = [0x2d37]
+
+[[tables]]
+name = "storm_flash_colours"
+start = 0x2cea
+length = 8
+
+[[tables]]
+name = "storm_strike_colours"
+start = 0x2cf2
+length = 4
+
+[[comments]]
+address = 0x2cea
+text = "Eight sprite colours sampled while the storm countdown is above four."
+
+[[comments]]
+address = 0x2cf2
+text = "Four sprite colours sampled when lightning is staged at count four."
+
+[[comments]]
+address = 0x2d14
+text = "Advance transitions separately. Only active storms can claim sprites 5 and 6."
+
+[[comments]]
+address = 0x2d49
+text = "Finish scanning the wave’s storm indices, then give the sprite pair to the last visible storm."
+
+[[comments]]
+address = 0x2d52
+text = "If no storm qualified, hide the pair instead of indexing the object tables with the sentinel."
+
+[[comments]]
+address = 0x2d65
+text = "Rows 7 and higher select the scrolling tail. Rows 2 and 4 use the lightning countdown."
+
+[[comments]]
+address = 0x2d7a
+text = "Counts above four flash, four stages the bolt and the last three ticks keep its colour."
+
+[[comments]]
+address = 0x2dab
+text = "Count down the selected storm. On expiry hide the bolt and check for another strike."
+
+[[comments]]
+address = 0x2db5
+text = "Restore the normal colour before sampling the SID for a new strike."
+
+[[comments]]
+address = 0x2dc9
+text = "Stage the normal cloud or scrolling tail for the selected row."
+
+[[comments]]
+address = 0x2e0d
+text = "No visible storm claimed the sprite pair this pass."
+
+[[comments]]
+address = 0x2e10
+text = "Return after storm processing, including waves with no storm indices."
+
+[[comments]]
+address = 0xb81c
+text = "Playfield sprite 5 colour for the selected storm. Copied by the frame IRQ."
+
+[[comments]]
+address = 0xb81d
+text = "Playfield sprite 6 colour for the selected storm. Copied by the frame IRQ."
+
+[[routines]]
+address = 0x2cf6
+summary = "Update Blunder Storms and select one visible storm for the shared sprite pair."
+inputs = "Wave storm range, object flags and positions, storm clock and camera position"
+outputs = "Sprites 5 and 6 follow the last eligible storm. A nonempty range with no winner hides both."
+alters = "A, X, Y, flags and shared scratch including storm_index and storm_candidate_index"
+
+[[grids]]
+region = "nmeye_gaze"
+width_name = "NMEYE_GAZE_ROWS"
+width = 4
+rows = 4
+
+[[locals]]
+scope = 0x2CD8
+address = 0x2ce9
+name = "return_to_frame"
+
+[[locals]]
+scope = 0x2E11
+address = 0x2e2a
+name = "check_second_cloud_row"
+
+[[locals]]
+scope = 0x2E11
+address = 0x2e40
+name = "stage_scrolling_tail"
+
+[[locals]]
+scope = 0x2E6A
+address = 0x2e83
+name = "place_cloud_on_sprite_6"
+
+[[locals]]
+scope = 0x2EBB
+address = 0x2f81
+name = "restore_storm_index"
+
+[[locals]]
+scope = 0x3032
+address = 0x3049
+name = "tick_eye_countdown"
+
+[[locals]]
+scope = 0x3032
+address = 0x3057
+name = "track_player_column"
+
+[[locals]]
+scope = 0x3032
+address = 0x3080
+name = "check_bottom_row"
+
+[[locals]]
+scope = 0x3032
+address = 0x308c
+name = "try_firing"
+
+[[locals]]
+scope = 0x3032
+address = 0x308f
+name = "move_horizontally"
+
+[[locals]]
+scope = 0x3032
+address = 0x30a4
+name = "show_visible_eye"
+
+[[locals]]
+scope = 0x3032
+address = 0x30bb
+name = "store_draw_column"
+
+[[locals]]
+scope = 0x30EE
+address = 0x3174
+name = "try_start_blink"
+
+[[aliases]]
+name = "nmeye_speed_quarter"
+address = 0x41
+length = 1
+ranges = [[0x3002, 0x3006]]
+
+[[aliases]]
+name = "nmeye_x_fraction"
+address = 0x42
+length = 1
+ranges = [[0x30fa, 0x3106]]
+
+[[aliases]]
+name = "nmeye_y_fraction"
+address = 0x41
+length = 1
+ranges = [[0x311c, 0x3128]]
+
+[[aliases]]
+name = "nmeye_saved_index"
+address = 0x53
+length = 1
+ranges = [[0x2fc4, 0x2fc4]]
+
+[[aliases]]
+name = "transition_pattern"
+address = 0x49
+length = 1
+ranges = [[0x1f05, 0x1fd8]]
+
+[[constants]]
+name = "TRANSITION_PATTERN_MASK"
+value = 7
+sites = [0x2d04, 0x2fbb]
+
+[[constants]]
+name = "TRANSITION_PAIR_LOW_BIT"
+value = 1
+sites = [0x2d06, 0x2fbd]
+
+[[constants]]
+name = "WORLD_FIRST_ROW_PAGE"
+value = 224
+sites = [0x2dd0, 0x30ad]
+
+[[constants]]
+name = "SPR_X_ORIGIN_HALF"
+value = 12
+sites = [0x2df8, 0x310a]
+
+[[constants]]
+name = "STORM_SPR5_Y_ORIGIN"
+value = 49
+sites = [0x2e00]
+
+[[constants]]
+name = "STORM_SPR6_Y_ORIGIN"
+value = 70
+sites = [0x2e05]
+
+[[constants]]
+name = "STORM_UPPER_ROW"
+value = 2
+sites = [0x2e14, 0x2e6d]
+
+[[constants]]
+name = "STORM_LOWER_ROW"
+value = 4
+sites = [0x2e2a]
+
+[[constants]]
+name = "SPR_STORM_5_BIT"
+value = 32
+sites = [0x2e18]
+
+[[constants]]
+name = "SPR_STORM_6_BIT"
+value = 64
+sites = [0x2e2e, 0x2e8b]
+
+[[constants]]
+name = "STORM_CLOUD_PTR"
+value = 84
+sites = [0x2e1d, 0x2e38, 0x2e55, 0x2e7c, 0x2e92]
+
+[[constants]]
+name = "BLANK_SPR_PTR"
+value = 108
+sites = [0x2e22, 0x2e33, 0x2e4d, 0x2e90, 0x2f84, 0x30c2]
+
+[[constants]]
+name = "STORM_TAIL_TOP_PTR"
+value = 90
+sites = [0x2e5a]
+
+[[constants]]
+name = "STORM_TAIL_MIDDLE_PTR"
+value = 91
+sites = [0x2e5f]
+
+[[constants]]
+name = "STORM_TAIL_BOTTOM_PTR"
+value = 92
+sites = [0x2e64]
+
+[[constants]]
+name = "LIGHTNING_SEGMENT_1_PTR"
+value = 85
+sites = [0x2e7e]
+
+[[constants]]
+name = "LIGHTNING_SEGMENT_2_PTR"
+value = 86
+sites = [0x2e9a]
+
+[[constants]]
+name = "LIGHTNING_SEGMENT_3_PTR"
+value = 87
+sites = [0x2e9f]
+
+[[constants]]
+name = "LIGHTNING_SEGMENT_4_PTR"
+value = 88
+sites = [0x2ea4]
+
+[[constants]]
+name = "LIGHTNING_SEGMENT_5_PTR"
+value = 89
+sites = [0x2ea9]
+
+[[constants]]
+name = "STORM_TAIL_PHASE_MASK"
+value = 3
+sites = [0x2ebf, 0x2f72]
+
+[[constants]]
+name = "STORM_NOISE_PHASE"
+value = 3
+sites = [0x2f74]
+
+[[constants]]
+name = "TRANSITION_START_TIME"
+value = 32
+sites = [0x2fd5]
+
+[[constants]]
+name = "OBJECT_APPEARING"
+value = 16
+sites = [0x2fda]
+
+[[constants]]
+name = "NMEYE_SPAWN_COLUMN_MASK"
+value = 31
+sites = [0x2fe2]
+
+[[constants]]
+name = "NMEYE_SPAWN_ROW_MASK"
+value = 15
+sites = [0x2ff3]
+
+[[constants]]
+name = "VERTICAL_DIRECTION_BIT"
+value = 1
+sites = [0x2ff8, 0x3044, 0x307b]
+
+[[constants]]
+name = "NMEYE_DELAY_BASE"
+value = 34
+sites = [0x3004]
+
+[[constants]]
+name = "NMEYE_DELAY_BIAS"
+value = 8
+sites = [0x3009]
+
+[[constants]]
+name = "NMEYE_SPEED_THRESHOLD"
+value = 128
+sites = [0x3011]
+
+[[constants]]
+name = "NMEYE_SPEED_STEP"
+value = 4
+sites = [0x3016]
+
+[[constants]]
+name = "NMEYE_VISIBLE_SPEED_LIMIT"
+value = 224
+sites = [0x3025]
+
+[[constants]]
+name = "NMEYE_OFFSCREEN_SPEED_LIMIT"
+value = 240
+sites = [0x302d]
+
+[[constants]]
+name = "NMEYE_TURN_THRESHOLD"
+value = 244
+sites = [0x303d]
+
+[[constants]]
+name = "FRAME_PARITY_MASK"
+value = 1
+sites = [0x3050]
+
+[[constants]]
+name = "NMEYE_BLINK_LIMIT"
+value = 9
+sites = [0x3060, 0x315c]
+
+[[constants]]
+name = "OBJECT_ACTIVE_DRAWN"
+value = 192
+sites = [0x30a4]
+
+[[constants]]
+name = "NMEYE_COLOUR"
+value = 10
+sites = [0x30ee]
+
+[[constants]]
+name = "NMEYE_SPR_PTR"
+value = 109
+sites = [0x310f]
+
+[[constants]]
+name = "NMEYE_SPR_Y_ORIGIN"
+value = 35
+sites = [0x312c]
+
+[[constants]]
+name = "NMEYE_CAP_PIXELS"
+value = 126
+sites = [0x3137]
+
+[[constants]]
+name = "NMEYE_CLOSED_PIXELS"
+value = 255
+sites = [0x3164]
+
+[[constants]]
+name = "NMEYE_BLINK_THRESHOLD"
+value = 253
+sites = [0x3177]
+
+[[constants]]
+name = "NMEYE_BLINK_DURATION"
+value = 8
+sites = [0x317b]
+
+[[comments]]
+address = 0x2cfe
+text = "Choose an odd pattern index (1, 3, 5 or 7) from the shared clock.\nEven values of object_time select the next entry in that pair."
+
+[[comments]]
+address = 0x2fb2
+text = "Use the same transition clock as the storms. Pick the pattern pair from SID oscillator 3 instead."
+
+[[comments]]
+address = 0xb893
+text = "First index of a two-entry transition pattern. The renderer uses the next entry for even object_time. Index zero erases cells."
+
+[[comments]]
+address = 0xb894
+text = "Clock supplied by the current object update loop. Odd ticks skip the transition. The frame IRQ saves and restores this byte."
+
+[[comments]]
+address = 0xb990
+text = "Foreground transition clock saved while the frame IRQ updates other object types."
+
+[[comments]]
+address = 0x1f02
+text = "Draw the transition using the current pattern pair. The erase entry supplies zero instead."
+
+[[comments]]
+address = 0x1f32
+text = "Index zero erases. Otherwise odd counts use the first entry of the pair and even counts use the second."
+
+[[comments]]
+address = 0xb8e4
+text = "Shared direction selector. The NMEYE uses the player quadrant for its gaze. Trailers can substitute a direction at the top or bottom."
+
+[[comments]]
+address = 0xb81e
+text = "Colour of sprite 7 during the playfield raster band."
+
+[[comments]]
+address = 0x2e18
+text = "Show the cloud on sprite 5 and leave sprite 6 blank."
+
+[[comments]]
+address = 0x2e2e
+text = "Move the cloud down one sprite height by showing sprite 6 instead."
+
+[[comments]]
+address = 0x2e40
+text = "Leave the top band empty. The next two bands display the cloud and three scrolling tail segments."
+
+[[comments]]
+address = 0x2e69
+text = "Return after choosing the cloud row and any scrolling tail."
+
+[[comments]]
+address = 0x2e71
+text = "The high cloud leaves room for all five lightning segments."
+
+[[comments]]
+address = 0x2e83
+text = "The lower cloud occupies sprite 6. Skip the first lightning segment."
+
+[[comments]]
+address = 0x2e94
+text = "Store the top pair selected in A and X. Both heights share the four remaining segments."
+
+
+
+[[comments]]
+address = 0x3002
+text = "The two shifts divide speed by four. SBC also uses the carry from the last shift."
+
+[[comments]]
+address = 0x3032
+text = "Use the player quadrant for the gaze and occasionally copy its vertical direction."
+
+[[comments]]
+address = 0x30c1
+text = "Return after the inactive, transition, offscreen or visible path."
+
+[[comments]]
+address = 0x30c2
+text = "Disable the NMEYE sprite and select the blank sprite record."
+
+[[comments]]
+address = 0x3180
+text = "Return with the gaze or blink rows prepared for the next display."
+
+[[comments]]
+address = 0x2eaf
+text = "Byte offset into the top tail sprite for each of four scroll phases."
+
+[[comments]]
+address = 0x2eb3
+text = "Phase offsets used at the join between the first two tail sprites."
+
+[[comments]]
+address = 0x2eb7
+text = "Phase offsets used at the join between the last two tail sprites."
+
+[[comments]]
+address = 0x30d5
+text = "Number of inner eye rows to fill, indexed by the remaining blink count."
+
+[[routines]]
+address = 0x2cd8
+summary = "Run at most one shared storm and NMEYE tick per frame interrupt."
+inputs = "storm_eye_clock and play_clock"
+outputs = "Both handlers run and the shared clock advances only when behind."
+alters = "A and flags. An update also alters X, Y and shared object scratch"
+
+[[routines]]
+address = 0x2e11
+summary = "Select the cloud and tail sprites for the storm row."
+inputs = "Y = storm index, object_y selects the height"
+outputs = "Row 2 or 4 sets the top pair only. The tail path sets all three bands."
+alters = "A, N, Z and C. X and Y preserved"
+
+[[routines]]
+address = 0x2e6a
+summary = "Stage the lightning bolt beneath the cloud."
+inputs = "Y = storm index, object_y is row 2 or 4"
+outputs = "Row 2 shows five bolt segments. Row 4 omits the first segment."
+alters = "A, X, N, Z and C. Y preserved"
+
+[[routines]]
+address = 0x2ebb
+summary = "Scroll one of four interleaved phases through the three storm tail sprites."
+inputs = "Y = storm index, frame_tick selects the phase"
+outputs = "Y restored. Phase 3 injects a new byte from two SID reads."
+alters = "A, X, N, Z, C, saved index and seam offsets"
+
+[[routines]]
+address = 0x2f84
+summary = "Hide the storm across all three raster bands."
+inputs = "No register inputs"
+outputs = "Both X positions and all enable masks zero. All six pointers select the blank sprite."
+alters = "A, N and Z. X and Y preserved"
+
+[[routines]]
+address = 0x2faa
+summary = "Advance the NMEYE transition or pursue the player at the fixed NMEYE index."
+inputs = "NMEYE flags, position, countdown, shared clock and player position"
+outputs = "Inactive eyes return immediately. A completed removal starts a new appearance."
+alters = "A, X, Y, flags, object scratch and sprite state on active paths"
+
+[[routines]]
+address = 0x30ee
+summary = "Position hardware sprite 7 and patch the NMEYE gaze and blink rows."
+inputs = "Camera and NMEYE coordinates, target_quadrant and nmeye_countdown"
+outputs = "Sprite position, enable mask, colour, pointer and six rows of sprite data"
+alters = "A, X, Y, flags and fractional position scratch"
+
+[[comments]]
+address = 0x2dde
+text = "Subtract the camera with its fraction before converting to half pixels for the sprite shadows."
+
+[[comments]]
+address = 0x2f98
+text = "Disable both sprites in every band and clear the shared horizontal position."
+
+[[comments]]
+address = 0x2fc6
+text = "Once removal clears the flags, start a fresh appearance near the player."
+
+[[comments]]
+address = 0x2e11
+text = "Rows 2 and 4 use the top pair. The row 7 cloud and its tail occupy the two lower bands."
+
+[[grids]]
+region = "nmeye_sprite"
+width_name = "SPRITE_ROW_BYTES"
+width = 3
+rows = 21
+
+[[repeats]]
+start = 0x313f
+count = 4
+index = "row"
+bases = ["nmeye_gaze", "nmeye_sprite"]
+
+[[comments]]
+address = 0x313f
+text = "Copy the four gaze bytes to the first byte of sprite rows 16–19. Y selects the pattern."
+
+[[aliases]]
+name = "previous_base_frame"
+address = 0x41
+length = 1
+ranges = [[0xa09b,0xa0ac]]
+
+[[routines]]
+address = 0xa066
+summary = "Animate the base across the seam between two terrain char sets."
+inputs = "Player target row, world column, alternate state, humans outside and frame tick."
+outputs = "Update the latch every call. Redraw six scanlines across five chars only when the frame changes."
+alters = "A, X, Y, N, Z, C, V and previous_base_frame"
+
+[[tables]]
+name = "base_animation_frames"
+start = 0x5980
+length = 210
+
+[[tables]]
+name = "base_latched_frames"
+start = 0xa04f
+length = 8
+
+[[tables]]
+name = "base_idle_frames"
+start = 0xa057
+length = 8
+
+[[tables]]
+name = "base_frame_offsets"
+start = 0xa05f
+length = 7
+
+[[grids]]
+region = "base_animation_frames"
+width_name = "BASE_CHAR_COUNT"
+width = 5
+rows = 42
+
+[[grids]]
+region = "base_upper_chars"
+width_name = "CHAR_BYTES"
+width = 8
+rows = 5
+counts = [0xa0dd,0xa0e0]
+
+[[grids]]
+region = "base_lower_chars"
+width_name = "CHAR_BYTES"
+width = 8
+rows = 5
+
+[[repeats]]
+start = 0xa0b6
+count = 3
+index = "row"
+bases = ["base_animation_frames", "base_upper_chars"]
+
+[[repeats]]
+start = 0xa0c8
+count = 3
+index = "row"
+bases = ["base_animation_frames", "base_lower_chars"]
+
+[[locals]]
+scope = 0xa066
+address = 0xa07b
+name = "test_base_distance"
+
+[[locals]]
+scope = 0xa066
+address = 0xa089
+name = "clear_latch"
+
+[[locals]]
+scope = 0xa066
+address = 0xa08b
+name = "store_latch"
+
+[[locals]]
+scope = 0xa066
+address = 0xa0a9
+name = "store_frame"
+
+[[locals]]
+scope = 0xa066
+address = 0xa0e4
+name = "done"
+
+[[constants]]
+name = "BASE_MIN_TARGET_ROW"
+value = 6
+sites = [0xa069]
+
+[[constants]]
+name = "BASE_CENTER_COLUMN"
+value = 86
+sites = [0xa075]
+
+[[constants]]
+name = "BASE_HALF_WIDTH"
+value = 13
+sites = [0xa07b]
+
+[[constants]]
+name = "BASE_TICK_MASK"
+value = 3
+sites = [0xa090]
+
+[[constants]]
+name = "BASE_UPDATE_PHASE"
+value = 3
+sites = [0xa092]
+
+[[constants]]
+name = "BASE_FRAME_MASK"
+value = 7
+sites = [0xa099]
+
+[[comments]]
+address = 0x5980
+text = "Seven frames of six scanlines, each five chars wide. The first three lines go in the upper terrain band."
+
+[[comments]]
+address = 0xb8f8
+text = "Current base animation frame. Starts at 4 and settles at 0 while latched or 6 when idle."
+
+[[comments]]
+address = 0xb8f9
+text = "Retain the alternate state while the player stays in range with humans outside."
+
+[[comments]]
+address = 0xa04b
+text = "Finish the Android indicator update by advancing the base animation."
+
+[[comments]]
+address = 0xa04f
+text = "Next frame while latched. Count down to frame zero."
+
+[[comments]]
+address = 0xa057
+text = "Next frame when idle. Count up to frame six."
+
+[[comments]]
+address = 0xa05f
+text = "Byte offset of each 30-byte frame in base_animation_frames."
+
+[[comments]]
+address = 0xa072
+text = "The row test left carry set. Complementing negative deltas maps columns 85 and 86 to zero, accepting 73 through 98."
+
+[[comments]]
+address = 0xa07f
+text = "Once set, keep the latch even if player_alternate clears. Leaving the area or running out of humans resets it."
+
+[[comments]]
+address = 0xa08e
+text = "Step on every fourth tick. Skip the char writes when already at the end frame."
+
+[[comments]]
+address = 0xa0b6
+text = "X walks across the frame. Y advances one char at a time. Join the bottom three scanlines of one band to the top three of the next."

@@ -1,0 +1,13 @@
+/build/
+/inputs/
+target/
+*.prg
+*.atr
+*.d64
+*.bin
+*.vsf
+*.png
+*.zip
+__pycache__/
+*.pyc
+.DS_Store

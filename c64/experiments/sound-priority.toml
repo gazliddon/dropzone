@@ -1,0 +1,48 @@
+name = "Gameplay effect priority, expiry and external clocks"
+[[step]]
+id = "title"
+run_ms = 4000
+joystick = [2,16,12]
+
+# Inject phase bytes only. Capture RAM, not the write-only SID registers.
+[[step]]
+id = "queue"
+until = "$40A3"
+set = { "effect_phase[0]"=240, "effect_phase[1]"=240, "effect_phase[2]"=240, "effect_phase[3]"=240, "effect_phase[4]"=240, "effect_phase[5]"=7, "effect_phase[6]"=240, "effect_phase[7]"=240, "effect_phase[8]"=3, "effect_phase[15]"=1 }
+expect = {game_state=1}
+[[step]]
+id = "first"
+until = "$4119"
+expect = {"$B8FA"=5, "effect_phase[5]"=8, "effect_phase[8]"=3, "effect_phase[15]"=1, "$B900"=5}
+[[step]]
+id = "expiry"
+until = "$41E5"
+capture = ["effect_phase[5]", "effect_phase[8]", "effect_phase[15]"]
+[[step]]
+id = "discarded"
+until = "$4119"
+expect = {"effect_phase[5]"=240, "effect_phase[8]"=240, "effect_phase[15]"=240}
+[[step]]
+id = "bomb"
+until = "$40A3"
+set = { "effect_phase[0]"=27, "effect_phase[1]"=0, "effect_phase[15]"=0, "effect_phase[19]"=71 }
+[[step]]
+id = "bomb-end"
+until = "$4119"
+expect = { "$B8FA"=0, "effect_phase[0]"=240, "effect_phase[1]"=240, "effect_phase[15]"=240, "effect_phase[19]"=71 }
+[[step]]
+id = "external"
+until = "$40A3"
+set = { "effect_phase[7]"=3, "effect_phase[10]"=2 }
+[[step]]
+id = "held"
+until = "$4119"
+expect = { "$B8FA"=7, "effect_phase[7]"=3, "effect_phase[10]"=2, "$B900"=7 }
+[[step]]
+id = "zero"
+until = "$40A3"
+set = { "effect_phase[7]"=0 }
+[[step]]
+id = "cancelled"
+until = "$4119"
+expect = { "effect_phase[7]"=240, "effect_phase[10]"=240 }

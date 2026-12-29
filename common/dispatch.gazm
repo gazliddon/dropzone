@@ -1,0 +1,53 @@
+dispatch_state:
+    ; Reload game_state before each check. Later states can run in this same pass. Returning to an earlier state waits until the next pass.
+    lda game_state
+    cmp #STATE_START
+    bne !check_play
+    jsr start_game_session
+!check_play:
+    lda game_state
+    cmp #STATE_PLAY
+    bne !check_wave_complete
+    jsr update_play
+!check_wave_complete:
+    lda game_state
+    cmp #STATE_WAVE_COMPLETE
+    bne !check_life_loss
+    jsr complete_wave
+!check_life_loss:
+    lda game_state
+    cmp #STATE_LIFE_LOST
+    bne !check_game_over
+    jsr handle_life_loss
+!check_game_over:
+    lda game_state
+    cmp #STATE_GAME_OVER
+    bne !check_initials
+    jsr handle_game_over
+!check_initials:
+    lda game_state
+    cmp #STATE_HALL_ENTRY
+    bne !validate_state
+    jsr hall_entry_stub
+    jmp reset_game_state
+    ; A value outside the six states selects START for the next pass.
+!validate_state:
+    lda game_state
+    cmp #STATE_COUNT
+    bcc wait_while_paused
+    lda #STATE_START
+    sta game_state
+
+;;; Gate the next foreground pass while the frame IRQ handles pause.
+;;;
+;;; In       No register arguments
+;;; Out      Branches to dispatch_state when pause_flag is zero
+;;; Alters   A, N, Z
+;;; Reads    pause_flag
+;;; Writes   None
+;;; Requires The frame IRQ must be able to run to release a pause.
+wait_while_paused:
+    ; Stay here while paused. The interrupt path can release the pause flag.
+    lda pause_flag
+    beq dispatch_state
+    jmp wait_while_paused

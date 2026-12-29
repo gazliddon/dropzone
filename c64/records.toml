@@ -1,0 +1,152 @@
+# Parallel byte tables. Indices and counts are decimal.
+# Read live RAM for active state. The type range is [start, end).
+[records.actor]
+count = 128
+special = { player = 127, base_runner = 126 }
+[records.actor.fields]
+object_x = { offset = 0xf400 }
+object_x_fraction = { offset = 0xf480 }
+object_x_speed = { offset = 0xf500 }
+object_x_direction = { offset = 0xf580 }
+object_y = { offset = 0xf600 }
+object_y_fraction = { offset = 0xf680 }
+object_y_speed = { offset = 0xf700 }
+object_y_direction = { offset = 0xf780 }
+object_draw_column = { offset = 0xf800 }
+object_draw_row_page = { offset = 0xf880 }
+object_tile_offset = { offset = 0xf900 }
+object_flags = { offset = 0xf980 }
+object_time = { offset = 0xfa00 }
+object_link = { offset = 0xfa80 }
+object_param = { offset = 0xfb00 }
+object_param_2 = { offset = 0xfb80 }
+object_scanner_ptr_lo = { offset = 0xfc00 }
+object_scanner_ptr_hi = { offset = 0xfc80 }
+object_scanner_erase_mask = { offset = 0xfd00 }
+object_y_adjust = { offset = 0xfd80 }
+object_y_goal = { offset = 0xfe00 }
+object_x_adjust = { offset = 0xfe80 }
+object_x_goal = { offset = 0xff00 }
+# The column-stamp guard also uses $02FE and $02FF.
+object_motion_scaled = { offset = 0x0280 }
+
+[records.type_range]
+count = 12
+special = { blunder_storm = 11 }
+[records.type_range.fields]
+object_type_first_index = { offset = 0xb843 }
+object_type_capacity = { offset = 0xb84f }
+object_type_end_index = { offset = 0xb85b }
+
+[records.player_score]
+count = 1
+[records.player_score.fields]
+score_byte_0 = { offset = 0xb829 }
+score_byte_1 = { offset = 0xb82a }
+score_byte_2 = { offset = 0xb82b }
+score_byte_3 = { offset = 0xb82c }
+spare_lives = { offset = 0xb8b4 }
+bomb_stock = { offset = 0xb8b5 }
+[records.player_score.views]
+score = { format = "packed_bcd", fields = ["score_byte_0","score_byte_1","score_byte_2","score_byte_3"] }
+
+[records.hall]
+count = 9
+special = { candidate = 8 }
+[records.hall.fields]
+score_table_0 = { offset = 0xb995 }
+score_table_1 = { offset = 0xb99e }
+score_table_2 = { offset = 0xb9a7 }
+score_table_3 = { offset = 0xb9b0 }
+hall_initial_1 = { offset = 0xb9b9 }
+hall_initial_2 = { offset = 0xb9c2 }
+hall_initial_3 = { offset = 0xb9cb }
+[records.hall.views]
+score = { format = "packed_bcd", fields = ["score_table_0","score_table_1","score_table_2","score_table_3"] }
+initials = { format = "text", fields = ["hall_initial_1","hall_initial_2","hall_initial_3"], first = 0x60, alphabet = " ABCDEFGHIJKLMNOPQRSTUVWXYZ  " }
+
+[records.award]
+count = 12
+base = 0x3968
+stride = 2
+[records.award.fields]
+lo = { offset = 0 }
+hi = { offset = 1 }
+[records.award.views]
+points = { format = "packed_bcd", fields = ["hi","lo"] }
+
+# The first 16 bytes of the 20-byte reset range take part in play priority.
+# The two shot handlers bypass the generic pointer reader.
+[records.effect]
+count = 16
+special = { bomb=0, bonus=1, cloak_warning=2, android_alert=3, nemesite_visible=4, enemy_bullet=5, spore_hit=6, transition=7, nmeye_hit=8, storm_hit=9, android_hit=10, pickup=11, delivery=12, trailer=13, scored_hit=14, player_shot=15 }
+[records.effect.fields]
+phase = { offset=0xb895 }
+step = { offset=0x3fb2 }
+tick_mask = { offset=0x3fc2 }
+limit = { offset=0x3fd2 }
+vary_frequency = { offset=0x3fe2 }
+vary_control = { offset=0x3ff2 }
+vary_envelope = { offset=0x4002 }
+freq_lo = { offset=0x4012, stride=2 }
+freq_hi = { offset=0x4013, stride=2 }
+ctrl_lo = { offset=0x4032, stride=2 }
+ctrl_hi = { offset=0x4033, stride=2 }
+env_lo = { offset=0x4052, stride=2 }
+env_hi = { offset=0x4053, stride=2 }
+pulse_lo = { offset=0x4072, stride=2 }
+pulse_hi = { offset=0x4073, stride=2 }
+[records.effect.views]
+frequency_source = { format="hex", fields=["freq_hi","freq_lo"] }
+control_source = { format="hex", fields=["ctrl_hi","ctrl_lo"] }
+envelope_source = { format="hex", fields=["env_hi","env_lo"] }
+pulse_width = { format="hex", fields=["pulse_hi","pulse_lo"] }
+
+# Nine display positions in reading order. These indices are independent of enemy type IDs.
+[records.legend]
+count = 9
+special = { man=0, nemesite=1, spore=2, planter=3, blunder_storm=4, trailer=5, android=6, nmeye=7, anti_matter=8 }
+[records.legend.fields]
+column = { offset=0x88c9, stride=2 }
+first_left = { offset=0x887d, stride=2 }
+first_right = { offset=0x887e, stride=2 }
+second_left = { offset=0x888f, stride=2 }
+second_right = { offset=0x8890, stride=2 }
+third_left = { offset=0x88a1, stride=2 }
+third_right = { offset=0x88a2, stride=2 }
+fourth_left = { offset=0x88b3, stride=2 }
+fourth_right = { offset=0x88b4, stride=2 }
+hundreds = { offset=0x88db }
+tens = { offset=0x88e4 }
+units = { offset=0x88ed }
+
+[records.title]
+count = 1
+[records.title.fields]
+phase = { offset=0xb90a }
+slide = { offset=0xb908 }
+settled = { offset=0xb910 }
+row = { offset=0xf67d }
+fraction = { offset=0xf6fd }
+speed = { offset=0xf77d }
+direction = { offset=0xf7fd }
+frame_tick = { offset=0x40 }
+
+[records.initials_band]
+count = 9
+[records.initials_band.fields]
+threshold = { offset=0x9119, stride=1 }
+enable = { offset=0x9122, stride=1 }
+y_mask = { offset=0x912b, stride=1 }
+x_high = { offset=0x9134, stride=1 }
+y = { offset=0x913d, stride=1 }
+pointer_5 = { offset=0x9146, stride=1 }
+pointer_6 = { offset=0x914f, stride=1 }
+colour_index_5 = { offset=0x9158, stride=1 }
+colour_index_6 = { offset=0x9161, stride=1 }
+xor_04 = { offset=0x916a, stride=1 }
+xor_56 = { offset=0x9173, stride=1 }
+x_0 = { offset=0x917c, stride=1 }
+x_4 = { offset=0x9185, stride=1 }
+x_5 = { offset=0x918e, stride=1 }
+x_6 = { offset=0x9197, stride=1 }

@@ -1,0 +1,36 @@
+joystick {'paused': True, 'queued': True}
+1842 hit {'A': 0, 'DDR': 47, 'PC': 6210, 'SP': 245, 'X': 8, 'Y': 36, 'cycle': 16, 'flags': 34, 'port': 53, 'raster': 272}
+joystick {'paused': True, 'queued': True}
+1842 hit {'A': 20, 'DDR': 47, 'PC': 6210, 'SP': 245, 'X': 0, 'Y': 36, 'cycle': 8, 'flags': 32, 'port': 53, 'raster': 274}
+frame 9 alternate 0 pointer $49 edge $5240 [4, 186, 0, 20, 138, 0, 4]
+1379 hit {'A': 73, 'DDR': 47, 'PC': 4985, 'SP': 239, 'X': 0, 'Y': 5, 'cycle': 41, 'flags': 100, 'port': 53, 'raster': 27}
+1842 hit {'A': 68, 'DDR': 47, 'PC': 6210, 'SP': 247, 'X': 2, 'Y': 36, 'cycle': 14, 'flags': 32, 'port': 53, 'raster': 273}
+frame 9 alternate 0 pointer $49 edge $5240 [20, 186, 0, 68, 138, 0, 20]
+1379 hit {'A': 73, 'DDR': 47, 'PC': 4985, 'SP': 249, 'X': 0, 'Y': 3, 'cycle': 39, 'flags': 37, 'port': 53, 'raster': 27}
+1842 hit {'A': 68, 'DDR': 47, 'PC': 6210, 'SP': 247, 'X': 2, 'Y': 36, 'cycle': 41, 'flags': 32, 'port': 53, 'raster': 274}
+frame 10 alternate 0 pointer $4a edge $5280 [20, 186, 0, 68, 138, 0, 20]
+1379 hit {'A': 74, 'DDR': 47, 'PC': 4985, 'SP': 237, 'X': 0, 'Y': 6, 'cycle': 42, 'flags': 36, 'port': 53, 'raster': 27}
+1842 hit {'A': 20, 'DDR': 47, 'PC': 6210, 'SP': 245, 'X': 0, 'Y': 36, 'cycle': 17, 'flags': 32, 'port': 53, 'raster': 273}
+frame 10 alternate 0 pointer $4a edge $5280 [4, 186, 0, 20, 138, 0, 4]
+1379 hit {'A': 74, 'DDR': 47, 'PC': 4985, 'SP': 239, 'X': 0, 'Y': 16, 'cycle': 43, 'flags': 37, 'port': 53, 'raster': 27}
+1842 hit {'A': 20, 'DDR': 47, 'PC': 6210, 'SP': 245, 'X': 0, 'Y': 36, 'cycle': 8, 'flags': 32, 'port': 53, 'raster': 274}
+frame 10 alternate 0 pointer $4a edge $5280 [4, 186, 0, 20, 138, 0, 4]
+1379 hit {'A': 74, 'DDR': 47, 'PC': 4985, 'SP': 249, 'X': 0, 'Y': 3, 'cycle': 40, 'flags': 36, 'port': 53, 'raster': 27}
+joystick {'paused': True, 'queued': True}
+1842 hit {'A': 68, 'DDR': 47, 'PC': 6210, 'SP': 247, 'X': 2, 'Y': 36, 'cycle': 38, 'flags': 32, 'port': 53, 'raster': 273}
+frame 9 alternate 0 pointer $49 edge $5240 [20, 186, 0, 68, 138, 0, 20]
+1379 hit {'A': 73, 'DDR': 47, 'PC': 4985, 'SP': 249, 'X': 0, 'Y': 3, 'cycle': 42, 'flags': 37, 'port': 53, 'raster': 27}
+1842 hit {'A': 68, 'DDR': 47, 'PC': 6210, 'SP': 245, 'X': 2, 'Y': 36, 'cycle': 62, 'flags': 32, 'port': 53, 'raster': 273}
+frame 9 alternate 0 pointer $49 edge $5240 [20, 186, 0, 68, 138, 0, 20]
+1379 hit {'A': 73, 'DDR': 47, 'PC': 4985, 'SP': 237, 'X': 0, 'Y': 14, 'cycle': 41, 'flags': 36, 'port': 53, 'raster': 27}
+1842 hit {'A': 20, 'DDR': 47, 'PC': 6210, 'SP': 245, 'X': 0, 'Y': 36, 'cycle': 56, 'flags': 32, 'port': 53, 'raster': 272}
+frame 9 alternate 0 pointer $49 edge $5240 [4, 186, 0, 20, 138, 0, 4]
+1379 hit {'A': 73, 'DDR': 47, 'PC': 4985, 'SP': 239, 'X': 0, 'Y': 14, 'cycle': 42, 'flags': 37, 'port': 53, 'raster': 27}
+1842 hit {'A': 20, 'DDR': 47, 'PC': 6210, 'SP': 247, 'X': 0, 'Y': 36, 'cycle': 25, 'flags': 32, 'port': 53, 'raster': 274}
+frame 13 alternate 0 pointer $4d edge $5340 [4, 186, 0, 20, 138, 0, 4]
+1379 hit {'A': 77, 'DDR': 47, 'PC': 4985, 'SP': 241, 'X': 0, 'Y': 4, 'cycle': 39, 'flags': 37, 'port': 53, 'raster': 27}
+1842 hit {'A': 68, 'DDR': 47, 'PC': 6210, 'SP': 247, 'X': 2, 'Y': 36, 'cycle': 31, 'flags': 32, 'port': 53, 'raster': 272}
+frame 13 alternate 0 pointer $4d edge $5340 [20, 186, 0, 68, 138, 0, 20]
+1379 hit {'A': 77, 'DDR': 47, 'PC': 4985, 'SP': 247, 'X': 0, 'Y': 3, 'cycle': 41, 'flags': 37, 'port': 53, 'raster': 27}
+1e48 timeout {'A': 53, 'DDR': 47, 'PC': 39249, 'SP': 245, 'X': 28, 'Y': 52, 'cycle': 2, 'flags': 51, 'port': 53, 'raster': 0}
+control {'running': True}

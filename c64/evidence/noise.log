@@ -1,0 +1,8 @@
+memory {'address': '$B8B6', 'bytes_decimal': [1], 'hex': '01', 'paused': True}
+OSC3 $A4  masked $04  $54B9 $04  $54FB $04
+OSC3 $7B  masked $51  $54B9 $51  $54FB $51
+OSC3 $3F  masked $15  $54B9 $15  $54FB $15
+OSC3 $9D  masked $15  $54B9 $15  $54FB $15
+OSC3 $EB  masked $41  $54B9 $41  $54FB $41
+OSC3 $5E  masked $54  $54B9 $54  $54FB $54
+control {'running': True}

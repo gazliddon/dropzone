@@ -1,0 +1,195 @@
+name = "One unattended title loop, then port 2 fire during the next slide"
+
+[[step]]
+id = "intro"
+expect = { "$B908"=160, "$B90A"=0 }
+until = "irq_title_intro"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "title"
+expect = { "$B908"=160, "$B90A"=1, "fire_input"=1 }
+until = "irq_title_top"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "credit"
+expect = { "$B908"=160, "$B90A"=1, "fire_input"=1 }
+until = "80DE"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "legend"
+expect = { "$B908"=160, "$B90A"=1, "fire_input"=1 }
+until = "8126"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "slide"
+expect = { "$B908"=160, "$B90A"=1, "fire_input"=1 }
+until = "81CB"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "awards"
+expect = { "$B908"=0, "$B90A"=1, "fire_input"=1 }
+until = "draw_legend_awards"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "hold"
+expect = { "$B908"=0, "$B90A"=1, "fire_input"=1, "$49"=5 }
+until = "8162"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "hold-next"
+expect = { "$B908"=0, "$B90A"=1, "fire_input"=1, "$49"=4 }
+until = "8162"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "hold-third"
+expect = { "$B908"=0, "$B90A"=1, "fire_input"=1, "$49"=3 }
+until = "8162"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "hold-fourth"
+expect = { "$B908"=0, "$B90A"=1, "fire_input"=1, "$49"=2 }
+until = "8162"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "hold-fifth"
+expect = { "$B908"=0, "$B90A"=1, "fire_input"=1, "$49"=1 }
+until = "8162"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "hold-last"
+expect = { "$B908"=0, "$B90A"=1, "fire_input"=1, "$49"=0 }
+until = "8162"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "switch"
+expect = { "$B908"=0, "$B90A"=1, "fire_input"=1 }
+until = "89A1"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "attract"
+expect = { "$B908"=0, "$B90A"=3, "fire_input"=1 }
+until = "8ADA"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "fall"
+expect = { "$B908"=0, "$B90A"=4, "fire_input"=1 }
+until = "8D41"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "settle"
+expect = { "$B908"=0, "$B90A"=4, "fire_input"=1, "object_y[125]"=21 }
+until = "8D74"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "split"
+expect = { "$B908"=0, "$B90A"=5, "fire_input"=1, "object_y[125]"=21 }
+until = "8DC4"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "rank"
+expect = { "$B908"=40, "$B90A"=5, "fire_input"=1, "object_y[125]"=21 }
+until = "draw_hall_rankings"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "show"
+expect = { "$B908"=40, "$B90A"=6, "fire_input"=1 }
+until = "8A71"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "show-next"
+expect = { "$B908"=40, "$B90A"=6, "fire_input"=1 }
+until = "8A71"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "show-third"
+expect = { "$B908"=40, "$B90A"=6, "fire_input"=1 }
+until = "8A71"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "show-fourth"
+expect = { "$B908"=40, "$B90A"=6, "fire_input"=1 }
+until = "8A71"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "show-fifth"
+expect = { "$B908"=40, "$B90A"=6, "fire_input"=1 }
+until = "8A71"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "show-last"
+expect = { "$B908"=40, "$B90A"=6, "fire_input"=1 }
+until = "8A71"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "restart"
+expect = { "$B908"=40, "$B90A"=6, "fire_input"=1 }
+until = "run_title_sequence"
+timeout_ms = 20000
+capture = ["$B90A","$B908","$B910","frame_tick","fire_input","object_y[125]","object_y_speed[125]","$49","$F3C0","$4658"]
+
+[[step]]
+id = "fire-on-slide"
+until = "$814A"
+joystick = [2,16,10]
+capture = ["$B908","fire_input"]
+[[step]]
+id = "early-exit"
+until = "$8177"
+expect = {fire_input=0}
+capture = ["$B908"]
+[[step]]
+id = "title-return"
+until = "$08D9"
+expect = {game_state=0}
+[[step]]
+id = "first-wave"
+until = "$09AD"
+expect = {game_state=1, wave_number=1}
